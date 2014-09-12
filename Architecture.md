@@ -8,8 +8,7 @@ PowerMatcher protocol
 
 A PowerMatcher system consists of event-based software agents that communicate via asynchronous messages. To support representation independence and distribution in heterogeneous environments, the communication between agents is based on a layered model, as shown in Figure 1.
 
-
-<Image:>
+![](protocol-stack.png)
 
 **Figure 1 - Protocol stack**
 
