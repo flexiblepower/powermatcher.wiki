@@ -8,7 +8,7 @@ PowerMatcher protocol
 
 A PowerMatcher system consists of event-based software agents that communicate via asynchronous messages. To support representation independence and distribution in heterogeneous environments, the communication between agents is based on a layered model, as shown in Figure 1.
 
-![](protocol-stack.png)
+![](img-architecture/protocol-stack.png)
 
 **Figure 1 - Protocol stack**
 
@@ -61,7 +61,7 @@ In PowerMatcher i3, PowerMatcher, logging, telemetry and other messages are exch
 -   A subscriber can subscribe to multiple topics through wildcards.
 -   Messages are not queued; a subscriber will not receive matching messages published before the subscription was made.
 
-<Image:>
+![](img-architecture/agents-adapters-msgbus.png)
 
 **Figure 2 -- Agents, Adapters and the Messaging Bus**
 
@@ -69,7 +69,7 @@ In PowerMatcher i3, PowerMatcher, logging, telemetry and other messages are exch
 
 The messaging transport supported in this release is the MQ Telemetry publish/subscribe protocol[1], enabling distributed components residing on different locations with low bandwidth and processing power. The MQTT messages are transported over the TCP/IP network protocol, either in the plain for internal connections, or over SSL/TLS over the Internet. Agents connected to a MQ Telemetry broker act as MQTT-clients.
 
-<Image:>
+![](img-architecture/mqtt.png)
 
 **Figure 3 - MQ Telemetry Transport**
 
@@ -96,20 +96,20 @@ Agents, Adapters and the Messaging Bus
 Subsystems and dependencies in PowerMatcher Foundation
 ------------------------------------------------------
 
-<Image:>
+![](img-architecture/subsystems-foundation.png)
 
 Figure 4 - Subsystems and dependencies in PowerMatcher Foundation
 
 The Base subsystem
 ------------------
 
-<Image:>
+![](img-architecture/base-subsystem.png)
 
 **Figure 5 - Base subsystem**
 
 ### ConfigurationService, ConfigurableObject and BaseObject
 
-<Image:>
+![](img-architecture/configurationservice.png)
 
 **Figure 6 - ConfigurationService, ConfigurableObject and BaseObject**
 
@@ -117,13 +117,13 @@ The Base subsystem
 
 An Adapter provides one of possibly many implementations of services used by other components, including adapters.
 
-<Image:>
+![](img-architecture/adapter-hierarchy.png)
 
 **Figure 7 - Adapter hierarchy**
 
 An Adapter binds itself to the Connector of a component. A ConnectorTracker tracks the lifecycle of component connectors.
 
-<Image:>
+![](img-architecture/adapter-connector.png)
 
 **Figure 8 - Adapter, Connector and ConnectorTracker**
 
@@ -132,25 +132,25 @@ More about this later when discussing specific adapters.
 The PowerMatcher Core subsystem
 -------------------------------
 
-<Image:>
+![](img-architecture/core-subsystem.png)
 
 **Figure 9 - PowerMatcher Core subsystem**
 
 ### Agent and Matcher role interfaces and framework classes
 
-<Image:>
+![](img-architecture/agent-matcher.png)
 
 **Figure 10 - Agent and Matcher role interfaces and framework classes**
 
 Agents and Matchers are coupled via the Agent and Matcher interfaces. An agent implements the Agent interface, a matcher the Matcher interface.
 
-<Image:>
+![](img-architecture/agent-matcher-coupling.png)
 
 **Figure 11 - Agent and Matcher role coupling**
 
 ### MarketBasis, PriceInfo, BidInfo and MarketBasisMapping
 
-<Image:>
+![](img-architecture/marketbasis.png)
 
 **Figure 12 - MarketBasis, PriceInfo, BidInfo and MarketBasisMapping**
 
@@ -158,15 +158,16 @@ Agents and Matchers are coupled via the Agent and Matcher interfaces. An agent i
 
 In PowerMatcher i3, the market basis is defined by the following attributes:
 
-|--------------------------|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Attribute**            | **Type**              | **Description**                                                                                                                                                        |
-| *market basis reference* | unsigned integer      | Sequence number for the market basis, starting at 0. The sequence number may wrap between 0 and an arbitrary maximum value 2 ^ n -1, with a minimum of 2 ^ 8 -1 = 255. |
-| *commodity*              | string                | Commodity for the market basis, for example "electricity".                                                                                                             |
-| *currency*               | string                | 3 character ISO-4217 standard representation[2] of the currency for the market basis, for example “EUR”.                                                               |
-| *minimum price*          | floating point        | Minimum price for the market price.                                                                                                                                    |
-| *maximum price*          | floating point        | Maximum price for the market price.                                                                                                                                    |
-| *price steps*            | unsigned integer \> 0 | The number of price steps between minimum and maximum price.                                                                                                           |
-| *significance*           | unsigned integer      | The number of significant digits in the market price[3], 0 = undefined.                                                                                                |
+|**Attribute**             | **Type**              |**Description**  |
+|--------------------------|-----------------------|-----------------|
+|*market basis reference*  | unsigned integer      | Sequence number for the market basis, starting at 0. The sequence number may wrap between 0 and an arbitrary maximum value 2 ^ n -1, with a minimum of 2 ^ 8 -1 = 255.|
+| *commodity*              | string                | Commodity for the market basis, for example "electricity".|
+| *currency*               | string                | 3 character ISO-4217 standard representation[2] of the currency for the market basis, for example “EUR”.|
+| *minimum price*          | floating point        | Minimum price for the market price.|
+| *maximum price*          | floating point        | Maximum price for the market price.|
+| *price steps*            | unsigned integer \> 0 | The number of price steps between minimum and maximum price.|
+| *significance*           | unsigned integer      | The number of significant digits in the market price[3], 0 = undefined.|
+
 
 **Table 1 - Market basis attributes**
 
@@ -185,7 +186,7 @@ The cluster price is normally expressed as a floating point value, but can also 
 
 This is shown in the following example.
 
-<Image:>
+![](img-architecture/pricestep.png)
 
 **Figure 13 - Price, price step and NPU example**
 
@@ -198,9 +199,9 @@ There are two ways to express bids in PowerMatcher i3.
 1.  The demand as vector with floating point value for each price step between minimum and maximum price as defined by the market basis.
 2.  As a line curve define by price points connected with straight line segments.
 
-<Image:>
+![](img-architecture/bidline-curve.png)
 
-'''Figure 14 - Bid line curve example '''
+**Figure 14 - Bid line curve example**
 
 The above example a bid curve is show that defines a price step with 2 points:
 
@@ -229,11 +230,11 @@ In a future implementation the conversion from vector to curve and vector to vec
 
 ### AgentConnector and MatcherConnector
 
-<Image:>
+![](img-architecture/agent-matcher-connector.png)
 
 **Figure 15 - AgentConnector and MatcherConnector**
 
-<Image:>
+![](img-architecture/example-prot-conn-adapter.png)
 
 **Figure 16 - Example object diagram for protocol and connection adapters**
 
@@ -241,7 +242,7 @@ Note: one matcher adapter can proxy for multiple agents.
 
 ### Agent hierarchy in PowerMatcher Foundation
 
-<Image:>
+![](img-architecture/agent-hierarchy.png)
 
 **Figure 17 - Agent hierarchy in PowerMatcher Foundation**
 
@@ -249,7 +250,7 @@ Note: one matcher adapter can proxy for multiple agents.
 
 This PowerMatcher component performs the auctioning in the PowerMatcher cluster, and is the top level component in the dependency hierarchy of the PowerMatcher cluster. The auctioneer receives downstream bids from the cluster and publishes the cluster equilibrium price calculated from the most recently received set of bids. The price that is communicated contains a price and a market basis which enables the conversion to a normalized price or to any other market basis for other financial calculation purposes.
 
-<Image:>
+![](img-architecture/auctioneer-code-frag.png)
 
 **Figure 18 - Auctioneer code fragment**
 
@@ -264,7 +265,7 @@ This PowerMatcher component performs the auctioning in the PowerMatcher cluster,
 
 Equilibrium price calculation must return correct result for 6 different cases.
 
-<Image:>
+![](img-architecture/equilibrium-price-calc-cases.png)
 
 **Figure 19 - Equilibrium price calculation cases**
 
@@ -272,7 +273,7 @@ Equilibrium price calculation must return correct result for 6 different cases.
 
 A Concentrator is a PowerMatcher component that aggregates bids from its downstream cluster to a single bid that is forwarded upstream to another concentrator or to the auctioneer.
 
-<Image:>
+![](img-architecture/concentrator-code-frag.png)
 
 **Figure 20 - Concentrator code fragment**
 
@@ -287,7 +288,7 @@ In a PowerMatcher cluster the demand can be limited or reduced through market pr
 
 In the clipping approach a (variable) upper and/or lower capacity limit is set at the concentrator. Assume that the concentrator is receiving downstream bids that result in the aggregated bid curve as shown in the top-left curve of Figure 21.
 
-<Image:>
+![](img-architecture/peak-shave-clip.png)
 
 **Figure 21 - Peak shaving by clipping**
 
@@ -303,7 +304,7 @@ The capacity limits and the net effect of the resulting reduction are set by and
 
 In situations where only part of the total load on the substation (for example) is visible at the level of the PowerMatcher Concentrator, the approach most suitable the reduction transformation shown in Figure 22.
 
-<Image:>
+![](img-architecture/peak-shave-reduction.png)
 
 **Figure 22 - Peak shaving through reduction**
 
@@ -329,7 +330,7 @@ If, for example, an energy resource must run (for example, once turned the devic
 
 An Objective agent is a PowerMatcher agent that influences the market price to achieve a certain cluster objective through submitting bids to the auctioneer.
 
-<Image:>
+![](img-architecture/aggregation-objective-bid.png)
 
 **Figure 23 - Aggregation of the objective bid**
 
@@ -337,7 +338,7 @@ The downstream bids are aggregated by a Concentrator, as shown in the first exam
 
 ### The CSV Logging Agent
 
-<Image:>
+![](img-architecture/csv-logging-agent.png)
 
 **Figure 24 - The CSV Logging Agent**
 
@@ -346,7 +347,7 @@ The CSV Logging Agent is an example agent that receives PowerMatcher logging eve
 The Messaging subsystem
 -----------------------
 
-<Image:>
+![](img-architecture/messaging-subsystem.png)
 
 **Figure 25 - Messaging subsystem**
 
@@ -354,7 +355,7 @@ The Messaging subsystem
 
 A MessagingAdapter is the framework class for protocol, telemetry and custom messaging interfaces. It requires a messaging connection (another adapter).
 
-<Image:>
+![](img-architecture/messaging-adapter-connection-connector.png)
 
 **Figure 26 - MessagingAdapter, MessagingConnection and MessagingConnector**
 
@@ -362,7 +363,7 @@ A MessagingAdapter is the framework class for protocol, telemetry and custom mes
 
 Two messaging connection components have been implemented. One for the open source Eclipse Paho MQTTv3 client, one for the IBM MicroBroker MQTTv5 client.
 
-<Image:>
+![](img-architecture/mqttv3-connection-comp.png)
 
 **Figure 27 - Mqttv3Connection**
 
@@ -372,13 +373,13 @@ Two messaging connection components have been implemented. One for the open sour
 The PowerMatcher Messaging subsystem
 ------------------------------------
 
-<Image:>
+![](img-architecture/pm-messaging-subsystem.png)
 
 **Figure 28 - PowerMatcher Messaging subsystem**
 
 The PowerMatcher messaging protocol adapters proxy the Agent and Matcher roles. Agent and Matcher roles are implemented in separate adapters (can bridge between protocols).
 
-<Image:>
+![](img-architecture/pm-messaging-prot-adapters.png)
 
 **Figure 29 - PowerMatcher messaging protocol adapters**
 
@@ -386,7 +387,7 @@ The PowerMatcher messaging protocol adapters proxy the Agent and Matcher roles. 
 
 The PowerMatcher messaging protocol implemented in this release is based on the message structured proposed by NXP in protocol specification rev. 6 <sup>Fout:\\ Bron\\ van\\ verwijzing\\ niet\\ gevonden</sup>.
 
-<Image:>
+![](img-architecture/pm-nxp-han-prot-adapter.png)
 
 **Figure 30 - NXP PowerMatcher for the HAN rev. 6 protocol adapter**
 
@@ -399,7 +400,7 @@ The protocol defines two messages.
 
 The second PowerMatcher messaging protocol implemented in this release is an internal implementation that is a direct, but efficient, mapping of the market basis, price and bid info classes.
 
-<Image:>
+![](img-architecture/pm-internal-prot-adapter.png)
 
 **Figure 31 – The Internal PowerMatcher protocol adapter**
 
@@ -437,7 +438,7 @@ PowerMatcher/{clusterId}/+/+/*Log*
 The Telemetry Messaging subsystem
 ---------------------------------
 
-<Image:>
+![](img-architecture/telemetry-messaging-subsystem.png)
 
 **Figure 32 - Telemetry Messaging subsystem**
 
@@ -445,7 +446,7 @@ The Telemetry Messaging subsystem
 
 Telemetry captures event data in a generic format that we reuse from the West Orange project. In this release stream encoding from Java API is in XML, as specified in the next section.
 
-<Image:>
+![](img-architecture/telemetry-data-hierarchy.png)
 
 **Figure 33 - TelemetryData class hierarchy**
 
@@ -459,8 +460,8 @@ The message format is defined by the CPSSchema.xsd and can be found in 1.8.2.1. 
 
 The following table lists the most important element definitions for telemetry messages:
 
+| **Element**     | **Type** | **Description**  |
 |-----------------|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Element**     | **Type** | **Description**                                                                                                                                                                                                                                                               |
 | *namespaceId*   | string   | The id of the realm (customer, project, etc.) for the telemetry message. This is set to the PowerMatcher agent cluster id.                                                                                                                                                    |
 | *locationId*    | string   | The unique location id within the namespace for identifying the location where the equipment is installed. This attribute is optional and only required if the back-end system uses the locationId for dynamically updating the location of equipment from Topology messages. |
 | *equipmentId*   | string   | Unique id within the namespace for identifying the equipment. This is set to the PowerMatcher agent id.                                                                                                                                                                       |
@@ -484,241 +485,11 @@ There are no pre-defined values or formats for the string type fields and they a
 
 The following message illustrates an example of a telemetry message containing 3 measurements with 4 measurement values.
 
-<?xml version<nowiki>
-=</nowiki>*"1.0"* encoding=*"UTF-8"*?\>
-
-<cpss clusterId<nowiki>=</nowiki>*"WestOrange"* locationId=*"HCB ID"* equipmentId=*"Serial Number Electricity Meter"*
-
-equipmentType=*"electricityMeter"* xmlns=*"<http://www.ibm.com/CPSSSchema>"*
-
-xmlns:xsi=*"<http://www.w3.org/2001/XMLSchema-instance>"*
-
-xsi:schemaLocation=*"<http://www.ibm.com/CPSSSchema> CPSSSchema.xsd "*\>
-
-<measurement valueName<nowiki>=</nowiki>*"currentUsage"* units=*"W"*\>
-
-<singleValue value<nowiki>=</nowiki>*"1.0"* timestamp=*"2001-12-31T12:00:10.000+01:00"*/\>
-
-</measurement>
-
-<measurement valueName<nowiki>=</nowiki>*"meterReading"* units=*"Wh"*\>
-
-<singleValue value<nowiki>=</nowiki>*"2000.0"* timestamp=*"2001-12-31T12:00:00.000+01:00"*/\>
-
-<singleValue value<nowiki>=</nowiki>*"2010.0"* timestamp=*"2001-12-31T12:00:10.000+01:00"*/\>
-
-</measurement>
-
-<measurement units<nowiki>=</nowiki>*"Wh"* valueName=*"periodicUsage"*\>
-
-<singleValue value<nowiki>=</nowiki>*"10.0"* timestamp=*"2001-12-31T12:00:00.000+01:00"* period=*"60"*/\>
-
-</measurement>
-
-</cpss>
-
-This example and other examples are included in the code and serve as input for unit testing.
-
-#### XSD schema for telemetry and control messages
-
-The XML schema “CPPSSchema” defines a message format that can be used for telemetry, control, alert, request and response messages. It contains a collection of report element definitions types suitable for most plausible data types.
-
-<?xml version="1.0" encoding="UTF-8"?>
-<schema targetNamespace="http://www.ibm.com/CPSSSchema" elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.ibm.com/CPSSSchema">
-
-<element name="cpss" type="tns:CPSSType"></element>
-
-<complexType name="CPSSType">
-
-<choice>
-
-<element name="measurement" type="tns:MeasurementType" maxOccurs="unbounded" minOccurs="1"></element>
-
-<element name="status" type="tns:StatusType" maxOccurs="unbounded" minOccurs="1"></element>
-
-<element name="alert" type="tns:AlertType" maxOccurs="unbounded" minOccurs="1"></element>
-
-<element name="topology" type="tns:TopologyType" maxOccurs="unbounded" minOccurs="1"></element>
-
-<element name="control" type="tns:ControlType" maxOccurs="unbounded" minOccurs="1"></element>
-
-<element name="request" type="tns:RequestType" maxOccurs="unbounded" minOccurs="1"></element>
-
-<element name="response" type="tns:ResponseType" maxOccurs="unbounded" minOccurs="1"></element>
-
-</choice>
-
-<attribute name="namespaceId" type="string" use="optional"></attribute>
-
-<attribute name="locationId" type="string" use="optional"></attribute>
-
-<attribute name="equipmentType" type="string" use="required"></attribute>
-
-<attribute name="equipmentId" type="string" use="required"></attribute>
-
-</complexType>
-
-<complexType name="MeasurementType">
-
-<choice minOccurs="0" maxOccurs="unbounded">
-
-<element name="singleValue" type="tns:SingleDataValueType">
-
-</element>
-
-</choice>
-
-<attribute name="valueName" type="string" use="required"></attribute>
-
-<attribute name="units" type="string" use="required"></attribute>
-
-</complexType>
-
-<complexType name="StatusType">
-
-<choice minOccurs="0" maxOccurs="unbounded">
-
-<element name="singleValue" type="tns:SingleStatusValueType"></element>
-
-</choice>
-
-<attribute name="valueName" type="string" use="required"></attribute>
-
-</complexType>
-
-<complexType name="AlertType">
-
-<attribute name="value" type="string" use="required"></attribute>
-
-<attribute name="timestamp" type="dateTime" use="required"></attribute>
-
-</complexType>
-
-<complexType name="TopologyType">
-
-<choice minOccurs="0" maxOccurs="unbounded">
-
-<element name="add" type="tns:AddTopologyType"></element>
-
-<element name="delete" type="tns:DeleteTopologyType"></element>
-
-<element name="change" type="tns:ChangeTopologyType"></element>
-
-</choice>
-
-<attribute name="timestamp" type="dateTime" use="required"></attribute>
-
-<attribute name="workOrder" type="string" use="optional"></attribute>
-
-</complexType>
-
-<complexType name="ControlType">
-
-<attribute name="valueName" type="string" use="required"></attribute>
-
-<attribute name="value" type="string" use="required"></attribute>
-
-<attribute name="timestamp" type="dateTime" use="required"></attribute>
-
-</complexType>
-
-<complexType name="RequestType">
-
-<choice minOccurs="0" maxOccurs="unbounded">
-
-<element name="property" type="tns:PropertyType"></element>
-
-</choice>
-
-<attribute name="requestType" type="string" use="required"></attribute>
-
-<attribute name="requestId" type="string" use="optional"></attribute>
-
-<attribute name="timestamp" type="dateTime" use="required"></attribute>
-
-</complexType>
-
-<complexType name="ResponseType">
-
-<choice minOccurs="0" maxOccurs="unbounded">
-
-<element name="property" type="tns:PropertyType"></element>
-
-</choice>
-
-<attribute name="requestType" type="string" use="required"></attribute>
-
-<attribute name="requestId" type="string" use="required"></attribute>
-
-<attribute name="timestamp" type="dateTime" use="required"></attribute>
-
-</complexType>
-
-<complexType name="SingleDataValueType">
-
-<attribute name="value" type="float" use="required"></attribute>
-
-<attribute name="timestamp" type="dateTime" use="required"></attribute>
-
-<attribute name="period" type="int" use="optional"></attribute>
-
-</complexType>
-
-<complexType name="SingleStatusValueType">
-
-<attribute name="value" type="string" use="required"></attribute>
-
-<attribute name="timestamp" type="dateTime" use="required"></attribute>
-
-</complexType>
-
-<complexType name="AddTopologyType">
-
-<attribute name="childEquipmentType" type="string" use="required"></attribute>
-
-<attribute name="childEquipmentSubtype" type="string" use="optional"></attribute>
-
-<attribute name="childEquipmentId" type="string" use="required"></attribute>
-
-<attribute name="childEquipmentVersionNumber" type="string" use="optional"></attribute>
-
-</complexType>
-
-<complexType name="DeleteTopologyType">
-
-<attribute name="childEquipmentType" type="string" use="required"></attribute>
-
-<attribute name="childEquipmentId" type="string" use="required"></attribute>
-
-</complexType>
-
-<complexType name="ChangeTopologyType">
-
-<attribute name="childEquipmentType" type="string" use="required"></attribute>
-
-<attribute name="childEquipmentSubtype" type="string" use="optional"></attribute>
-
-<attribute name="childEquipmentId" type="string" use="required"></attribute>
-
-<attribute name="childEquipmentVersionNumber" type="string" use="optional"></attribute>
-
-</complexType>
-
-<complexType name="PropertyType">
-
-<attribute name="name" type="string" use="required"/>
-
-<attribute name="value" type="string" use="required"/>
-
-<attribute name="logging" type="boolean" default="true" use="optional"/>
-
-</complexType>
-
-</schema>
+TODO add example
 
 ### TelemetryAdapter and TelemetryConnector
 
-<Image:>
+![](img-architecture/telemetry-adapter-connector.png)
 
 **Figure 34 - TelemetryAdapter and TelemetryConnector**
 
@@ -727,7 +498,7 @@ The telemetry model should be generalized and abstracted out into service and pu
 The PowerMatcher Samples subsystem
 ----------------------------------
 
-<Image:>
+![](img-architecture/powermatcher-samples-subsystem.png)
 
 **Figure 35 - PowerMatcher Samples subsystem**
 
@@ -797,7 +568,7 @@ The OSGi Runtime subsystem
 
 Although PowerMatcher applications can be run as plain Java applications, the OSGi platform provides dynamic configuration and software updates.
 
-<Image:>
+![](img-architecture/osgi-runtime-subsystem.png)
 
 **Figure 36 - OSGi Runtime subsystem**
 
@@ -824,7 +595,7 @@ Other bundles are utility bundles needed on top of standard Equinox/Felix OSGi r
 
 There are 3 possible deployment options, as depicted in the following diagram: standalone with an embedded MicroBroker, standalone with an external broker, or distributed with a central enterprise broker.
 
-<Image:>
+![](img-architecture/osgi-runtime-deployment-opt.png)
 
 **Figure 37 - OSGi Runtime deployment options**
 
@@ -833,7 +604,7 @@ The Service Components subsystem
 
 Components are implemented according to the OSGi Service Component Model (SCM).
 
-<Image:>
+![](img-architecture/service-components-subsystem.png)
 
 **Figure 38 - Service Components subsystem**
 
@@ -849,7 +620,7 @@ Components are implemented according to the OSGi Service Component Model (SCM).
 
 Components to provide a messaging connection, using a tracker for MessagingConnectorService interfaces registered by other components that require a messaging connection.
 
-<Image:>
+![](img-architecture/mqttv3-connection-comp.png)
 
 **Figure 39 - Mqttv3ConnectionComponent and ConnectorTracker**
 
@@ -857,25 +628,17 @@ Components to provide a messaging connection, using a tracker for MessagingConne
 
 Component to provide a PowerMatcher protocol adapter, using a tracker for Agent- and MatcherConnectorService interfaces registered by PowerMatcher components that require either an Agent adapter or and Agent and a Matcher adapter.
 
-<Image:>
+![](img-architecture/protocol-adapter-component.png)
 
 **Figure 40 - Agent- and MatcherProtocolAdapterComponent**
 
 ### Telemetry Adapter Component
 
-<Image:>
+![](img-architecture/telemetry-adapter-component.png)
 
 **Figure 41 – TelemetryAdapterComponent**
 
 Components to provide an adapter for publishing and (optionally) receiving telemetry events, using a tracker for TelemetryConnectorService interfaces registered by other components that require a telemetry connection.
 
 ------------------------------------------------------------------------
-
-<references/>
-
-[1] <sup>See\\ [<http://mqtt.org>](http://mqtt.org/)\\ for\\ more\\ information\\ on\\ the\\ open\\ standard\\ MQ\\ Telemetry\\ protocol.</sup>
-
-[2] <sup><http://www.xe.com/iso4217.php></sup>
-
-[3] <sup>Significance\\ is\\ currently\\ not\\ used\\ in\\ the\\ PowerMatcher\\ i3\\ implementation,\\ as\\ the\\ price\\ steps\\ attribute\\ already\\ constrains\\ the\\ precision.\\ It\\ could\\ be\\ used\\ for\\ printing\\ numbers.</sup>
 
