@@ -11,3 +11,5 @@ PowerMatcher components.
 2.	Strict separation between PowerMatcher API and protocol layer.
 3.	Common PowerMatcher components like Auctioneer, Concentrator, etc.
 4.	Protocol adapter for MQ Telemetry messaging bus.
+
+The Powermatcher foundation will be discussed in more detail in the [[Architecture|Architecture]] section.
