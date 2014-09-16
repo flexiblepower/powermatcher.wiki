@@ -22,25 +22,19 @@ This figure shows the interaction between a software agent with the PowerMatcher
 
 The *Application Layer* implements an *Application Interface* for sending and receiving PowerMatcher and other events in a protocol independent manner. The *Application Interface* is implementation dependent. An example is PowerMatcher i3, where the Application Interface is implemented as a Java API.
 
-The application level protocol for PowerMatcher is specified in Fout: Bron van verwijzing niet gevonden, the telemetry and logging protocols are specified here.
-
 ### PowerMatcher broadband messaging protocol
 
 The broadband messaging protocol in PowerMatcher i3 is a binary internal protocol. It will be replaced with the standard broadband messaging protocol once the standard has been defined. The broadband protocol is labelled “INTERNAL\_v1”.
 
-The PowerMatcher broadband messaging protocol is specified in Fout: Bron van verwijzing niet gevonden.
-
 ### PowerMatcher narrowband messaging protocol
 
-The narrowband messaging protocol in PowerMatcher i3 is a highly optimized binary protocol that is based on the NXP PowerMatcher for the HAN protocol rev. 6 Fout: Bron van verwijzing niet gevonden. It will be replaced with the standard narrowband messaging protocol once the standard has been defined. The narrowband protocol is labelled “HAN\_rev6”.
-
-The PowerMatcher narrowband messaging protocol is also specified in Fout: Bron van verwijzing niet gevonden.
+The narrowband messaging protocol in PowerMatcher i3 is a highly optimized binary protocol that is based on the NXP PowerMatcher for the HAN protocol rev. 6. It will be replaced with the standard narrowband messaging protocol once the standard has been defined. The narrowband protocol is labelled “HAN\_rev6”.
 
 ### PowerMatcher logging messaging protocol
 
 The protocol adapters for the PowerMatcher broadband and narrowband protocol are also responsible for logging PowerMatcher events. Logging of the events is separated from the events themselves so that events can be logged selectively and with additional information.
 
-Logging is implementation specific and thus not part of the PowerMatcher protocols specified in Fout: Bron van verwijzing niet gevonden.
+Logging is implementation specific and thus not part of the PowerMatcher protocols.
 
 The PowerMatcher logging messaging protocol implemented in PowerMatcher i3 is covered in section 1.7.3.
 
@@ -84,11 +78,9 @@ The messaging transport supported in this release is the MQ Telemetry publish/su
 
 Currently popular languages (Java, C/C++, C\#/.NET) and platforms are supported. Examples of commercial MQTT-client software implementations are:
 
--   The redistributable Java and C clients supplied with IBM WebSphere MQ<sup>Fout:\\ Bron\\ van\\ verwijzing\\ niet\\ gevonden</sup>.
--   The MQTTv5 client and Micro Broker supplied with IBM Lotus Expeditor, which provides C, Java and .NET API’s (see Fout: Bron van verwijzing niet gevonden for documentation and code samples). MicroBroker supports bridging between MQTT brokers.
 -   The open-source Eclipse Paho C and Java MQTTv3 client connects to, but does not include, a broker. Can connect to Mosquitto, WebSphere MQ, ...
 
-PowerMatcher i3 supports both the MQTTv3 and the MQTTv5 protocol.
+PowerMatcher i3 supports both the MQTTv3 protocol.
 
 Agents, Adapters and the Messaging Bus
 --------------------------------------
@@ -385,7 +377,7 @@ The PowerMatcher messaging protocol adapters proxy the Agent and Matcher roles. 
 
 ### The NXP PowerMatcher for the HAN rev. 6 protocol adapter
 
-The PowerMatcher messaging protocol implemented in this release is based on the message structured proposed by NXP in protocol specification rev. 6 <sup>Fout:\\ Bron\\ van\\ verwijzing\\ niet\\ gevonden</sup>.
+The PowerMatcher messaging protocol implemented in this release is based on the message structured proposed by NXP in protocol specification rev. 6.
 
 ![](img-architecture/pm-nxp-han-prot-adapter.png)
 
