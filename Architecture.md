@@ -485,7 +485,148 @@ There are no pre-defined values or formats for the string type fields and they a
 
 The following message illustrates an example of a telemetry message containing 3 measurements with 4 measurement values.
 
-TODO add example
+```
+<?xml version<nowiki>
+=</nowiki>*"1.0"* encoding=*"UTF-8"*?\>
+
+<cpss clusterId<nowiki>=</nowiki>*"WestOrange"* locationId=*"HCB ID"* equipmentId=*"Serial Number Electricity Meter"*
+
+equipmentType=*"electricityMeter"* xmlns=*"<http://www.ibm.com/CPSSSchema>"*
+
+xmlns:xsi=*"<http://www.w3.org/2001/XMLSchema-instance>"*
+
+xsi:schemaLocation=*"<http://www.ibm.com/CPSSSchema> CPSSSchema.xsd "*\>
+
+<measurement valueName<nowiki>=</nowiki>*"currentUsage"* units=*"W"*\>
+
+<singleValue value<nowiki>=</nowiki>*"1.0"* timestamp=*"2001-12-31T12:00:10.000+01:00"*/\>
+
+</measurement>
+
+<measurement valueName<nowiki>=</nowiki>*"meterReading"* units=*"Wh"*\>
+
+<singleValue value<nowiki>=</nowiki>*"2000.0"* timestamp=*"2001-12-31T12:00:00.000+01:00"*/\>
+
+<singleValue value<nowiki>=</nowiki>*"2010.0"* timestamp=*"2001-12-31T12:00:10.000+01:00"*/\>
+
+</measurement>
+
+<measurement units<nowiki>=</nowiki>*"Wh"* valueName=*"periodicUsage"*\>
+
+<singleValue value<nowiki>=</nowiki>*"10.0"* timestamp=*"2001-12-31T12:00:00.000+01:00"* period=*"60"*/\>
+
+</measurement>
+
+</cpss>
+```
+
+This example and other examples are included in the code and serve as input for unit testing.
+
+####XSD schema for telemetry and control messages
+
+The XML schema “CPPSSchema” defines a message format that can be used for telemetry, control, alert, request and response messages. It contains a collection of report element definitions types suitable for most plausible data types. 
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<schema targetNamespace='http://www.ibm.com/CPSSSchema' elementFormDefault='qualified' xmlns='http://www.w3.org/2001/XMLSchema' xmlns:tns="http://www.ibm.com/CPSSSchema">
+    <element name="cpss" type="tns:CPSSType"></element>
+    
+    <complexType name="CPSSType">
+    	<choice>
+    		<element name="measurement" type="tns:MeasurementType" maxOccurs="unbounded" minOccurs="1"></element>
+    		<element name="status" type="tns:StatusType" maxOccurs="unbounded" minOccurs="1"></element>
+    		<element name="alert" type="tns:AlertType" maxOccurs="unbounded" minOccurs="1"></element>
+    		<element name="topology" type="tns:TopologyType" maxOccurs="unbounded" minOccurs="1"></element>
+    		<element name="control" type="tns:ControlType" maxOccurs="unbounded" minOccurs="1"></element>
+    		<element name="request" type="tns:RequestType" maxOccurs="unbounded" minOccurs="1"></element>
+    		<element name="response" type="tns:ResponseType" maxOccurs="unbounded" minOccurs="1"></element>
+    	</choice>
+    	<attribute name="namespaceId" type="string" use="optional"></attribute>
+    	<attribute name="locationId" type="string" use="optional"></attribute>
+    	<attribute name="equipmentType" type="string" use="required"></attribute>
+    	<attribute name="equipmentId" type="string" use="required"></attribute>
+    </complexType>
+    <complexType name="MeasurementType">
+        <choice minOccurs="0" maxOccurs="unbounded">
+    		<element name="singleValue" type="tns:SingleDataValueType">
+    		</element>
+    	</choice>
+    	<attribute name="valueName" type="string" use="required"></attribute>
+    	<attribute name="units" type="string" use="required"></attribute>
+    </complexType>
+    <complexType name="StatusType">
+        <choice minOccurs="0" maxOccurs="unbounded">
+    		<element name="singleValue" type="tns:SingleStatusValueType"></element>
+    	</choice>
+    	<attribute name="valueName" type="string" use="required"></attribute>
+    </complexType>
+    <complexType name="AlertType">
+    	<attribute name="value" type="string" use="required"></attribute>
+    	<attribute name="timestamp" type="dateTime" use="required"></attribute>
+    </complexType>
+    <complexType name="TopologyType">
+        <choice minOccurs="0" maxOccurs="unbounded">
+    		<element name="add" type="tns:AddTopologyType"></element>
+    		<element name="delete" type="tns:DeleteTopologyType"></element>
+    		<element name="change" type="tns:ChangeTopologyType"></element>
+        </choice>
+    	<attribute name="timestamp" type="dateTime" use="required"></attribute>
+    	<attribute name="workOrder" type="string" use="optional"></attribute>
+    </complexType>
+    <complexType name="ControlType">
+    	<attribute name="valueName" type="string" use="required"></attribute>
+    	<attribute name="value" type="string" use="required"></attribute>
+    	<attribute name="timestamp" type="dateTime" use="required"></attribute>
+    </complexType>
+    <complexType name="RequestType">
+        <choice minOccurs="0" maxOccurs="unbounded">
+    		<element name="property" type="tns:PropertyType"></element>
+        </choice>
+    	<attribute name="requestType" type="string" use="required"></attribute>
+    	<attribute name="requestId" type="string" use="optional"></attribute>
+    	<attribute name="timestamp" type="dateTime" use="required"></attribute>
+    </complexType>
+    <complexType name="ResponseType">
+        <choice minOccurs="0" maxOccurs="unbounded">
+    		<element name="property" type="tns:PropertyType"></element>
+        </choice>
+    	<attribute name="requestType" type="string" use="required"></attribute>
+    	<attribute name="requestId" type="string" use="required"></attribute>
+    	<attribute name="timestamp" type="dateTime" use="required"></attribute>
+    </complexType>
+    
+    <complexType name="SingleDataValueType">
+    	<attribute name="value" type="float" use="required"></attribute>
+    	<attribute name="timestamp" type="dateTime" use="required"></attribute>
+    	<attribute name="period" type="int" use="optional"></attribute>
+    </complexType>
+    <complexType name="SingleStatusValueType">
+    	<attribute name="value" type="string" use="required"></attribute>
+    	<attribute name="timestamp" type="dateTime" use="required"></attribute>
+    </complexType>
+    <complexType name="AddTopologyType">
+    	<attribute name="childEquipmentType" type="string" use="required"></attribute>
+    	<attribute name="childEquipmentSubtype" type="string" use="optional"></attribute>
+    	<attribute name="childEquipmentId" type="string" use="required"></attribute>
+    	<attribute name="childEquipmentVersionNumber" type="string" use="optional"></attribute>
+    </complexType>
+    <complexType name="DeleteTopologyType">
+    	<attribute name="childEquipmentType" type="string" use="required"></attribute>
+    	<attribute name="childEquipmentId" type="string" use="required"></attribute>
+    </complexType>
+    <complexType name="ChangeTopologyType">
+    	<attribute name="childEquipmentType" type="string" use="required"></attribute>
+    	<attribute name="childEquipmentSubtype" type="string" use="optional"></attribute>
+    	<attribute name="childEquipmentId" type="string" use="required"></attribute>
+    	<attribute name="childEquipmentVersionNumber" type="string" use="optional"></attribute>
+    </complexType>
+    <complexType name="PropertyType">
+		<attribute name="name" type="string" use="required"/>
+		<attribute name="value" type="string" use="required"/>
+		<attribute name="logging" type="boolean" default="true" use="optional"/>
+    </complexType>
+</schema>
+```
 
 ### TelemetryAdapter and TelemetryConnector
 
