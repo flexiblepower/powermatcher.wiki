@@ -66,4 +66,5 @@ Click on the `Browse` button on top of the screen. It will automatically go to t
 Finally, we have to select the Bndtools perspective. A perspective is a configuration of the Eclipse user interface which is made for a specific tasks. You can select a perspective by clicking `Window`, `Open perspective` and than `Other...`. Double click on `Bndtools` to open the Bndtools perspective.
 
 You're all set to start developing! Your eclipse IDE should look like the picture below.
+
 ![](img-setting-up-your-ide/workspace.png)
