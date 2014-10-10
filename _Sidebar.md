@@ -16,5 +16,4 @@
     - [[OSGI Runtime subsystem|Architecture#the-osgi-runtime-subsystem]]
     - [[Service Components subsystem|Architecture#the-service-components-subsystem]]
   - [[2. Setting up your IDE|SettingUpYourIDE]]
-  - [[3. Using the workspace|Workspace]]
   - [[Frequently asked questions|FAQ]]
