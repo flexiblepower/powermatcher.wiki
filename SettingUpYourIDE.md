@@ -16,7 +16,7 @@ sudo apt-get install openjdk-7-jdk
 ```
 
 ## Installing Eclipse
-The preferred IDE for developing apps for FPAI is Eclipse, currently at version Kepler. The FPAI heavily uses bnd for developing OSGi-bundles, and Eclipse has an excellent plug-in for bnd.
+The preferred IDE for developing apps for Powermatcher is Eclipse, currently at version Kepler. Powermatcher heavily uses bnd for developing OSGi-bundles, and Eclipse has an excellent plug-in for bnd.
 
 The latest version of Eclipse can be downloaded from [http://www.eclipse.org/downloads/](http://www.eclipse.org/downloads/). The Standard Eclipse distribution or the Eclipse IDE for Java Developers version is preferred. Be careful to select the right version for your platform. Eclipse is provided as a zip archive. It doesn't have an installer. Just extract Eclipse to a location which is convenient for you.
 
@@ -28,7 +28,7 @@ There are several ways can use Git. You could use the GitHub Desktop Client ([Wi
 For more details on using Git we recommend reading the [Git Pro book](http://git-scm.com/book). You can read it online for free.
 
 ## Cloning the example repository
-In this guide we will use the `fpai-examples` repository. This repository contains simple examples of Apps for the FPAI. You can find the repository [here](https://github.com/flexiblepower/fpai-examples).
+In this guide we will use the `powermatcher` repository. This repository contains the Powermatcher foundation (core packages) and a simulation. You can find the repository [here](https://github.com/flexiblepower/powermatcher).
 
 First of all, there are two ways of using the Git repository. If you only want to fiddle around with the examples, you can just check out the repository with HTTPS. This way you don't have to create a Github account. Changes you make to the code will only stay on your machine.
 
@@ -49,7 +49,7 @@ git clone https://github.com/flexiblepower/powermatcher.git
 Git will create a directory named `powermatcher` inside the `C:\Code` directory with the source code.
 
 ## Starting Eclipse
-Now it is time to start Eclipes. The first thing Eclipse asks is the location of your workspace. For the FPAI, each repository is also a workspace. So select the directory you just checked out (`C:\Code\powermatcher).
+Now it is time to start Eclipse. The first thing Eclipse asks is the location of your workspace. The Powermatcher repository is also a workspace. So select the directory you just checked out (`C:\Code\powermatcher).
 
 When you start Eclipse for the first time it will show you the Welcome page. You can close it.
 
