@@ -3,6 +3,9 @@
 - [[Release Policy|ReleasePolicy]]
 - [[Coding Conventions|CodingConventions]]
 - [[Branching|Branching]]
+- [[Continuous integration|ContinuousIntegration]]
+- Architecture
+
 - Developer's Guide
   - [[1. Architecture|Architecture]]
     - [[Powermatcher protocol|Architecture#powermatcher-protocol]]
