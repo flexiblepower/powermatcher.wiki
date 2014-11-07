@@ -22,3 +22,9 @@ The coding conventions for the FPAI projects are captured in the project setting
 * Block statements should always use brackets, even when it is a single statement.
 * Make private variable in classes final as much as possible. For data object, prefer to make them immutable.
 * For member access, the this. qualifier should only be used when necessary.
+
+### Example code
+
+***
+
+Below is an piece of dummy code to show what the effect of these rules are:
