@@ -19,7 +19,8 @@
     - [[Deployment options|DeploymentOptions]]
     - [[Running PM examples|RunningPMExamples]]
 - [[How to contribute to PM community|PMCommunity]]
-[[old]]
+
+- [[old]]
 - Developer's Guide
   - [[1. Architecture|Architecture]]
     - [[Powermatcher protocol|Architecture#powermatcher-protocol]]
