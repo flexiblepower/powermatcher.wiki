@@ -29,10 +29,10 @@ In the package explorer you see your packages. These contain you normal `src and
 An example from `net.powermatcher.examples:
 
 ```
-Bundle-Version: 1.0.0.${tstamp}
 -buildpath: net.powermatcher.api;version=latest,\
 	    slf4j.api,\
 	    biz.aQute.bnd.annotation
+Bundle-Version: 1.0.0.${tstamp}
 Private-Package:  net.powermatcher.examples
 Service-Component:  *
 ```
