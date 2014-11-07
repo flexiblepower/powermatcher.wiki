@@ -2,6 +2,7 @@
 - [[Release Notes|ReleaseNotes]]
 - [[Release Policy|ReleasePolicy]]
 - [[Coding Conventions|CodingConventions]]
+- [[Branching|Branching]]
 - Developer's Guide
   - [[1. Architecture|Architecture]]
     - [[Powermatcher protocol|Architecture#powermatcher-protocol]]
