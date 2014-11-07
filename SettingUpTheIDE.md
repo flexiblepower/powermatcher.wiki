@@ -1,4 +1,4 @@
-![test image](PMapiconcentrtor.jpg)# Introduction
+![test image](PMapiconcentrator.jpg)# Introduction
 
 ***
 
