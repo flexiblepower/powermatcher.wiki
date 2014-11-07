@@ -26,17 +26,15 @@ In the package explorer you see your packages. These contain you normal `src and
 - Service-Component: where to look for components for the service registry
 - Private-Package: which packages are for use within this bundle only.
 
-An example from `flexiblepower.simulation.pvpanel`:
+An example from `net.powermatcher.examples:
 
 ```
--buildpath:  \
-  ${default-buildpath},\
-  javax.servlet;version='latest',\
-  org.apache.felix.scr
-
-Bundle-Version: 2.0.0.${qualifier}
-Export-Package: org.flexiblepower.simulation.pvpanel
-Service-Component: org.flexiblepower.simulation.pvpanel.*
+Bundle-Version: 1.0.0.${tstamp}
+-buildpath: net.powermatcher.api;version=latest,\
+	    slf4j.api,\
+	    biz.aQute.bnd.annotation
+Private-Package:  net.powermatcher.examples
+Service-Component:  *
 ```
 
 ## Bundles
