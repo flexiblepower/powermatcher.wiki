@@ -9,7 +9,7 @@
     - [[Core components|CoreComponents]]
     - [[Extention components|ExtentionComponents]]
     - [[Examples|Examples]]
-- [[Working with OSGI|WorkingWithOSGI]]
+- [[Working with OSGI|OSGi]]
 - [[PM tutorial|PMTutorial]]
     - [[Setting up the IDE|SettingUpTheIDE]]
     - [[Simple PM cluster|SimplePMCluster]]
