@@ -1,5 +1,5 @@
 # OSGi, Bndtools and the Felix Web Console
-![](370px-Osgi_framework.svg.png)
+![](Osgi_framework.png)
 
 ** Figure: where OSGi comes in compared to Java **
 
