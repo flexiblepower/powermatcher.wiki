@@ -12,3 +12,7 @@ First of all, the Java Development Kit (a.k.a. the JDK) needs to be installed. T
 To check if you have installed the JDK you can execute the command javac -version on the command line. Windows users can access the command line through Start menu, press Run, type cmd and click the OK button. If the JDK is installed you should see the version number. If the JDK is not installed you should get a warning indicating that the command could not be found.
 
 Windows and Mac users can download the JDK from http://www.oracle.com/technetwork/java/javase/downloads/index.html. Linux users can install Java through their package manager. OpenJDK also works fine. For example, Ubuntu users can install the JDK with the following commands:
+
+sudo apt-get update
+sudo apt-get install openjdk-7-jdk
+
