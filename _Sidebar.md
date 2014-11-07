@@ -11,7 +11,14 @@
     - [[Examples|Examples]]
 - [[Working with OSGI|WorkingWithOSGI]]
 - [[PM tutorial|PMTutorial]]
-
+    - [[Setting up the IDE|SettingUpTheIDE]]
+    - [[Simple PM cluster|SimplePMCluster]]
+    - [[Advanced PM cluster|AdvancedPMCluster]]
+    - [[Creation of a device agent|CreationOfDeviceAgent]]
+    - [[Cluster manipulation|ClusterManipulation]]
+    - [[Deployment options|DeploymentOptions]]
+    - [[Running PM examples|RunningPMExamples]]
+- [[How to contribute to PM community|PMCommunity]]
 
 - Developer's Guide
   - [[1. Architecture|Architecture]]
