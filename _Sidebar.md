@@ -4,7 +4,14 @@
 - [[Coding Conventions|CodingConventions]]
 - [[Branching|Branching]]
 - [[Continuous integration|ContinuousIntegration]]
-- Architecture
+- [[Architecture]]
+    - [[PM overview|PMOverview]]
+    - [[Core components|CoreComponents]]
+    - [[Extention components|ExtentionComponents]]
+    - [[Examples|Examples]]
+- [[Working with OSGI|WorkingWithOSGI]]
+- [[PM tutorial|PMTutorial]]
+
 
 - Developer's Guide
   - [[1. Architecture|Architecture]]
