@@ -1,13 +1,13 @@
 # OSGi, Bndtools and the Felix Web Console
-![](370px-Osgi_framework.svg.png)
+![](Osgi_framework.png)
 
 ** Figure: where OSGi comes in compared to Java **
 
 OSGi (Open Service Gateway initiative) is a specification for a service platform that enables a dynamic component model in Java. This means it is a layer on top of Java, that makes it possible to register and use bundles of modules and services. This makes separation of responsibilities easy and allows for separation of the API and it's implementation in compiled packages.
 
-This page briefly describes all the necessary concepts which are required to start developing for the FPAI. There are of course other resources which describe OSGi in much more detail.
+This page briefly describes all the necessary concepts which are required to start developing in Powermatcher. There are of course other resources which describe OSGi in much more detail.
 
-The FPAI runs on top of the Apache Felix OSGi framework. For developing we recommend using the Apache Felix Web Console. For development we use Eclipse in combination with Bndtools.
+Powermatcher runs on top of the Apache Felix OSGi framework. For developing we recommend using the Apache Felix Web Console. For development we use Eclipse in combination with Bndtools.
 
 ## Your workspace
 If you followed the steps in [[Setting up your IDE|SettingUpYourIDE]], you should now have Eclipse with the Bndtools perspective.
@@ -26,17 +26,15 @@ In the package explorer you see your packages. These contain you normal `src and
 - Service-Component: where to look for components for the service registry
 - Private-Package: which packages are for use within this bundle only.
 
-An example from `flexiblepower.simulation.pvpanel`:
+An example from `net.powermatcher.examples:
 
 ```
--buildpath:  \
-  ${default-buildpath},\
-  javax.servlet;version='latest',\
-  org.apache.felix.scr
-
-Bundle-Version: 2.0.0.${qualifier}
-Export-Package: org.flexiblepower.simulation.pvpanel
-Service-Component: org.flexiblepower.simulation.pvpanel.*
+-buildpath: net.powermatcher.api;version=latest,\
+	    slf4j.api,\
+	    biz.aQute.bnd.annotation
+Bundle-Version: 1.0.0.${tstamp}
+Private-Package:  net.powermatcher.examples
+Service-Component:  *
 ```
 
 ## Bundles
@@ -57,11 +55,11 @@ In the [[Previous Chapter|SettingUpYourIDE]] you have installed Bndtools. Bndtoo
 ## Bnd Repositories
 Bndtools features a pluggable repository model for bundles, that may be referenced at build-time and also used to satisfy runtime dependencies. In eclipse it shows a Repositories view, which shows which bundles are available for your convienience. Bndtools automatically calculates imports and resolves dependensies using the repositories.
 
-## Running the FPAI
-FPAI can be run from Eclipse using a `.bndrun` file, typically placed in the `cnf` folder. It is advised to have a `bndrun` file for each use case, e.g. running all integration tests, just testing your new code or running only the core. In the `bndrun` file you specify which framework to use, the Java EE version, and most importantly, which bundles are required to run under Run Requirements. Bndtools then can resolve which bundles are needed in run bundles. Make sure you add all the required bundles under Run Requirements and make sure it resolves, or else running FPAI will fail.
+## Running Powermatcher
+Powermatcher can be run from Eclipse using a `.bndrun` file, placed in the project folder. It is advised to have a `bndrun` file for each use case, e.g. running all integration tests, just testing your new code or running only the core. In the `bndrun` file you specify which framework to use, the Java EE version, and most importantly, which bundles are required to run under Run Requirements. Bndtools then can resolve which bundles are needed in run bundles. Make sure you add all the required bundles under Run Requirements and make sure it resolves, or else running Powermatcher will fail.
 
 ## The Apache Felix Web Console
 ![The Apache Felix Web Console](felix_config_mgr.png)
 Apache Felix has a web console, which can be found at http://localhost:8080/system/console/bundles/ . The default username and password are admin. Inside the web console, under  you can see which bundles are running and you can add configurations. Most of the time you will have to add a configuration in order to make a bundle run (otherwise it will be registered, but not active). This is also the case when a bundle is available, but not used anywhere. If a bunle has unsatisfied dependensies, it is shown as unsatisfied.
 
-Next up is the [[Tutorial|Tutorial]]
+Next up is the [[Tutorial|PMTutorial]]
