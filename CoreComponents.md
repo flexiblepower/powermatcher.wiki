@@ -6,6 +6,7 @@
 
 ![](APIandCOREPM.png)
 
+
 ***Package: net.powermacther.api***
 
 ***AgentRole:*** 
@@ -29,6 +30,7 @@ current time could be the actual time, or it could be the simulated time that
 is advancing at different a rate or stepwise.
 
 
+
 ***Package: net.powermacther.api.data***
 
 ***Bid:***
@@ -48,6 +50,7 @@ Price is an immutable type specifying a PowerMatcher market price.
 
 ***PricePoint:***
 A data class that defines a price point in a bid curve. A price point specifies the demand at a specific price.
+
 
 
 ***Package: net.powermacther.api.monitoring***
