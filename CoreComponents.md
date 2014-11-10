@@ -1,4 +1,5 @@
-### API and core components PowerMatcher
+API and core components PowerMatcher
+-----------------------------------
 
 ***
 
@@ -7,8 +8,8 @@
 ![](APIandCOREPM.png)
 
 
-***Package: net.powermacther.api***
------------------------------------
+### Package: net.powermacther.api
+
 
 ***AgentRole:*** 
 A AgentRole defines the interface for classes that can receive a
