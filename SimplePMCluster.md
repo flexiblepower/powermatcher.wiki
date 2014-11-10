@@ -8,7 +8,7 @@ In this part of the tutorial, we will be creating two simple PM clusters. Our fi
 
 ## Starting up Powermatcher in OSGI
 
-The powermatcher repository has an `examples` bundle, containing example implementations of the core and API classes and interfaces. In this example, out device agent will be PVPanel class. More information on how to build your own device agent can be found in the [Creation of a device agent](CreationOfDeviceAgent) section.
+The powermatcher repository has an `examples` bundle, containing example implementations of the core and API classes and interfaces. In this example, our device agent will be the PVPanel class. More information on how to build your own device agent can be found in the [Creation of a device agent](CreationOfDeviceAgent) section.
 
 In eclipse, open `examples.bndrun` in the `net.powermatcher.examples` project. Click on `Run OSGi` to fire up the Apache Felix service.
 
