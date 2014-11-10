@@ -5,9 +5,11 @@
 In this part of the tutorial, we will start by creating a simple PM cluster. Our first cluster will have an Auctioneer, a Concentrator and one pvpanel (photovoltaic panel). Once that cluster is up and running, we will add a second pvpanel.
 
 ![Simple Cluster with one device agent](simple_tree.png)
+
 **Cluster with one device agent**
 
 ![Simple Cluster with two device agents](simple_tree2.png)
+
 **Cluster with two device agents**
 
 ## Starting Powermatcher in OSGI
