@@ -8,6 +8,7 @@
 
 
 ***Package: net.powermacther.api***
+-----------------------------------
 
 ***AgentRole:*** 
 A AgentRole defines the interface for classes that can receive a
@@ -30,8 +31,8 @@ current time could be the actual time, or it could be the simulated time that
 is advancing at different a rate or stepwise.
 
 
-
 ***Package: net.powermacther.api.data***
+----------------------------------------
 
 ***Bid:***
 Bid is an immutable type specifying a bid curve in either price points
@@ -54,6 +55,7 @@ A data class that defines a price point in a bid curve. A price point specifies 
 
 
 ***Package: net.powermacther.api.monitoring***
+----------------------------------------------
 
 ***IncomingBidUpdateEvent:***
 An IncomingBidUpdateEvent is sent when an AgentRole receives
