@@ -8,13 +8,13 @@ In this part of the tutorial, we will be creating two simple PM clusters. Our fi
 
 We will do this by following the following steps:
 
-  1 Starting up Powermatcher in OSGI
-  2 Configuring powermatcher
-2.1 Configuring the Auctioneer
-2.2 Configuring the Concentrator
-2.3 Configuring the PVPanel
-2.4 Linking everything together with the session manager
-3 interpreting the powermatcher log
+  1. Starting up Powermatcher in OSGI
+  2. Configuring powermatcher
+  2.1. Configuring the Auctioneer
+  2.2. Configuring the Concentrator
+  2.3. Configuring the PVPanel
+  2.4. Linking everything together with the session manager
+  3. interpreting the powermatcher log
 
 
 ## 1 Starting up Powermatcher in OSGI
