@@ -34,3 +34,22 @@ The auctioneer sends price updates to the concentrator.
 The device agent will send bid updates to the concentrator. The device agent will send a bid to the matcher part of the concentrator and the agent part of the concentrator will send a bid to the auctioneer.
 
 The auctioneer will send a price to the agent part of the concentrator and the matcher part of the concentrator sends a price to the device agent.
+
+
+### Sessions
+
+***
+
+![](sessionManager.png)
+
+
+The image illustrates the connections between device agents with a concentrator and a concentrator with an auctioneer.
+These connections are established through an AgentRole object and a matcherRole object.
+
+The DeviceAgent will connect to a matcher by the interface of the AgentRole to the concentrator.
+The Session: a matcherRole and an agentRole. 
+
+The sessionManager receives from OSGI a matcherRole and an agentId and connects the matcherRole  and agentId  by a session object.
+
+Example: An auctioneer with id “auctioneer” and a concentrator with id “concentrator”. The sessionmanager will receive an update.
+OSGI offers a new sessionId. With the reveived id’s from auctioneer and concentrator, the agent and matcher will connected.
