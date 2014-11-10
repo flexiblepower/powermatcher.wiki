@@ -28,7 +28,7 @@ There are several ways can use Git. You could use the GitHub Desktop Client ([Wi
 For more details on using Git we recommend reading the [Git Pro book](http://git-scm.com/book). You can read it online for free.
 
 ## Cloning the example repository
-In this guide we will use the `powermatcher` repository and checkout the `development` branch. This repository contains the api and core projects, needed to run powermatcher and one project with examples. You can find the repository [on GitHub](https://github.com/flexiblepower/powermatcher).
+In this guide we will use the `powermatcher` repository and checkout the `development` branch. This repository contains the api and core bundles, needed to run powermatcher and one bundle with examples. You can find the repository [on GitHub](https://github.com/flexiblepower/powermatcher).
 
 First of all, there are two ways of using the Git repository. If you only want to fiddle around with the examples, you can just check out the repository with HTTPS. This way you don't have to create a Github account. Changes you make to the code will only stay on your machine.
 
