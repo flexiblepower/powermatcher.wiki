@@ -25,3 +25,12 @@ An auctioneer inherits from a matcherRole and connects to the auctioneer by call
 The auctioneer sends price updates to the concentrator.
 
 
+### Update price and update bid
+
+***
+
+![](bid_price_through_tree_PM.png)
+
+The device agent will send bid updates to the concentrator. The device agent will send a bid to the matcher part of the concentrator and the agent part of the concentrator will send a bid to the auctioneer.
+
+The auctioneer will send a price to the agent part of the concentrator and the matcher part of the concentrator sends a price to the device agent.
