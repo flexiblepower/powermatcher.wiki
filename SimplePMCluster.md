@@ -6,6 +6,14 @@ In this part of the tutorial, we will be creating two simple PM clusters. Our fi
 
 ![Simple Clusters](simple_clusters.png)
 
+We will do this by following the following steps:
+
+  1. Startup the OSGI server
+  2. Configure Actioneer
+  3. Configure Concentrator
+  4. Configure PVAgent
+  5. Configure SessionManager (add twee sessions)
+
 ## Starting up Powermatcher in OSGI
 
 The powermatcher repository has an `examples` bundle, containing example implementations of the core and API classes and interfaces. In this example, our device agent will be the PVPanel class. More information on how to build your own device agent can be found in the [Creation of a device agent](CreationOfDeviceAgent) section.
@@ -34,17 +42,21 @@ Click on the + button at the end of the `Auctioneer config` line to create a new
 
 ### Configuring the Concentrator and the PVPanel
 
-A `Concentrator` and `PVPanel` instance are created in the same way. Keep the default values, except for `Price update rate`, which will be set to `10` seconds in both cases.
+A `Concentrator` instance is created in the same way as the `Concentrator`. Keep the default values, except for `Price update rate`, which will be set to `10` seconds.
 
 ![Configuring the Concentrator](concentrator_config.png)
 
-***
+### Configuring the PVPanel
+
+A `PVPanel` instance are created in the same way as the `Concentrator` and the `Auctioneer`. Keep the default values, except for `Price update rate`, which will be set to `10` seconds.
 
 ![Configuring the PVPanel](pvpanel_config.png)
 
 ### Linking everything together with the session manager
 
 The session manager holds a list of all active connections. To add lines, click on the edit button on the `Session manager config` line. An `AgentRole` and a `MatcherRole` are linked with the template `AgentRole::MatcherRole`.
+
+![sessions](sessions_sessionmanager.png)
 
 An `Auctioneer` is a `MatcherRole` and the `Concentrator` has an `AgentRole` towards the `Auctioneer`:
 
