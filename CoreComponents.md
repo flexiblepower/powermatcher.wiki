@@ -32,8 +32,7 @@ current time could be the actual time, or it could be the simulated time that
 is advancing at different a rate or stepwise.
 
 
-***Package: net.powermacther.api.data***
-----------------------------------------
+### Package: net.powermacther.api.data
 
 ***Bid:***
 Bid is an immutable type specifying a bid curve in either price points
@@ -54,9 +53,7 @@ Price is an immutable type specifying a PowerMatcher market price.
 A data class that defines a price point in a bid curve. A price point specifies the demand at a specific price.
 
 
-
-***Package: net.powermacther.api.monitoring***
-----------------------------------------------
+### Package: net.powermacther.api.monitoring
 
 ***IncomingBidUpdateEvent:***
 An IncomingBidUpdateEvent is sent when an AgentRole receives
