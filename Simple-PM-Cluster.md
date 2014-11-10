@@ -121,6 +121,6 @@ Then all we have to do is add this new session to the session manager:
 pvpanel2::concentrator
 ```
 
-![Session manager configuration](session_manager_config.png)
+![Session manager configuration](session_manager2_config.png)
 
 Now you have a cluster with 2 PVPanels
