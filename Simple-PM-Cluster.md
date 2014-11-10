@@ -4,7 +4,11 @@
 
 In this part of the tutorial, we will start by creating a simple PM cluster. Our first cluster will have an Auctioneer, a Concentrator and one pvpanel (photovoltaic panel). Once that cluster is up and running, we will add a second pvpanel.
 
-![Simple cluster setup](simple_tree.png)
+![Simple Cluster with one device agent](simple_tree.png)
+**Cluster with one device agent**
+
+![Simple Cluster with two device agents](simple_tree2.png)
+**Cluster with two device agents**
 
 ## Starting Powermatcher in OSGI
 
@@ -62,7 +66,7 @@ Click save to save the configuration. All 3 components will now be linked in ses
 
 ![Session manager configuration](session_manager_config.png)
 
-### interpreting the powermatcher log
+## interpreting the powermatcher log
 
 In console view in eclipse, powermatcher and felix will log transactions.
 
@@ -109,7 +113,16 @@ DEBUG n.powermatcher.examples.PVPanelAgent - Received price update [Price{curren
 ```
 The pvpanel recieves an updated price from the concentrator and notifies all of its observers
 
+## Adding a second pvpanel
 
+Adding a second pvpanel to our cluster is easy. Go back to the configuration manager and click on the + button on the `PVPAnel config` line. This one will also have a timeout of 10 seconds, but it needs a different id. 2
+ instances cannot have the same id. We will name it `pvpanel2`.
 
+![Configuring the second PVPanel](pvpanel2_config.png)
+Then all we have to do is add this new session to the session manager:
 
-whipe space!!
+```
+pvpanel2::concentrator
+```
+
+![Session manager configuration](session_manager_config.png)
