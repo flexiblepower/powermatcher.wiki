@@ -52,4 +52,4 @@ The Session: a matcherRole and an agentRole.
 The sessionManager receives from OSGI a matcherRole and an agentId and connects the matcherRole  and agentId  by a session object.
 
 Example: An auctioneer with id “auctioneer” and a concentrator with id “concentrator”. The sessionmanager will receive an update.
-OSGI offers a new sessionId. With the reveived id’s from auctioneer and concentrator, the agent and matcher will connected.
+OSGI offers a new sessionId. With the reveived id’s from auctioneer and concentrator, the agent and matcher will be connected.
