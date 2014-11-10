@@ -2,19 +2,19 @@
 
 ## Overview
 
-In this part of the tutorial, we will creating two simple PM clusters. Our first cluster will have an Auctioneer, a Concentrator and one pvpanel (photovoltaic panel). Once that cluster is up and running, we will add a second pvpanel to this running cluster.
+In this part of the tutorial, we will be creating two simple PM clusters. Our first cluster will have an Auctioneer, a Concentrator and one PVPanel (photovoltaic panel). Once that cluster is up and running, we will add a second PVPanel to this running cluster.
 
 ![Simple Clusters](simple_clusters.png)
 
 ## Starting up Powermatcher in OSGI
 
-The powermatcher repository has an `examples` bundle, containing example implemantations of the core and API classes and interfaces. In this example, out device agent will be PVPanel class. More information on how to build your own device agent can be found in the [Creation of a device agent](CreationOfDeviceAgent) section.
+The powermatcher repository has an `examples` bundle, containing example implementations of the core and API classes and interfaces. In this example, out device agent will be PVPanel class. More information on how to build your own device agent can be found in the [Creation of a device agent](CreationOfDeviceAgent) section.
 
-In eclipse, open `examples.bndrun` in the `net.powermatcher.examples` project. Click on `Run OSGi` to fire up the felix.
+In eclipse, open `examples.bndrun` in the `net.powermatcher.examples` project. Click on `Run OSGi` to fire up the Apache Felix service.
 
 ![eclipse example.bndrun](eclipse_example_bndrun.png)
 
-Felix will start logging to the eclipse console. When `[INFO] Started Jetty ... at port(s) HTTP:8080 on context path /` appears, the webconsole is loaded and ready for use. Open your favourite webbrowser and go to [http://localhost:8080/system/console/components](http://localhost:8080/system/console/components) 
+Felix will start logging to the eclipse console. When `[INFO] Started Jetty ... at port(s) HTTP:8080 on context path /` appears, the webconsole has been loaded and is ready for use. Open your favourite web browser and go to [http://localhost:8080/system/console/components](http://localhost:8080/system/console/components) 
 
 ![OSGi components](felix_components.png)
 
@@ -52,7 +52,7 @@ An `Auctioneer` is a `MatcherRole` and the `Concentrator` has an `AgentRole` tow
 concentrator::auctioneer
 ```
 
-When you entered this line, click on the + button to add another session. The `Concentrator` has a `MatcherRole` towards the `PVPanel`:
+After you enter this line, click on the + button to add another session. The `Concentrator` has a `MatcherRole` towards the `PVPanel`:
 
 ```
 pvpanel::concentrator
@@ -110,7 +110,7 @@ DEBUG n.powermatcher.examples.PVPanelAgent - Received price update [Price{curren
 ```
 The `pvpanel` recieves an updated price from the `concentrator` and notifies all of its observers
 
-## Adding a second pvpanel
+## Adding a second PVPanel
 
 Adding a second PVPanel to our cluster is easy. Go back to the configuration manager and once again, click on the + button on the `PVPAnel config` line. This one will also have a timeout of 10 seconds, but it needs a different id. 2 instances cannot have the same id. We will name it `pvpanel2`.
 
