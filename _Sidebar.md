@@ -5,6 +5,7 @@
 - [[Branching|Branching]]
 - [[Continuous integration|ContinuousIntegration]]
 - [[Architecture]]
+- [[Architecture new]]
     - [[PM overview|PMOverview]]
     - [[Core components|CoreComponents]]
     - [[Extention components|ExtentionComponents]]
