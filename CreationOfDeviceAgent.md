@@ -253,7 +253,7 @@ The only thing left to to now, is add the `@Reference` annotation to `setTimeSer
     }
 ```
 
-That's it! You just created a Basic device agent. You can now fire up OSGI like we did in [SimplePMCluster](Simple PM cluster) section and add a `Freezer` to the mix.
+That's it! You just created a Basic device agent. You can now fire up OSGI like we did in [SimplePMCluster](Simple PM cluster) section and add a `Freezer` to the mix. You will probably need to rebuild rebuild the project with the bnd.bnd of the net.powermatcher.examples project.
 
 #Final class
 
