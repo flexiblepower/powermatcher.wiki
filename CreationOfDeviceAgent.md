@@ -47,48 +47,140 @@ public class Freezer extends BaseObservable implements AgentRole {
 ```
 ## Adding fields
 
-We have to add several fields
+We have to add several fields:
 
-* `LOGGER` to display console output.
-* `agentId` to identify the freezer instance in the Powermatcher cluster. In a later step, we will add a default value for OSGi.
+* `LOGGER` to display console output. Powermatcher uses **slf4j**
+* `agentId` to identify the freezer instance in the Powermatcher cluster. 
 * `session` to link this instance to a `MatcherAgent` instance.
 * `scheduledFuture` and `scheduler` to be able to function in the multithreaded powermatcher environment.
 * `timeService` to provide the `LOGGER` and Observable events with the current time.
 
-Now that you have these fields `getObserverId()` and create setters for `timeService` and `scheduler`, because they can have different implementations.
+Now that we have these fields, let's work on getters and setters methods:
+
+* `getObserverId()` returns `agentId`.
+* create setters for `timeService` and `scheduler`. Setters are needed because you can add your own. implementation of these interfaces. For example: a TimeService that runs faster for simulation purposes.
 
 ```
-...
+package net.powermatcher.examples;
+
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import net.powermatcher.api.AgentRole;
+import net.powermatcher.api.Session;
+import net.powermatcher.api.TimeService;
+import net.powermatcher.api.data.Price;
+import net.powermatcher.core.monitoring.BaseObservable;
 
 public class Freezer extends BaseObservable implements AgentRole {
 
-	private static final Logger LOGGER = LoggerFactory.getLogger(PVPanelAgent.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(Freezer.class);
 
-	private ScheduledFuture<?> scheduledFuture;
+    private ScheduledFuture<?> scheduledFuture;
 
-	private ScheduledExecutorService scheduler;
+    private ScheduledExecutorService scheduler;
 
-	private Session session;
+    private Session session;
 
-	private TimeService timeService;
+    private TimeService timeService;
 
-	private String agentId;
+    private String agentId;
 
-	@Override
-	public String getObserverId() {
-		return this.agentId;
-        }
+    //left some code out here
 
-        public void setScheduler(ScheduledExecutorService scheduler) {
-		this.scheduler = scheduler;
-	}
+    @Override
+    public String getObserverId() {
+        return this.agentId;
+    }
 
-	public void setTimeService(TimeService timeService) {
-		this.timeService = timeService;
-	}
-...
+    public void setScheduler(ScheduledExecutorService scheduler) {
+        this.scheduler = scheduler;
+    }
+
+    public void setTimeService(TimeService timeService) {
+        this.timeService = timeService;
+    }
+
+}
 ```
 
+## Session management
 
+Session management in this class is simple, you only have to set `session` in `connectToMatcher` and set it to `null` in  `disconnectFromMatcher`. OGSi and the `SessionManager` handle the rest
+
+```
+    @Override
+    public void connectToMatcher(Session session) {
+        this.session = session;
+    }
+
+    @Override
+    public void disconnectFromMatcher(Session session) {
+        this.session = null;
+    }
+```
+
+## The actual business logic
+
+Now we get to the actual functionality of our `Freezer`: sending `bids`and receiving `prices`.
+
+### Sending bids
+
+To send bids, we will create `doBidUpdate()`. The basic functionality of this method is to create a `Bid` and send that bid to the `MatcherAgent` through the `session`. For the purposes of this demo, we will be sending static, hardcoded bids.
+
+```
+    protected void doBidUpdate() {
+        if (session != null) {
+            Bid newBid = new Bid(session.getMarketBasis(), new PricePoint(0, 21));
+            session.updateBid(newBid);
+        }
+    }
+```
+
+We will probably also want to log this bid to the console and send an `OutgoingBidUpdateEvent` to all `Observers` of this `Freezer` instance. So the final method wil be:
+
+```
+...
+   protected void doBidUpdate() {
+        if (session != null) {
+            Bid newBid = new Bid(session.getMarketBasis(), new PricePoint(0, -700));
+            LOGGER.debug("updateBid({})", newBid);
+            session.updateBid(newBid);
+            this.publishEvent(new OutgoingBidUpdateEvent(agentId, session.getSessionId(), timeService.currentDate(),
+                    newBid));
+        }
+    }
+...
+```
+### Receiving prices
+
+A price is updated by a MatcherRole calling the `updatePrice(Price newPrice)` method. Again, in the demo we won't be doing anything with the incomming price. We are only going to log it and send an `IncomingPriceUpdateEvent` to to all `Observers` of this `Freezer` instance.
+
+```
+    @Override
+    public void updatePrice(Price newPrice) {
+        LOGGER.debug("updatePrice({})", newPrice);
+        publishEvent(new IncomingPriceUpdateEvent(agentId, session.getSessionId(), timeService.currentDate(), newPrice));
+        LOGGER.debug("Received price update [{}]", newPrice);
+    }
+
+```
+## OSGI
+
+Last up are the OSGI configuration, annotations and methods.
+
+### The `Config` interface
+
+### Annotation
+
+```
+@Component(designateFactory = Freezer.Config.class, immediate = true, provide = { Observable.class,
+        AgentRole.class })
+```
+
+## Final class
 
 
