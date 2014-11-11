@@ -4,7 +4,7 @@
 
 In this part of the tutorial, you will learn how to create your own device agent. The device we will be creating is a freezer.
 
-## Creating the class
+# Creating the basic class
 
 In eclipse, right click on the `net.powermatcher.examples` package in the `net.powermatcher.examples` project. Select new -> Class. Next, enter `Freezer` in the Name field and click on Finish.
 
@@ -168,17 +168,89 @@ A price is updated by a MatcherRole calling the `updatePrice(Price newPrice)` me
     }
 
 ```
-## OSGI
+# OSGI
 
 Last up are the OSGI configuration, annotations and methods.
 
-### The `Config` interface
+## The `Config` interface
 
-### Annotation
+We will start by creating an inner interface called Config. It doesn't have to be called Config, but Powermatcher uses that name. This class will be the `Service Factory object` and OSGi will use it to create new instances with the given Parameters.
+
+A `Freezer` instance needs 2 properties: the `agentId `and `bidUpdateRate`. We will use the OSGi `@Meta.AD` annotation to provide a default value for both fields and a description for the bidUpdateRate.
+
+```
+    public static interface Config {
+        @Meta.AD(deflt = "freezer")
+        String agentId();
+
+        @Meta.AD(deflt = "30", description = "Number of seconds between bid updates")
+        long bidUpdateRate();
+    }
+```
+
+Now the class itself can be annotated and `Config` can be configured to be the `Service Factory object`
 
 ```
 @Component(designateFactory = Freezer.Config.class, immediate = true, provide = { Observable.class,
         AgentRole.class })
+public class Freezer extends BaseObservable implements AgentRole {
+```
+
+## Lifecycle management
+
+To create managed instances, OSGi needs 2 things: an `activate` method and a `deactivate` method.
+
+### Activate
+
+
+We will start by creating an configurable instance of our `Config` interface to be able to access the configuration parameters. We set the agentId value and then `scheduledFuture` will create a thread that will call `doBidUpdate()` at a set interval, defined by the `bidUpdateRate`. As always, this action will be logged.
+
+Finally, this method has to be annotated with `@Activate` 
+
+```
+@Activate
+    public void activate(Map<String, Object> properties) {
+        Config config = Configurable.createConfigurable(Config.class, properties);
+        agentId = config.agentId();
+
+        scheduledFuture = scheduler.scheduleAtFixedRate(new Runnable() {
+            @Override
+            public void run() {
+                doBidUpdate();
+            }
+        }, 0, config.bidUpdateRate(), TimeUnit.SECONDS);
+
+        LOGGER.info("Agent [{}], activated", config.agentId());
+    }
+```
+
+### Deactivate
+
+This method disconnects the session and cancels the scheduledFuture that is running the Thread. Lasty, this will be logged. Similar to the `activate` method, this method will be annotated with `@Deactivate`.
+
+    @Deactivate
+    public void deactivate() {
+        if (session != null) {
+            session.disconnect();
+        }
+        scheduledFuture.cancel(false);
+        LOGGER.info("Agent [{}], deactivated", agentId);
+    }
+
+### Annotation
+
+The only thing left to to now, is add the `@Reference` annotation to `setTimeService` and `setScheduler`
+ 
+```
+    @Reference
+    public void setScheduler(ScheduledExecutorService scheduler) {
+        this.scheduler = scheduler;
+    }
+
+    @Reference
+    public void setTimeService(TimeService timeService) {
+        this.timeService = timeService;
+    }
 ```
 
 ## Final class
