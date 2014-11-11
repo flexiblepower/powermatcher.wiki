@@ -6,12 +6,12 @@ In this part of the tutorial, you will learn how to create your own device agent
 
 # Creating the basic class
 
-In eclipse, right click on the `net.powermatcher.examples` package in the `net.powermatcher.examples` project. Select new -> Class. Next, enter `Freezer` in the Name field and click on Finish.
+In eclipse, right click on the `net.powermatcher.examples` package in the `net.powermatcher.examples` project. Select new -> Class. Enter `Freezer` in the Name field and click on Finish.
 
 ## Inheritance
 
 A `Freezer` is a device agent, so it has to implement the `AgentRole` interface. It also has to be able to send updates to its observers, so it had so extends `ObservableBase`. 
-Next, hover your mouse over Freezer and select `Add unimplemented methods`. Eclipse will provide all methods that need to be implemented
+Next, hover your mouse over Freezer and select `Add unimplemented methods`. Eclipse will provide all methods that need to be implemented.
 
 ```
 package net.powermatcher.examples;
@@ -49,11 +49,11 @@ public class Freezer extends BaseObservable implements AgentRole {
 
 We have to add several fields:
 
-* `LOGGER` to display console output. Powermatcher uses **slf4j**
-* `agentId` to identify the freezer instance in the Powermatcher cluster. 
-* `session` to link this instance to a `MatcherAgent` instance.
-* `scheduledFuture` and `scheduler` to be able to function in the multithreaded powermatcher environment.
-* `timeService` to provide the `LOGGER` and Observable events with the current time.
+* `Logger LOGGER` to display console output. Powermatcher uses **slf4j**
+* `String agentId` to identify the freezer instance in the Powermatcher cluster. 
+* `Session session` to link this instance to a `MatcherAgent` instance.
+* `ScheduledFuture<?> scheduledFuture` and `scheduler` to be able to function in the multithreaded powermatcher environment.
+* `TimeService timeService` to provide the `LOGGER` and Observable events with the current time.
 
 Now that we have these fields, let's work on getters and setters methods:
 
@@ -155,7 +155,7 @@ We will probably also want to log this bid to the console and send an `OutgoingB
 ```
 ### Receiving prices
 
-A price is updated by a MatcherRole calling the `updatePrice(Price newPrice)` method. Again, in the demo we won't be doing anything with the incomming price. We are only going to log it and send an `IncomingPriceUpdateEvent` to to all `Observers` of this `Freezer` instance.
+A price is updated by a MatcherRole calling the `updatePrice(Price newPrice)` method. Again, in the demo we won't be doing anything with the incomming price. We are only going to log it and send an `IncomingPriceUpdateEvent` to all `Observers` of this `Freezer` instance.
 
 ```
     @Override
@@ -172,7 +172,7 @@ Last up are the OSGI configuration, annotations and methods.
 
 ## The `Config` interface
 
-We will start by creating an inner interface called Config. It doesn't have to be called Config, but Powermatcher uses that name. This class will be the `Service Factory object` and OSGi will use it to create new instances with the given Parameters.
+We will start by creating an inner interface called Config. (It doesn't have to be called Config, but Powermatcher uses that name.) This class will be the `Service Factory object` and OSGi will use it to create new instances with the given Parameters.
 
 A `Freezer` instance needs 2 properties: the `agentId `and `bidUpdateRate`. We will use the OSGi `@Meta.AD` annotation to provide a default value for both fields and a description for the bidUpdateRate.
 
@@ -223,7 +223,8 @@ Finally, this method has to be annotated with `@Activate`
 
 ### Deactivate
 
-This method disconnects the session and cancels the scheduledFuture that is running the Thread. Lasty, this will be logged. Similar to the `activate` method, this method will be annotated with `@Deactivate`.
+This method disconnects the session and cancels the scheduledFuture that is running the thread doing all the bid updates. Add some logging and you're done.
+Similar to the `activate` method, this method will be annotated with `@Deactivate`.
 ```
     @Deactivate
     public void deactivate() {
@@ -252,9 +253,9 @@ The only thing left to to now, is add the `@Reference` annotation to `setTimeSer
     }
 ```
 
-That's it! You just created a Basic device agent. You can now fire up OSGI like we did in [SimplePMCluster](Simple PM cluster) section and add a `Freezer` to the mix. If you run both a freezer and a pvpanel, you will notce that the aggregated bid will be different this time.
+That's it! You just created a Basic device agent. You can now fire up OSGI like we did in the [SimplePMCluster](Simple PM cluster) section and add a `Freezer` to the mix. If you run both a freezer and a pvpanel, you will notce that the aggregated bid will be different this time.
 
-If the `Freezer `does not show up in your config adming, you will probably have to rebuild rebuild the project with the bundle file of the net.powermatcher.examples project.
+If the `Freezer `does not show up in your config adming, you will probably have to rebuild the project with the bundle file of the net.powermatcher.examples project.
 
 #Final class
 
