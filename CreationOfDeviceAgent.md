@@ -143,8 +143,7 @@ To send bids, we will create `doBidUpdate()`. The basic functionality of this me
 We will probably also want to log this bid to the console and send an `OutgoingBidUpdateEvent` to all `Observers` of this `Freezer` instance. So the final method wil be:
 
 ```
-...
-   protected void doBidUpdate() {
+    protected void doBidUpdate() {
         if (session != null) {
             Bid newBid = new Bid(session.getMarketBasis(), new PricePoint(0, -700));
             LOGGER.debug("updateBid({})", newBid);
@@ -153,7 +152,6 @@ We will probably also want to log this bid to the console and send an `OutgoingB
                     newBid));
         }
     }
-...
 ```
 ### Receiving prices
 
@@ -164,9 +162,9 @@ A price is updated by a MatcherRole calling the `updatePrice(Price newPrice)` me
     public void updatePrice(Price newPrice) {
         LOGGER.debug("updatePrice({})", newPrice);
         publishEvent(new IncomingPriceUpdateEvent(agentId, session.getSessionId(), timeService.currentDate(), newPrice));
+
         LOGGER.debug("Received price update [{}]", newPrice);
     }
-
 ```
 # OSGI
 
@@ -179,7 +177,7 @@ We will start by creating an inner interface called Config. It doesn't have to b
 A `Freezer` instance needs 2 properties: the `agentId `and `bidUpdateRate`. We will use the OSGi `@Meta.AD` annotation to provide a default value for both fields and a description for the bidUpdateRate.
 
 ```
-    public static interface Config {
+     public static interface Config {
         @Meta.AD(deflt = "freezer")
         String agentId();
 
@@ -191,8 +189,7 @@ A `Freezer` instance needs 2 properties: the `agentId `and `bidUpdateRate`. We w
 Now the class itself can be annotated and `Config` can be configured to be the `Service Factory object`
 
 ```
-@Component(designateFactory = Freezer.Config.class, immediate = true, provide = { Observable.class,
-        AgentRole.class })
+@Component(designateFactory = Freezer.Config.class, immediate = true, provide = { Observable.class, AgentRole.class })
 public class Freezer extends BaseObservable implements AgentRole {
 ```
 
@@ -208,7 +205,7 @@ We will start by creating an configurable instance of our `Config` interface to 
 Finally, this method has to be annotated with `@Activate` 
 
 ```
-@Activate
+    @Activate
     public void activate(Map<String, Object> properties) {
         Config config = Configurable.createConfigurable(Config.class, properties);
         agentId = config.agentId();
@@ -227,16 +224,18 @@ Finally, this method has to be annotated with `@Activate`
 ### Deactivate
 
 This method disconnects the session and cancels the scheduledFuture that is running the Thread. Lasty, this will be logged. Similar to the `activate` method, this method will be annotated with `@Deactivate`.
-
+```
     @Deactivate
     public void deactivate() {
         if (session != null) {
             session.disconnect();
         }
+
         scheduledFuture.cancel(false);
+
         LOGGER.info("Agent [{}], deactivated", agentId);
     }
-
+```
 ### Annotation
 
 The only thing left to to now, is add the `@Reference` annotation to `setTimeService` and `setScheduler`
@@ -253,7 +252,9 @@ The only thing left to to now, is add the `@Reference` annotation to `setTimeSer
     }
 ```
 
-That's it! You just created a Basic device agent. You can now fire up OSGI like we did in [SimplePMCluster](Simple PM cluster) section and add a `Freezer` to the mix. You will probably need to rebuild rebuild the project with the bnd.bnd of the net.powermatcher.examples project.
+That's it! You just created a Basic device agent. You can now fire up OSGI like we did in [SimplePMCluster](Simple PM cluster) section and add a `Freezer` to the mix. If you run both a freezer and a pvpanel, you will notce that the aggregated bid will be different this time.
+
+If the `Freezer `does not show up in your config adming, you will probably have to rebuild rebuild the project with the bundle file of the net.powermatcher.examples project.
 
 #Final class
 
@@ -261,10 +262,20 @@ That's it! You just created a Basic device agent. You can now fire up OSGI like 
 package net.powermatcher.examples;
 
 import java.util.Map;
-import java.util.Observable;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
+
+import net.powermatcher.api.AgentRole;
+import net.powermatcher.api.Session;
+import net.powermatcher.api.TimeService;
+import net.powermatcher.api.data.Bid;
+import net.powermatcher.api.data.Price;
+import net.powermatcher.api.data.PricePoint;
+import net.powermatcher.api.monitoring.IncomingPriceUpdateEvent;
+import net.powermatcher.api.monitoring.Observable;
+import net.powermatcher.api.monitoring.OutgoingBidUpdateEvent;
+import net.powermatcher.core.monitoring.BaseObservable;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -275,16 +286,6 @@ import aQute.bnd.annotation.component.Deactivate;
 import aQute.bnd.annotation.component.Reference;
 import aQute.bnd.annotation.metatype.Configurable;
 import aQute.bnd.annotation.metatype.Meta;
-
-import net.powermatcher.api.AgentRole;
-import net.powermatcher.api.Session;
-import net.powermatcher.api.TimeService;
-import net.powermatcher.api.data.Bid;
-import net.powermatcher.api.data.Price;
-import net.powermatcher.api.data.PricePoint;
-import net.powermatcher.api.monitoring.IncomingPriceUpdateEvent;
-import net.powermatcher.api.monitoring.OutgoingBidUpdateEvent;
-import net.powermatcher.core.monitoring.BaseObservable;
 
 @Component(designateFactory = Freezer.Config.class, immediate = true, provide = { Observable.class, AgentRole.class })
 public class Freezer extends BaseObservable implements AgentRole {
@@ -309,24 +310,6 @@ public class Freezer extends BaseObservable implements AgentRole {
 
     private String agentId;
 
-    @Override
-    public void connectToMatcher(Session session) {
-        this.session = session;
-    }
-
-    @Override
-    public void disconnectFromMatcher(Session session) {
-        this.session = null;
-    }
-
-    @Override
-    public void updatePrice(Price newPrice) {
-        LOGGER.debug("updatePrice({})", newPrice);
-        publishEvent(new IncomingPriceUpdateEvent(agentId, session.getSessionId(), timeService.currentDate(), newPrice));
-
-        LOGGER.debug("Received price update [{}]", newPrice);
-    }
-
     protected void doBidUpdate() {
         if (session != null) {
             Bid newBid = new Bid(session.getMarketBasis(), new PricePoint(0, -700));
@@ -338,18 +321,11 @@ public class Freezer extends BaseObservable implements AgentRole {
     }
 
     @Override
-    public String getObserverId() {
-        return this.agentId;
-    }
+    public void updatePrice(Price newPrice) {
+        LOGGER.debug("updatePrice({})", newPrice);
+        publishEvent(new IncomingPriceUpdateEvent(agentId, session.getSessionId(), timeService.currentDate(), newPrice));
 
-    @Reference
-    public void setScheduler(ScheduledExecutorService scheduler) {
-        this.scheduler = scheduler;
-    }
-
-    @Reference
-    public void setTimeService(TimeService timeService) {
-        this.timeService = timeService;
+        LOGGER.debug("Received price update [{}]", newPrice);
     }
 
     @Activate
@@ -378,5 +354,29 @@ public class Freezer extends BaseObservable implements AgentRole {
         LOGGER.info("Agent [{}], deactivated", agentId);
     }
 
+    @Override
+    public void connectToMatcher(Session session) {
+        this.session = session;
+    }
+
+    @Override
+    public void disconnectFromMatcher(Session session) {
+        this.session = null;
+    }
+
+    @Reference
+    public void setScheduler(ScheduledExecutorService scheduler) {
+        this.scheduler = scheduler;
+    }
+
+    @Reference
+    public void setTimeService(TimeService timeService) {
+        this.timeService = timeService;
+    }
+
+    @Override
+    public String getObserverId() {
+        return this.agentId;
+    }
 }
 ```
