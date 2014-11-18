@@ -25,6 +25,10 @@ The Concentrator receives price updates from the Auctioneer.
 An Auctioneer inherits from a MatcherRole and connects to the Auctioneer by calling connectToAgent().
 The Auctioneer sends price updates to the Concentrator.
 
+---------------------------------
+![](agentrole_matcherrole.png)
+
+
 
 ### Update price and update bid
 
