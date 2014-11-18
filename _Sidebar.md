@@ -7,7 +7,7 @@
 - [[Architecture]]
 - [[Architecture new]]
     - [[PM overview|PMOverview]]
-    - [[Core components|CoreComponents]]
+    - [[API and Core components|CoreComponents]]
     - [[Extention components|ExtentionComponents]]
     - [[Examples|Examples]]
 - [[Working with OSGI|OSGi]]
