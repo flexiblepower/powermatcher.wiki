@@ -9,7 +9,7 @@
 The base structure of powermatcher can be explained about the inheritance of the deviceAgent, the concentrator and the auctioneer.
 The connections between the agents are realized through agentRoles and matcherRoles.
 
-**DeviceAgent->concentrator**
+**DeviceAgent->Concentrator**
 A DeviceAgent inherits from an AgentRole and connects to the concentrator by calling connectToMatcher().
 The DeviceAgent sends bid updates to the concentrator.
 
@@ -17,7 +17,7 @@ The DeviceAgent sends bid updates to the concentrator.
 A Concentrator inherits from an AgentRole and connects to the DeviceAgent by calling connectToAgent().
 The Concentrator sends price updates back to the DeviceAgent.
 
-**Concentrator->auctioneer**
+**Concentrator->Auctioneer**
 A Concentrator inherits from a MatcherRole and connects to the Auctioneer by calling connectToAgent().
 The Concentrator receives price updates from the Auctioneer.
 
