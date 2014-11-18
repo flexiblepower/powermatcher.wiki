@@ -29,7 +29,7 @@ The Auctioneer sends price updates to the Concentrator.
 ---------------------------------
 ![](agentendpoints.png)
 
-**Figure 2 - connection of agents**
+**Figure 2 - Connection of agents**
 
 Figure 2 represents the connections between the agents. 
 A DeviceAgent has one interface, the AgentEndpoint. Also the Auctioneer has one interface, the MatcherEndpoint. 
