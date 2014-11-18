@@ -5,7 +5,7 @@
 - [[Branching|Branching]]
 - [[Continuous integration|ContinuousIntegration]]
 - [[Architecture]]
-- [[Architecture new]]
+- [[Architecture PowerMatcher]]
     - [[PM overview|PMOverview]]
     - [[API and Core components|CoreComponents]]
     - [[Extention components|ExtentionComponents]]
