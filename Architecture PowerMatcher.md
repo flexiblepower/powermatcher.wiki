@@ -5,25 +5,31 @@
 
 
 ![](InheritancePM.png)
+**Figure 1 - Inheritance agents**
 
-The base structure of powermatcher can be explained about the inheritance of the deviceAgent, the concentrator and the auctioneer.
+The base structure of powermatcher can be explained about the inheritance of the DeviceAgent, the Concentrator and the Auctioneer.
+The connections between the agents are realized through AgentRoles and MatcherRoles.
 
-**Agent->concentrator**
-An agent inherits from an agentRole and connects to the concentrator by calling connectToMatcher().
-The agent sends bid updates to the concentrator.
+**DeviceAgent->Concentrator**
+A DeviceAgent inherits from an AgentRole and connects to the Concentrator by calling connectToMatcher().
+The DeviceAgent sends bid updates to the Concentrator.
 
-**Concentrator->agent**
-A concentrator inherits from an agentRole and connects to the agent by calling connectToAgent().
-The concentrator sends price updates back to the agent.
+**Concentrator->DeviceAgent**
+A Concentrator inherits from an AgentRole and connects to the DeviceAgent by calling connectToAgent().
+The Concentrator sends price updates back to the DeviceAgent.
 
-**Concentrator->auctioneer**
-A concentrator inherits from a matcherRole and connects to the auctioneer by calling connectToAgent().
-The concentrator receives price updates from the auctioneer.
+**Concentrator->Auctioneer**
+A Concentrator inherits from a MatcherRole and connects to the Auctioneer by calling connectToAgent().
+The Concentrator receives price updates from the Auctioneer.
 
-**Auctioneer->concentrator**
-An auctioneer inherits from a matcherRole and connects to the auctioneer by calling connectToAgent().
-The auctioneer sends price updates to the concentrator.
+**Auctioneer->Concentrator**
+An Auctioneer inherits from a MatcherRole and connects to the Auctioneer by calling connectToAgent().
+The Auctioneer sends price updates to the Concentrator.
 
+---------------------------------
+![](agentrole_matcherrole.png)
+
+**Figure 2 - connection of agents**
 
 ### Update price and update bid
 
