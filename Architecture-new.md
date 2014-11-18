@@ -5,6 +5,7 @@
 
 
 ![](InheritancePM.png)
+**Figure 1 - Inheritance agents**
 
 The base structure of powermatcher can be explained about the inheritance of the DeviceAgent, the Concentrator and the Auctioneer.
 The connections between the agents are realized through AgentRoles and MatcherRoles.
@@ -28,7 +29,7 @@ The Auctioneer sends price updates to the Concentrator.
 ---------------------------------
 ![](agentrole_matcherrole.png)
 
-
+**Figure 2 - connection of agents**
 
 ### Update price and update bid
 
