@@ -27,7 +27,7 @@ An Auctioneer inherits from a MatcherRole and connects to the Auctioneer by call
 The Auctioneer sends price updates to the Concentrator.
 
 ---------------------------------
-![](agentrole_matcherrole.png)
+![](agentendpoints.png)
 
 **Figure 2 - connection of agents**
 
