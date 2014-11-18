@@ -11,22 +11,22 @@ API and core components PowerMatcher
 ### Package: net.powermacther.api
 
 
-***AgentRole:*** 
+**AgentRole:**
 A AgentRole defines the interface for classes that can receive a
 Price and send a Bid, based on that Price. An
 AgentRole can be linked with zero of one MatcherRole
 instances. These are linked by a Session.
 
-***MatcherRole:***
+**MatcherRole:**
 A MatcherRole defines the inteface for classes that can receive a
 Bid and send a Price, based on that Bid. A
 MatcherRole can be linked with zero of more AgentRole
 instances. These are linked by a Session.
 
-***Session:***
+**Session:**
 The Session interface defines the basic functionality needed to link an AgentRole with a MatcherRole object.
 
-***TimeService:***
+**TimeService:**
 The TimeService defines the interface used to obtain the current time. The
 current time could be the actual time, or it could be the simulated time that
 is advancing at different a rate or stepwise.
@@ -34,11 +34,11 @@ is advancing at different a rate or stepwise.
 
 ### Package: net.powermacther.api.data
 
-***Bid:***
+**Bid:**
 Bid is an immutable type specifying a bid curve in either price points
 or by an demand array representation.
 
-***MarketBasis:***
+**MarketBasis:**
 MarketBasis is an immutable type specifying the market basis for bids and
 prices.
 
@@ -46,45 +46,41 @@ It defines a market basis by commodity, currency, minimum price, maximum
 price, number of steps and significance. The agent receives market basis
 updates from its parent matcher.
 
-***Price:***
+**Price:**
 Price is an immutable type specifying a PowerMatcher market price.
 
-***PricePoint:***
+**PricePoint:**
 A data class that defines a price point in a bid curve. A price point specifies the demand at a specific price.
 
 
 ### Package: net.powermacther.api.monitoring
 
-***IncomingBidUpdateEvent:***
+**IncomingBidUpdateEvent:**
 An IncomingBidUpdateEvent is sent when an AgentRole receives
 a new Bid.
 
-***IncomingPriceUpdateEvent:***
+**IncomingPriceUpdateEvent:**
 An IncomingPriceUpdateEvent is sent when an AgentRole receives a new Price.
 
-***Observable:***
+**Observable:**
 A Observable defines the interface for classes that can add or remove
 Observer.
 
-***Observer:***
+**Observer:**
 A Observer defines the interface for classes that wants to update an event for all subclasses.
 
-***OutgoingBidUpdateEvent:***
+**OutgoingBidUpdateEvent:**
 An OutgoingBidUpdateEvent is sent when an AgentRole sends a
 new Bid.
 
-***OutgoingPriceUpdateEvent:***
+**OutgoingPriceUpdateEvent:**
 An OutgoingPriceUpdateEvent is sent when an AgentRole sends a
 Price.
 
-***UpdateEvent: ***
+**UpdateEvent: **
 The base class for update events.
 AgentRole subclasses implement the Observable interface and
 can send an UpdateEvent to every Observer that observes this class.
-
-
-
-
 
 
 CORE powermatcher
@@ -92,19 +88,19 @@ CORE powermatcher
 
 ### Package:net.powermatcher.core
 
-***BidCache:***
+**BidCache:**
 The BidCache maintains an aggregated bid, where bids can be added and
 removed explicitly, or removed implicitly after a Bid has expired.
 The Bid cache is fully thread-safe and the calculation of the
 aggregated bid is optimized.
 
-***BidCacheElement:***
+**BidCacheElement:**
 A BidCacheElement instance consists of a Bid object
 associated with a time stamp to record the age of the Bid object.
 
 ### Package:net.powermatcher.core.auctioneer
 
-***Auctioneer:***
+**Auctioneer:**
 This class represents an Auctioneer component which will receive all
 Bid of other agents as a single Bid or as an aggregate
 Bid via one or more Concentrator.
@@ -119,7 +115,7 @@ MarketBasis which enables the conversion to a normalized
 Price or to any other MarketBasis for other financial
 calculation purposes.
 
-***Concentrator:***
+**Concentrator:**
 This class represents a {@link Concentrator} component where several
 instances can be created.
 
@@ -128,19 +124,19 @@ this in an aggregate Bid up in the hierarchy to a
 the Concentrator or to the Auctioneer. It will receive price
 updates from the Auctioneer and forward them to its connected agents.
 
-***BaseObservable:***
+**BaseObservable:**
 Base class for Observable services.
 Handles storage of Observer services with addObserver and 
 removeObserver routines.
 
 
-***BaseObserver:***
+**BaseObserver:**
 Base class used to create an Observer.
 The Observer searches for Observable services and adds itself.
 
 ### Package:net.powermatcher.core.sessions
 
-***SessionImpl:***
+**SessionImpl:**
 This class represents an implementation of the Session object.
 
 It is responsible to hold serveral properties like sessionId, agentId,
@@ -149,7 +145,7 @@ There are two important methods. UpdateBid() and updatePrice().
 UpdateBid() is called by Concentrator and agents. 
 UpdatePrice() is called by the Auctioneer and Concentrator.
 
-***SessionManager:***
+**SessionManager:**
 This class represents a SessionManager component which will store the
 active sessions between an AgentRole and a MatcherRole object.
 
@@ -159,9 +155,9 @@ Session will be stored. The SessionManager will connect a
 MatcherRole to an agent and an AgentRole with a
 MatcherRole.
 
-***LoggingScheduler:***
+**LoggingScheduler:**
 This class represents a LoggingScheduler component which will log at a certain scheduled job.
 
-***SystemTimeService:***
+**SystemTimeService:**
 This class represents a SystemTimeService component which will indicate the system time of an agent.
 
