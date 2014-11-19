@@ -19,7 +19,7 @@
     - [[Cluster manipulation|ClusterManipulation]]
     - [[Deployment options|DeploymentOptions]]
     - [[Running PM examples|RunningPMExamples]]
-- [[Monitoring PM|PMMonitoring]]
+- [[PM Monitoring|PMMonitoring]]
 - [[How to contribute to PM community|PMCommunity]]
 
 - [[old]]
