@@ -5,6 +5,9 @@ The KLE stack stands for [(K)ibana](http://www.elasticsearch.org/overview/kibana
 
 ![](http://blog.xebia.fr/wp-content/uploads/2013/12/file-logstash-es-kibana.png)
 
+## CSVLogger
+
+
 ## Elastic Search
 
 ## Logstash
