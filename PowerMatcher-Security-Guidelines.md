@@ -1,15 +1,15 @@
 # Introduction
 Smart energy systems – like most complex information systems – deal with sensitive data and therefore require security and privacy preservation measures. In this section, the privacy and security guidelines for PowerMatcher are described for the most important risks that were identified thus far. 
 
-Identified risks and required measures: 
+Identified risks and required measures:   
 1. Device agents on end user hardware cannot be trusted
-Mitigation: We should validate bids and detect malicious agents
-High impact of integrity of information assets
+Mitigation: We should validate bids and detect malicious agents  
+2. High impact of integrity of information assets
 Mitigation: Identification of agents and secure communication is important 
-High impact of availability of information assets
+3. High impact of availability of information assets
 Central components should be robust
-Decentralized components should have alternative desired behaviour when connection with central components is lost
-Criminals can benefit financially from manipulating the cluster
+Decentralized components should have alternative desired behaviour when connection with central components is lost  
+4. Criminals can benefit financially from manipulating the cluster
 We should take this in consideration when choosing a billing solution
 
 Device agents on end user hardware cannot be trusted
