@@ -5,7 +5,7 @@ Smart energy systems – like most complex information systems – deal with sen
 **1. Device agents on end user hardware cannot be trusted**
 Mitigation: We should validate bids and detect malicious agents  
 **2. High impact of integrity of information assets**
-Mitigation: Identification of agents and secure communication is important 
+Mitigation: Identification of agents and secure communication is important   
 **3. High impact of availability of information assets**
 Central components should be robust
 Decentralized components should have alternative desired behaviour when connection with central components is lost  
