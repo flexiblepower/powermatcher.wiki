@@ -13,33 +13,29 @@ Decentralized components should have alternative desired behaviour when connecti
 We should take this in consideration when choosing a billing solution
 
 ## Device agents on end user hardware cannot be trusted
-We should validate bids and detect malicious agents
-
-Integrity should be guaranteed by detecting malicious agents and bids.
+We should validate bids and detect malicious agents.Integrity should be guaranteed by detecting malicious agents and bids.
 Hereto: 
-•	Monitoring of agent, bid and price behaviour is available through the KLE stack (LINK)
-•	A fraud detection observer will be available (LINK) 
+* Monitoring of agent, bid and price behaviour is available through the KLE stack (LINK)
+* A fraud detection observer will be available (LINK) 
 
-High impact of integrity of information assets
-Identification of agents and secure communication is important 
+## High impact of integrity of information assets
+Identification of agents and secure communication is important. The following measures are taken: 
 
-•	Data communication is secured by using SSL
-•	Agent identification is secured by: 
-o	Definition of proxies
-o	Allowing remote communication
-o	Storage of remote Agent IDs in database (LINK). 
+* Data communication is secured by using SSL
+* Agent identification is secured by: 
+* * Definition of proxies
+* * Allowing remote communication
+* * Storage of remote Agent IDs in database (LINK). 
 
-High impact of availability of information assets
-Central components should be robust
-
-•	Robustness of central components is secured by component design: 
-Components designed based on whiteboard pattern principle. Connection failure of one agents has limited influence on overall cluster. 
-•	Unit tests are available for central components: agent, concentrator, auctioneer, session manager (link). 
-•	Code quality management is enforced by: 
-o	Development in development branch
-o	Peer2Peer review through pull requests, using e.g.unit and integration tests. 
-o	Merge only possible after pull requests are approved. 
-o	SonarCube is used to monitor code quality (technical debts, complexity, possible bugs)
+## High impact of availability of information assets
+Central components should be robust. 
+* Robustness of central components is secured by component design: Components designed based on whiteboard pattern principle. Connection failure of one agents has limited influence on overall cluster. 
+* Unit tests are available for central components: agent, concentrator, auctioneer, session manager (link). 
+* Code quality management is enforced by: 
+* * Development in development branch
+* * Peer2Peer review through pull requests, using e.g.unit and integration tests. 
+* * Merge only possible after pull requests are approved. 
+* * SonarCube is used to monitor code quality (technical debts, complexity, possible bugs)
 
 Decentralized components should have alternative desired behaviour when connection with central components is lost. 
 
