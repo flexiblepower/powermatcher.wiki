@@ -37,25 +37,21 @@ Central components should be robust.
 * * Merge only possible after pull requests are approved. 
 * * SonarCube is used to monitor code quality (technical debts, complexity, possible bugs)
 
-Decentralized components should have alternative desired behaviour when connection with central components is lost. 
+Decentralized components should have alternative desired behaviour when connection with central components is lost: 
+* Alternative behaviour for most household agents (e.g. fridges, heat pumps) is taken over by the normal controllers of these household appliances. For charge stations, continuation of charging at a minimum charge speed is recommended. 
 
-•	Alternative behaviour for most household agents (e.g. fridges, heat pumps) is taken over by the normal controllers of these household appliances. For charge stations, continuation of charging at a minimum charge speed is recommended. 
-
-Criminals can benefit financially from manipulating the cluster
-Users should take this in consideration when choosing a billing solution
-
-Integrity should be guaranteed by detecting malicious prices.
-Hereto: 
-•	Monitoring of price behaviour is available through the KLE stack. 
-•	A fraud detection observer will be available (LINK) 
+## Criminals can benefit financially from manipulating the cluster
+Users should take this in consideration when choosing a billing solution. Integrity should be guaranteed by detecting malicious prices.Hereto: 
+* Monitoring of price behaviour is available through the KLE stack. 
+* A fraud detection observer will be available (LINK) 
 
 In general, data management should be secure. Hereto:  
-•	Data should be stored in a secure way
-•	Data should be processed in a secury way
-•	It should be clear for what purpose data is collected
-•	It should be clear how long should be retained and for what reasons
-•	It should be clear who owns the data
+* Data should be stored in a secure way
+* Data should be processed in a secury way
+* It should be clear for what purpose data is collected
+* It should be clear how long should be retained and for what reasons
+* It should be clear who owns the data
 
 (Financial) manipulation of the cluster is further prevented by: 
-•	Limiting information and data access and disclosure to authorized resources and preventing access by or disclosure to unauthorized resources
+* Limiting information and data access and disclosure to authorized resources and preventing access by or disclosure to unauthorized resources
 
