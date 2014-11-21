@@ -20,6 +20,7 @@
     - [[Deployment options|DeploymentOptions]]
     - [[Running PM examples|RunningPMExamples]]
 - [[PM Monitoring|PowerMatcher-Monitoring]]
+- [[PM Security Guidelins|PowerMatcher-Security-Guidelines]]
 - [[How to contribute to PM community|PMCommunity]]
 
 - [[old]]
