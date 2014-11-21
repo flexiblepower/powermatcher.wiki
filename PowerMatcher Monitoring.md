@@ -6,7 +6,7 @@ The KLE stack stands for [(K)ibana](http://www.elasticsearch.org/overview/kibana
 ![](https://raw.githubusercontent.com/wiki/flexiblepower/powermatcher/pm-monitoring.jpg)
 
 ## CSVLogger
-
+![](https://raw.githubusercontent.com/wiki/flexiblepower/powermatcher/configuration-csvlogger.png)
 
 ## Elastic Search
 
