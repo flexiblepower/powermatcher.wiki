@@ -23,9 +23,9 @@ Identification of agents and secure communication is important. The following me
 
 * Data communication is secured by using SSL
 * Agent identification is secured by: 
-* * Definition of proxies
-* * Allowing remote communication
-* * Storage of remote Agent IDs in database (LINK). 
+** Definition of proxies
+** Allowing remote communication
+** Storage of remote Agent IDs in database (LINK). 
 
 ### High impact of availability of information assets
 Central components should be robust. 
