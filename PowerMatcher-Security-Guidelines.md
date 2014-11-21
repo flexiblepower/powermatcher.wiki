@@ -22,20 +22,18 @@ Hereto:
 Identification of agents and secure communication is important. The following measures are taken: 
 
 * Data communication is secured by using SSL
-* Agent identification is secured by: 
-** Definition of proxies
-** Allowing remote communication
-** Storage of remote Agent IDs in database (LINK). 
+* Agent identification is secured in a three step approach: Definition of proxies; Allowing remote communication; Storage of remote Agent IDs in database (LINK). 
 
 ### High impact of availability of information assets
 Central components should be robust. 
 * Robustness of central components is secured by component design: Components designed based on whiteboard pattern principle. Connection failure of one agents has limited influence on overall cluster. 
-* Unit tests are available for central components: agent, concentrator, auctioneer, session manager (link). 
-* Code quality management is enforced by: 
-* * Development in development branch
-* * Peer2Peer review through pull requests, using e.g.unit and integration tests. 
-* * Merge only possible after pull requests are approved. 
-* * SonarCube is used to monitor code quality (technical debts, complexity, possible bugs)
+* Unit tests are available for central components: agent, concentrator, auctioneer, session manager (link).   
+
+Code quality management is enforced by: 
+* Development in development branch
+* Peer2Peer review through pull requests, using e.g.unit and integration tests. 
+* Merge only possible after pull requests are approved. 
+* SonarCube is used to monitor code quality (technical debts, complexity, possible bugs)
 
 Decentralized components should have alternative desired behaviour when connection with central components is lost: 
 * Alternative behaviour for most household agents (e.g. fridges, heat pumps) is taken over by the normal controllers of these household appliances. For charge stations, continuation of charging at a minimum charge speed is recommended. 
