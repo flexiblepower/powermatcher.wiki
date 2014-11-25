@@ -27,9 +27,13 @@ An Auctioneer inherits from a MatcherRole and connects to the Auctioneer by call
 The Auctioneer sends price updates to the Concentrator.
 
 ---------------------------------
-![](agentrole_matcherrole.png)
+![](agentendpoints.png)
 
-**Figure 2 - connection of agents**
+**Figure 2 - Connection of agents**
+
+Figure 2 represents the connections between the agents. 
+A DeviceAgent has one interface, the AgentEndpoint. Also the Auctioneer has one interface, the MatcherEndpoint. 
+Only a Concentrator has both interfaces: the MatcherEndpoint and the AgentEndpoint.
 
 ### Update price and update bid
 
