@@ -66,7 +66,7 @@ OSGI offers a new sessionId. With the reveived id’s from auctioneer and concen
 
 ---------------------------------
 
-### Objective agent
+### Objective agent and Objective auctioneer
 
 ![](objective_agent.png)
 
