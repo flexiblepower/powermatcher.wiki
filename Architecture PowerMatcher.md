@@ -63,3 +63,13 @@ The sessionManager receives from OSGI a matcherRole and an agentId and connects 
 
 Example: An auctioneer with id “auctioneer” and a concentrator with id “concentrator”. The sessionmanager will receive an update.
 OSGI offers a new sessionId. With the reveived id’s from auctioneer and concentrator, the agent and matcher will be connected.
+
+---------------------------------
+![](objective_agent.png)
+
+### Objective agent
+
+PowerMatcher core contains a special agent called the ObjectiveAgent. Also PowerMatcher core contains an ObjectiveAuctioneer. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
+The ObjectiveAuctioneer has functionality like the normal Auctioneer to receive bids from device agents. As an additional the objective auctioneer receives a bid from the objective agent. This special objective auctioneer aggregates the device agent bids with the objective agent bid. After aggregation the price will be send to the device agents and the objective agent.
+
+When the objective agent is absent, the goal of the cluster is to balance itself, it strives for an equal supply and demand within the cluster. Depending on the specific application, the goal of the cluster might be different. If the cluster has to operate as a virtual power plant, for example, it needs to follow a certain externally provided set point schedule. Such an externally imposed objective can be realized by implementing an objective agent. The objective agent interfaces to the business logic behind the specific application.
