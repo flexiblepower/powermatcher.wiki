@@ -20,7 +20,7 @@
     - [[Deployment options|DeploymentOptions]]
     - [[Running PM examples|RunningPMExamples]]
 - [[PM Monitoring|PowerMatcher-Monitoring]]
-    - [[CSVLogger/KLE Stack|CSVLogger]]
+    - [[CSVLogger + KLE Stack|CSVLoggerKLEStack]]
     - [[ElasticSearchLogger|ElasticSearchLogger]]
 - [[PM Security Guidelins|PowerMatcher-Security-Guidelines]]
 - [[How to contribute to PM community|PMCommunity]]
