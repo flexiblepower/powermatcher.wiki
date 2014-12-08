@@ -8,6 +8,8 @@
 - [[Architecture PowerMatcher]]
     - [[PM overview|PMOverview]]
     - [[API and Core components|CoreComponents]]
+         - [[Data Objects|DataObjects]]
+         - [[Oscillation|Oscillation]] 
     - [[Extention components|ExtentionComponents]]
     - [[Examples|Examples]]
 - [[Working with OSGI|OSGi]]
