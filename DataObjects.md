@@ -1,4 +1,4 @@
-# Oscillation behaviour
+# Curing Oscillation behaviour
 
 We have implemented a feature that ties a bid(Number) to a returned Price. So a device agent knows when receiving a priceupdate to what bid(number) it belonged he has sent out in the past. Without this feature the situation could happen that a device agent would act on the wrong price....and ultimately oscillative behaviour would occur. Let me explain with a small thought exercise:
 
