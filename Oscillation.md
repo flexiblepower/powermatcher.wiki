@@ -32,12 +32,15 @@ Hence as a solution we have added a mechanism so that a Device Agent can receive
 
 In order to send specific bidNumbers to the correct Device Agents (Device Agent 1 could be running at bidNr 20 whilst Device Agent 2 could be running at bidNr 3403) the concentrator has to keep track of the latest bids belonging to each Device Agent.
 
-More specifically, every time that a concentrator aggregates a bid and sends a new bid up the hierarchy it makes a snapshot of its children and its last received bid(Nr). So when a concentrator receives a priceupdate it will look up the correct snapshot and message each device agent registered in that snapshot the new price with its bidNr.
+More specifically, every time that a concentrator aggregates a bid and sends a new bid up the hierarchy it makes a snapshot of its children and its last received bid(Nr). 
+
+So when a concentrator receives a returned priceupdate it will look up the correct snapshot and message each device agent registered in that snapshot the new price with its specific bidNr.
 
 The following diagram should make this more clear:
 
 ![](oscillatie2.png)
 
+Device Agent 1 has send out his last bid with bidNr 8. Device Agent 2's latest bid has nr 11. However the concentrator's latest bid was nr 4. When the concentrator send out bid nr 4 the bidnumbers known to him where nr 7 and 10. The Auctioneer also keeps a records of latest received bids and sees that the new price belongs to bid nr 4 for that particular concentrator. The concentrator receives a price update for bid nr 4, it then looks up the relevant bid numbers for his children and finds that this was nr 7 and 10 (NOT 8 and 11). He forwards the new market price but attaches the specific bidnumbers for the respective device agents.
 
 
 
