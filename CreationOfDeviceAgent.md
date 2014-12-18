@@ -262,21 +262,22 @@ If the `Freezer `does not show up in your config adming, you will probably have 
 ```
 package net.powermatcher.examples;
 
+import java.util.Date;
 import java.util.Map;
+import java.util.Random;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-import net.powermatcher.api.AgentRole;
+import net.powermatcher.api.AgentEndpoint;
 import net.powermatcher.api.Session;
 import net.powermatcher.api.TimeService;
 import net.powermatcher.api.data.Bid;
 import net.powermatcher.api.data.Price;
 import net.powermatcher.api.data.PricePoint;
-import net.powermatcher.api.monitoring.IncomingPriceUpdateEvent;
-import net.powermatcher.api.monitoring.Observable;
-import net.powermatcher.api.monitoring.OutgoingBidUpdateEvent;
-import net.powermatcher.core.monitoring.BaseObservable;
+import net.powermatcher.api.data.PriceUpdate;
+import net.powermatcher.api.monitoring.ObservableAgent;
+import net.powermatcher.core.BaseDeviceAgent;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -288,81 +289,81 @@ import aQute.bnd.annotation.component.Reference;
 import aQute.bnd.annotation.metatype.Configurable;
 import aQute.bnd.annotation.metatype.Meta;
 
-@Component(designateFactory = Freezer.Config.class, immediate = true, provide = { Observable.class, AgentRole.class })
-public class Freezer extends BaseObservable implements AgentRole {
+@Component(designateFactory = WindTurbine.Config.class, immediate = true, provide = { ObservableAgent.class,
+        AgentEndpoint.class })
+public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
+    private static final Logger LOGGER = LoggerFactory.getLogger(WindTurbine.class);
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(Freezer.class);
+    private static Random generator = new Random();
 
     public static interface Config {
-        @Meta.AD(deflt = "freezer")
+        @Meta.AD(deflt = "concentrator")
+        String desiredParentId();
+
+        @Meta.AD(deflt = "windTurbine")
         String agentId();
 
         @Meta.AD(deflt = "30", description = "Number of seconds between bid updates")
         long bidUpdateRate();
+
+        @Meta.AD(deflt = "-2100", description = "The mimimum value of the random demand.")
+        double minimumDemand();
+
+        @Meta.AD(deflt = "-2000", description = "The maximum value the random demand.")
+        double maximumDemand();
     }
 
     private ScheduledFuture<?> scheduledFuture;
-
     private ScheduledExecutorService scheduler;
-
-    private Session session;
-
     private TimeService timeService;
-
-    private String agentId;
-
-    protected void doBidUpdate() {
-        if (session != null) {
-            Bid newBid = new Bid(session.getMarketBasis(), new PricePoint(0, -700));
-            LOGGER.debug("updateBid({})", newBid);
-            session.updateBid(newBid);
-            this.publishEvent(new OutgoingBidUpdateEvent(agentId, session.getSessionId(), timeService.currentDate(),
-                    newBid));
-        }
-    }
-
-    @Override
-    public void updatePrice(Price newPrice) {
-        LOGGER.debug("updatePrice({})", newPrice);
-        publishEvent(new IncomingPriceUpdateEvent(agentId, session.getSessionId(), timeService.currentDate(), newPrice));
-
-        LOGGER.debug("Received price update [{}]", newPrice);
-    }
+    private double minimumDemand;
+    private double maximumDemand;
 
     @Activate
     public void activate(Map<String, Object> properties) {
         Config config = Configurable.createConfigurable(Config.class, properties);
-        agentId = config.agentId();
-
+        this.setAgentId(config.agentId());
+        this.setDesiredParentId(config.desiredParentId());
+        this.minimumDemand = config.minimumDemand();
+        this.maximumDemand = config.maximumDemand();
         scheduledFuture = scheduler.scheduleAtFixedRate(new Runnable() {
             @Override
             public void run() {
                 doBidUpdate();
             }
         }, 0, config.bidUpdateRate(), TimeUnit.SECONDS);
-
-        LOGGER.info("Agent [{}], activated", config.agentId());
+        LOGGER.info("WindTurbine [{}], activated", config.agentId());
     }
 
     @Deactivate
     public void deactivate() {
+        Session session = getSession();
         if (session != null) {
             session.disconnect();
         }
-
         scheduledFuture.cancel(false);
+        LOGGER.info("WindTurbine [{}], deactivated", this.getAgentId());
+    }
 
-        LOGGER.info("Agent [{}], deactivated", agentId);
+    protected void doBidUpdate() {
+        if (getMarketBasis() != null) {
+            double demand = minimumDemand + (maximumDemand - minimumDemand) * generator.nextDouble();
+
+            PricePoint pricePoint1 = new PricePoint(new Price(getMarketBasis(),
+                    getMarketBasis().getMinimumPrice()), demand);
+            PricePoint pricePoint2 = new PricePoint(new Price(getMarketBasis(),
+                    getMarketBasis().getMaximumPrice()), minimumDemand);
+
+            Bid newBid = createBid(pricePoint1, pricePoint2);
+            LOGGER.debug("updateBid({})", newBid);
+            publishBid(newBid);
+        }
     }
 
     @Override
-    public void connectToMatcher(Session session) {
-        this.session = session;
-    }
-
-    @Override
-    public void disconnectFromMatcher(Session session) {
-        this.session = null;
+    public void updatePrice(PriceUpdate newPrice) {
+        LOGGER.debug("Received price update [{}], current bidNr = {}", newPrice, getCurrentBidNr());
+        super.updatePrice(newPrice);
     }
 
     @Reference
@@ -376,8 +377,8 @@ public class Freezer extends BaseObservable implements AgentRole {
     }
 
     @Override
-    public String getObserverId() {
-        return this.agentId;
+    protected Date now() {
+        return timeService.currentDate();
     }
 }
 ```
