@@ -10,7 +10,7 @@
     - [[API and Core components|CoreComponents]]
          - [[Data Objects|DataObjects]]
          - [[Oscillation|Oscillation]]
-         - [[whitelist|whitelist]] 
+         - [[Whitelist|Whitelist]] 
     - [[Extention components|ExtentionComponents]]
     - [[Examples|Examples]]
 - [[Working with OSGI|OSGi]]
