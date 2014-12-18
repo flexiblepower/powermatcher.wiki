@@ -21,6 +21,7 @@
     - [[Cluster manipulation|ClusterManipulation]]
     - [[Deployment options|DeploymentOptions]]
     - [[Running PM examples|RunningPMExamples]]
+    - [[Using the visualizer|Visualizer]]
 - [[PM Monitoring|PowerMatcher-Monitoring]]
     - [[PM Logging|PMLogging]]
     - [[CSVLogger + KLE Stack|CSVLoggerKLEStack]]
