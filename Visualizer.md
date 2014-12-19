@@ -13,6 +13,8 @@ For this tutorial, we won't use the `examples.bndrun`. The powermatcher reposito
 
 Click on the + button at the end of the `Visualisation plug-in config` line to create a new Visualisation servlet. You will get a pop-up with configuration fields. The visualisation plug-in only has one field:  `menu`. You can keep the default values for now. In the last section, the menu option will be explained. Click save to create the instance.
 
+![visualisation_config.png](visualisation_config.png)
+
 The Visualizer is now running. In the Felix menu, go to Main -> Powermatcher cluster visualizer. 
 
 ![visualisation_felix_menu.png](visualisation_felix_menu.png)
