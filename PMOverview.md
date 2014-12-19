@@ -68,6 +68,26 @@ Example: An Auctioneer with id “auctioneer” and a Concentrator with id “co
 The sessionmanager will receive an update.
 Powermatcher will create a new session with id = "agentId:matcherId". 
 The agentEndpoint and matcherEndpoint will be connected.
+---------------------------------
+![](sessionmanagerConnections.png)
+
+**Figure 5 - Automatic connection in sessionmanager**
+
+### Self-acting connection
+
+An agent has two important id’s. The agentId and the desiredParentId. 
+The desiredParentId of an agent is an id where the agent wants to connect to.
+E.g. an agent called freezer normally should have the desiredParentId = concentrator. A concentrator normally should have a desiredParentId = auctioneer. Only the auctioneer has no desiredParentId.
+
+In figure XX you can see the Id’s of the agents.
+DeviceAgent: 	agentId = deviceAgent, desiredParentId = concentrator.
+Concentrator:	agentId = concentrator, desiredParentId = auctioneer.
+Auctioneer:	agentId = auctioneer, desiredParentId = NULL.
+
+Automatic connect to the cluster and the parent agent.
+The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists. If there is a desiredConnection with that agentId and desiredParentId, the connection will be established. If there is no desiredConnection with that agentId and desiredParentId, the agent will not be connected to the cluster till a desiredConnection is made for that agentId. 
+In figure XX you can see that when a desiredConnection exists for that agentId, the session is made and connects the agent with the desiredParentId.
+
 
 ---------------------------------
 
