@@ -105,7 +105,8 @@ When the ObjectiveAgent is absent, the goal of the cluster is to balance itself,
 
 ![](seq_diagram_objective_agent.png)
 
-**Figure 6 - Objective agent**
+**Figure 7 - Sequence diagram for the Objective agent**
+
 The ObjectiveAgent has an interface ObjectiveEndpoint which will add two methods notifyPriceUpdate(Price) and handleAggregatedBid(Bid). 
 In handleAggregatedBid(Bid) the ObjectiveAgent receives the aggregated Bid from the device agents from the ObjectiveAuctioneer. 
 After receiving the aggregated Bid from the device agents, the ObjectiveAgent will aggregate this Bid with the objective Bid and sends it back to the ObjectiveAuctioneer.
