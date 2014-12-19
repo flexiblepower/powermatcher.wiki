@@ -2,29 +2,29 @@
 
 ***
 
-
-
-![](InheritancePM.png)
+![](endpoints.png)
 **Figure 1 - Inheritance agents**
 
 The base structure of powermatcher can be explained about the inheritance of the DeviceAgent, the Concentrator and the Auctioneer.
-The connections between the agents are realized through AgentRoles and MatcherRoles.
+The connections between the agents are realized through AgentEndpoints and MatcherEndpoints.
+An Auctioneer will always be an MatcherEndpoint, the Concentrator will be an AgentEndpoint and a MatcherEndpoint and a DeviceAgent will be an AgentEndpoint. As you may have noticed, the Concentrator has two Endpoints. This is made for the connection towards the Auctioneer and towards a DeviceAgent. 
 
 **DeviceAgent->Concentrator**
-A DeviceAgent inherits from an AgentRole and connects to the Concentrator by calling connectToMatcher().
-The DeviceAgent sends bid updates to the Concentrator.
+A DeviceAgent is an AgentEndpoint and connects to the Concentrator by calling connectToMatcher().
+The DeviceAgent will publish bid updates to the Concentrator. 
 
 **Concentrator->DeviceAgent**
-A Concentrator inherits from an AgentRole and connects to the DeviceAgent by calling connectToAgent().
-The Concentrator sends price updates back to the DeviceAgent.
+A Concentrator is an AgentEndpoint and connects to the DeviceAgent by calling connectToAgent().
+The Concentrator will publish price updates back to the DeviceAgent.
 
 **Concentrator->Auctioneer**
-A Concentrator inherits from a MatcherRole and connects to the Auctioneer by calling connectToAgent().
-The Concentrator receives price updates from the Auctioneer.
+A Concentrator is also a MatcherEndpoint and connects to the Auctioneer by calling connectToAgent().
+The Concentrator will publish bid updates to the Auctioneer.
 
 **Auctioneer->Concentrator**
-An Auctioneer inherits from a MatcherRole and connects to the Auctioneer by calling connectToAgent().
-The Auctioneer sends price updates to the Concentrator.
+An Auctioneer is a MatcherEndpoint and connects to the Auctioneer by calling connectToAgent().
+The Auctioneer will publish price updates to the Concentrator.
+
 
 ---------------------------------
 ![](agentendpoints.png)
