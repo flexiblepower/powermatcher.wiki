@@ -96,6 +96,8 @@ In figure 5 you can see that when a desiredConnection exists for that agentId, t
 
 ![](objective_agent.png)
 
+**Figure 6 - Objective agent**
+
 PowerMatcher core contains a special agent called the ObjectiveAgent. Also PowerMatcher core contains an object ObjectiveAuctioneer. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
 The ObjectiveAuctioneer has the same purpose like the normal Auctioneer to receive Arraybids from device agents. Additional the ObjectiveAuctioneer receives a bid from the ObjectiveAgent. This special ObjectiveAuctioneer aggregates the device agent bids with the objective agent bid. After aggregation the price will be send to the device agents and the objective agent.
 
@@ -103,6 +105,7 @@ When the ObjectiveAgent is absent, the goal of the cluster is to balance itself,
 
 ![](seq_diagram_objective_agent.png)
 
+**Figure 6 - Objective agent**
 The ObjectiveAgent has an interface ObjectiveEndpoint which will add two methods notifyPriceUpdate(Price) and handleAggregatedBid(Bid). 
 In handleAggregatedBid(Bid) the ObjectiveAgent receives the aggregated Bid from the device agents from the ObjectiveAuctioneer. 
 After receiving the aggregated Bid from the device agents, the ObjectiveAgent will aggregate this Bid with the objective Bid and sends it back to the ObjectiveAuctioneer.
