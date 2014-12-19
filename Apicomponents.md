@@ -3,11 +3,6 @@ API components PowerMatcher
 
 ***
 
-
-
-![](APIandCOREPM.png)
-
-
 ### Package: net.powermacther.api
 
 **Agent:**
