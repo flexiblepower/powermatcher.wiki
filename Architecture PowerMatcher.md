@@ -1,1 +1,1 @@
-Intro PowerMatcher
+Architecture of PowerMatcher
