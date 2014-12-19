@@ -4,7 +4,7 @@
 
 
 
-![](InheritancePM.png)
+![](endpoints.png)
 **Figure 1 - Inheritance agents**
 
 The base structure of powermatcher can be explained about the inheritance of the DeviceAgent, the Concentrator and the Auctioneer.
