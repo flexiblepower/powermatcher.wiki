@@ -10,6 +10,7 @@
     - [[Features|Features]]
          - [[Oscillation|Oscillation]]
          - [[Whitelist|Whitelist]]
+         - [[AgentId uniqueness|UniqueAgent]]
     - [[API and Core components|CoreComponents]]
          - [[Data Objects|DataObjects]]
     - [[Extention components|ExtentionComponents]]
