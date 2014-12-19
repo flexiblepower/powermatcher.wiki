@@ -10,27 +10,37 @@ API and core components PowerMatcher
 
 ### Package: net.powermacther.api
 
+**Agent:**
+An Agent defines the interface for classes which implement an Agent. 
+It defines which identifications are required for an Agent to provide to a cluster.
 
-**AgentRole:**
-A AgentRole defines the interface for classes that can receive a
-Price and send a Bid, based on that Price. An
-AgentRole can be linked with zero of one MatcherRole
+**AgentEndpoint:**
+An AgentEndpoint defines the interface for classes that can receive a
+PriceUpdate and send a Bid, based on that Price. An
+AgentEndpoint can be linked with zero of one MatcherEndpoint
 instances. These are linked by a Session.
 
-**MatcherRole:**
-A MatcherRole defines the inteface for classes that can receive a
-Bid and send a Price, based on that Bid. A
-MatcherRole can be linked with zero of more AgentRole
+**MatcherEndpoint:**
+A MatcherEndpoint defines the interface for classes that can receive a
+Bid and send a PriceUpdate, based on that Bid. A
+MatcherEndpoint can be linked with zero of more AgentEndpoint
 instances. These are linked by a Session.
+
+**ObjectiveEndpoint**
+An ObjectiveEndpoint defines the interface for classes like objective agents. 
+HandleAggregateBid(Bid) will process the logical code typically for a objective agent.
 
 **Session:**
-The Session interface defines the basic functionality needed to link an AgentRole with a MatcherRole object.
+The Session interface defines the basic functionality needed to link an AgentEndpoint with a MatcherEndpoint object.
 
 **TimeService:**
 The TimeService defines the interface used to obtain the current time. The
 current time could be the actual time, or it could be the simulated time that
 is advancing at different a rate or stepwise.
 
+**WhiteList:**
+A WhiteList defines the interface for classes that can get/create/add/remove a whitelist.
+A WhiteList holds for concentrators valid agentId's in the cluster.
 
 ### Package: net.powermacther.api.data
 
