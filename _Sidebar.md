@@ -7,6 +7,8 @@
 - [[Architecture PowerMatcher]]
     - [[PM overview|PMOverview]]
     - [[API and Core components|CoreComponents]]
+         - [[API components|Apicomponents]]
+         - [[CORE components|Corecomponents]]
          - [[Data Objects|DataObjects]]
     - [[Extention components|ExtentionComponents]]
     - [[Features|Features]]
