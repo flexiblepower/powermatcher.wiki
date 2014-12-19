@@ -37,27 +37,6 @@ is advancing at different a rate or stepwise.
 A WhiteList defines the interface for classes that can get/create/add/remove a whitelist.
 A WhiteList holds for concentrators valid agentId's in the cluster.
 
-### Package: net.powermacther.api.data
-
-**Bid:**
-Bid is an immutable type specifying a bid curve in either price points
-or by an demand array representation.
-
-**MarketBasis:**
-MarketBasis is an immutable type specifying the market basis for bids and
-prices.
-
-It defines a market basis by commodity, currency, minimum price, maximum
-price, number of steps and significance. The agent receives market basis
-updates from its parent matcher.
-
-**Price:**
-Price is an immutable type specifying a PowerMatcher market price.
-
-**PricePoint:**
-A data class that defines a price point in a bid curve. A price point specifies the demand at a specific price.
-
-
 ### Package: net.powermacther.api.monitoring
 
 **IncomingBidUpdateEvent:**
