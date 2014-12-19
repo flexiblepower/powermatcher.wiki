@@ -1,6 +1,6 @@
 ##Overview
 
-In the CREATING A DEVICE AGENT section, we created a cluster using the Felix Configuration Admin. There was hardly any visual feedback, apart from the console output that told us the sessions had started. The Visualizer is a graphical shell on top of the Configuration Admin, with the additions of session visualization. You can use the visualizer and the Config admin at the same time. Agents added in th config Admin will be shown in the visualizer after aa page refresh and vica versa. 
+In the [Simple PM Cluster](SimplePMCluster) section, we created a cluster using the Felix Configuration Admin. There was hardly any visual feedback, apart from the console output that told us the sessions had started. The Visualizer is a graphical shell on top of the Configuration Admin, with the additions of session visualization. You can use the visualizer and the Config admin at the same time. Agents added in th config Admin will be shown in the visualizer after aa page refresh and vica versa. 
 
 On this page, we will start up the visualizer, create the same cluster we created as last time and then add a new Agent Type to the menu and cluster.
 
@@ -13,6 +13,19 @@ For this tutorial, we won't use the `examples.bnd` run. The powermatcher reposit
 Click on the + button at the end of the `Visualisation plugin config` line to create a new Visualisation servlet. You will get a pop-up with configuration fields. The visualisation plugin only has one field:  `menu`. You can keep the default values for now. In the last section, the menu option will be explained. Click save to create the instance.
 
 The Visualizer is now running. In the Felix menu, go to Main -> Powermatcher cluster visualizer. There won't be any agents running, so our cluster will be empty. You will only see the menu at the top and a blank canvas.
+
+![visualisation_add_windTurbine.png](visualisation_add_windTurbine.png)
+![visualisation_cluster_auctioneer.png](visualisation_cluster_auctioneer.png)
+![visualisation_cluster_extra.png](visualisation_cluster_extra.png)
+![visualisation_cluster_full_edit.png](visualisation_cluster_full_edit.png)
+![visualisation_cluster_full.png](visualisation_cluster_full.png)
+![visualisation_cluster_highlight_endpoint.png](visualisation_cluster_highlight_endpoint.png)
+![visualisation_cluster_highlight_single.png](visualisation_cluster_highlight_single.png)
+![visualisation_felix_menu.png](visualisation_felix_menu.png)
+![visualisation_new_auctioneer.png](visualisation_new_auctioneer.png)
+![visualisation_node_delete.png](visualisation_node_delete.png)
+![visualisation_node_edit.png](visualisation_node_edit.png)
+![visualisation_start.png](visualisation_start.png)
 
 ### Creating Agents
 
