@@ -1,5 +1,7 @@
-CORE powermatcher
------------------
+Core components PowerMatcher
+-----------------------------------
+
+***
 
 ### Package:net.powermatcher.core
 
