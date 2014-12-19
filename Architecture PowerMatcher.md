@@ -41,9 +41,9 @@ Only a Concentrator has both interfaces: the MatcherEndpoint and the AgentEndpoi
 
 ![](publishPrice.png)
 
-The device agent will send bid updates to the concentrator. The device agent will send a bid to the matcher part of the concentrator and the agent part of the concentrator will send a bid to the auctioneer.
+The device agent will send PointBids to the concentrator. The Concentrator will send an ArrayBids to the Auctioneer. The device agent will send PointBids to the matcher part of the Concentrator and the agent part of the Concentrator will send a ArrayBids to the Auctioneer.
 
-The auctioneer will send a price to the agent part of the concentrator and the matcher part of the concentrator sends a price to the device agent.
+The Auctioneer will publish PriceUpdates to the agent part of the Concentrator and the matcher part of the concentrator updates PriceUpdates to the device agent.
 
 
 ### Sessions
