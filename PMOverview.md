@@ -83,10 +83,11 @@ In figure 5 you can see the Id’s of the agents.
 DeviceAgent: 	agentId = deviceAgent, desiredParentId = concentrator.
 Concentrator:	agentId = concentrator, desiredParentId = auctioneer.
 Auctioneer:	agentId = auctioneer, desiredParentId = NULL.
+DesiredConnection: "deviceAgent:concentrator"  or "concentrator:auctioneer"
 
-Automatic connect to the cluster and the parent agent.
-The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists. If there is a desiredConnection with that agentId and desiredParentId, the connection will be established. If there is no desiredConnection with that agentId and desiredParentId, the agent will not be connected to the cluster till a desiredConnection is made for that agentId. 
-In figure 5 you can see that when a desiredConnection exists for that agentId, the session is made and connects the agent with the desiredParentId.
+**Automatic connect to the cluster and the parent agent.**
+The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists. If there is a desiredConnection for that agentId and desiredParentId, the connection will be established. If there is no desiredConnection for that agentId and desiredParentId, the agent will not be connected to the cluster till a desiredConnection is made for that agentId. 
+In figure 5 you can see that when a desiredConnection exists for that agentId, the session is made and connects the agent with his desiredParentId.
 
 
 ---------------------------------
