@@ -8,7 +8,7 @@
     - [[PM overview|PMOverview]]
     - [[API and Core components|CoreComponents]]
          - [[API components|Apicomponents]]
-         - [[CORE components|Corecomponents]]
+         - [[Core components|Corecomponents]]
          - [[Data Objects|DataObjects]]
     - [[Extention components|ExtentionComponents]]
     - [[Features|Features]]
