@@ -1,4 +1,4 @@
-API components PowerMatcher
+API and Core components PowerMatcher
 -----------------------------------
 
 ***
