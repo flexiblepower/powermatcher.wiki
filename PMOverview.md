@@ -68,6 +68,7 @@ Example: An Auctioneer with id “auctioneer” and a Concentrator with id “co
 The sessionmanager will receive an update.
 Powermatcher will create a new session with id = "agentId:matcherId". 
 The agentEndpoint and matcherEndpoint will be connected.
+
 ---------------------------------
 ![](sessionmanagerConnections.png)
 
