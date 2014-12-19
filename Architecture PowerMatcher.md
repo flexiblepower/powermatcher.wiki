@@ -41,6 +41,8 @@ Only a Concentrator has both interfaces: the MatcherEndpoint and the AgentEndpoi
 
 ![](publishPrice.png)
 
+**Figure 3 - Publish PriceUpdates and update ArrayBids**
+
 The device agent will send PointBids to the concentrator. The Concentrator will send an ArrayBids to the Auctioneer. The device agent will send PointBids to the matcher part of the Concentrator and the agent part of the Concentrator will send a ArrayBids to the Auctioneer.
 
 The Auctioneer will publish PriceUpdates to the agent part of the Concentrator and the matcher part of the concentrator updates PriceUpdates to the device agent.
@@ -52,17 +54,20 @@ The Auctioneer will publish PriceUpdates to the agent part of the Concentrator a
 
 ![](sessionManager.png)
 
+**Figure 4 - Connection with Sessions**
 
-The image illustrates the connections between device agents with a concentrator and a concentrator with an auctioneer.
-These connections are established through an AgentRole object and a matcherRole object.
+Figure 4 illustrates the connections between device agents/concentrator and auctioneer.
+These connections are established through an AgentEndpoint and a MatcherEndpoint.
 
-The DeviceAgent will connect to a matcher by the interface of the AgentRole to the concentrator.
-The Session: a matcherRole and an agentRole. 
+The device agent will connect to the concentrator.
+The Session: a matcherEndpoint and an agentEndpoint. 
 
-The sessionManager receives from OSGI a matcherRole and an agentId and connects the matcherRole  and agentId  by a session object.
+The sessionManager receives from OSGI a matcherEndpoint and agentId and connects the matcherEndpoint and agentId through a Session.
 
-Example: An auctioneer with id “auctioneer” and a concentrator with id “concentrator”. The sessionmanager will receive an update.
-OSGI offers a new sessionId. With the reveived id’s from auctioneer and concentrator, the agent and matcher will be connected.
+Example: An Auctioneer with id “auctioneer” and a Concentrator with id “concentrator”. 
+The sessionmanager will receive an update.
+Powermatcher will create a new session with id = "agentId:matcherId". 
+The agentEndpoint and matcherEndpoint will be connected.
 
 ---------------------------------
 
@@ -70,10 +75,10 @@ OSGI offers a new sessionId. With the reveived id’s from auctioneer and concen
 
 ![](objective_agent.png)
 
-PowerMatcher core contains a special agent called the ObjectiveAgent. Also PowerMatcher core contains an ObjectiveAuctioneer. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
-The ObjectiveAuctioneer has functionality like the normal Auctioneer to receive bids from device agents. As an additional the objective auctioneer receives a bid from the objective agent. This special objective auctioneer aggregates the device agent bids with the objective agent bid. After aggregation the price will be send to the device agents and the objective agent.
+PowerMatcher core contains a special agent called the ObjectiveAgent. Also PowerMatcher core contains an object ObjectiveAuctioneer. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
+The ObjectiveAuctioneer has the same purpose like the normal Auctioneer to receive Arraybids from device agents. Additional the ObjectiveAuctioneer receives a bid from the ObjectiveAgent. This special ObjectiveAuctioneer aggregates the device agent bids with the objective agent bid. After aggregation the price will be send to the device agents and the objective agent.
 
-When the objective agent is absent, the goal of the cluster is to balance itself, it strives for an equal supply and demand within the cluster. Depending on the specific application, the goal of the cluster might be different. If the cluster has to operate as a virtual power plant, for example, it needs to follow a certain externally provided set point schedule. Such an externally imposed objective can be realized by implementing an objective agent. The objective agent interfaces to the business logic behind the specific application.
+When the ObjectiveAgent is absent, the goal of the cluster is to balance itself, it strives for an equal supply and demand within the cluster. Depending on the specific application, the goal of the cluster might be different. If the cluster has to operate as a virtual power plant, for example, it needs to follow a certain externally provided set point schedule. Such an externally imposed objective can be realized by implementing an ObjectiveAgent. The ObjectiveAgent interfaces to the business logic behind the specific application.
 
 ![](seq_diagram_objective_agent.png)
 
