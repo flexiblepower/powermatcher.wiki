@@ -12,20 +12,22 @@ For this tutorial, we won't use the `examples.bnd` run. The powermatcher reposit
 
 Click on the + button at the end of the `Visualisation plugin config` line to create a new Visualisation servlet. You will get a pop-up with configuration fields. The visualisation plugin only has one field:  `menu`. You can keep the default values for now. In the last section, the menu option will be explained. Click save to create the instance.
 
-The Visualizer is now running. In the Felix menu, go to Main -> Powermatcher cluster visualizer. There won't be any agents running, so our cluster will be empty. You will only see the menu at the top and a blank canvas.
+The Visualizer is now running. In the Felix menu, go to Main -> Powermatcher cluster visualizer. 
 
-![visualisation_add_windTurbine.png](visualisation_add_windTurbine.png)
-![visualisation_cluster_auctioneer.png](visualisation_cluster_auctioneer.png)
-![visualisation_cluster_extra.png](visualisation_cluster_extra.png)
-![visualisation_cluster_full_edit.png](visualisation_cluster_full_edit.png)
-![visualisation_cluster_full.png](visualisation_cluster_full.png)
-![visualisation_cluster_highlight_endpoint.png](visualisation_cluster_highlight_endpoint.png)
-![visualisation_cluster_highlight_single.png](visualisation_cluster_highlight_single.png)
 ![visualisation_felix_menu.png](visualisation_felix_menu.png)
-![visualisation_new_auctioneer.png](visualisation_new_auctioneer.png)
-![visualisation_node_delete.png](visualisation_node_delete.png)
-![visualisation_node_edit.png](visualisation_node_edit.png)
+
+There won't be any agents running, so our cluster will be empty. You will only see the menu at the top and a blank canvas.
+
+
 ![visualisation_start.png](visualisation_start.png)
+
+
+
+
+
+
+![visualisation_node_delete.png](visualisation_node_delete.png)
+
 
 ### Creating Agents
 
@@ -35,15 +37,14 @@ We are going to start building our cluster with an Auctioneer. If you click on t
 
 The page will be reloaded and you will now have an auctioneer agent running in your cluster.
 
-
-
-
+![visualisation_new_auctioneer.png](visualisation_new_auctioneer.png)
 
 #### The rest
 
 Next, create an Concentrator and a Freezer with the default settings. Then, create a PvPanel with `concentrator2` as its desired parent id. This will cause this agent to not have an active session. Whem your cone, your cluster will look like this.
 
 
+![visualisation_cluster_full.png](visualisation_cluster_full.png)
 
 As you can see, the auctioneer and concentrator, and the concentrator and the freezer are connected by a session. The PvPanel's desired parent is not present in the cluster, so it's at the top level. The top level contains all Agents who either don't have a desired Parent(like the Auctioneer) or whose desired parent is not in the cluster (yet).
 
@@ -52,7 +53,14 @@ As you can see, the auctioneer and concentrator, and the concentrator and the fr
 
 All agents can be modified and deleted. As you can see, all nodes have a delete - and an edit button. 
 
-Turns out we made a mistake and the PvPanel needs concentrator as his desired parent. Click on the edit button of the pvpanel, a popup with the current values will appear. Change de desired parent id to concentrator and click ok. The page will once again be reloaded and now the pvpanel is in a session with concentrator and at the bottom level.
+Turns out we made a mistake and the PvPanel needs concentrator as his desired parent. Click on the edit button of the pvpanel, a popup with the current values will appear. Change de desired parent id to concentrator and click ok. 
+
+![visualisation_node_edit.png](visualisation_node_edit.png)
+
+
+The page will once again be reloaded and now the pvpanel is in a session with concentrator and at the bottom level.
+
+![visualisation_cluster_full_edit.png](visualisation_cluster_full_edit.png)
 
 ### Deleting Agents
 
@@ -62,8 +70,9 @@ We no longer need the freezer in our cluster, so it's time to delete it. Click o
 
 The visualizer can highlight to things : one session and its agents or all agents that are in a session with an agent. This feature can be useful in bigger cluster.
 By hovering your mouse over a session line, the line and the two nodes are hightlighted. 
-
+![visualisation_cluster_highlight_single.png](visualisation_cluster_highlight_single.png)
 By hovering over the semi-circular connector at the bottom of a node, you can highlight all its children. 
+![visualisation_cluster_highlight_endpoint.png](visualisation_cluster_highlight_endpoint.png)
 
 
 ##  Editing the visualizer
@@ -79,7 +88,8 @@ In the section CREATE DEVICE AGENT, we added a wind turbine, let's add it to thi
 ```
 DeviceAgent::net.powermatcher.examples.WindTurbine
 ```
+![visualisation_add_windTurbine.png](visualisation_add_windTurbine.png)
 
 If you go back to the visualizer, you will now see a WindTurbine menu item. Click on it to create one, leave the default desired parent id to place it under concentrator.
 
-
+![visualisation_cluster_extra.png](visualisation_cluster_extra.png)
