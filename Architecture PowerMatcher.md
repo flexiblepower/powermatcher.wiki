@@ -2,8 +2,6 @@
 
 ***
 
-
-
 ![](endpoints.png)
 **Figure 1 - Inheritance agents**
 
