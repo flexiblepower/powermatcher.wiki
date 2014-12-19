@@ -4,7 +4,6 @@
 - [[Coding Conventions|CodingConventions]]
 - [[Branching|Branching]]
 - [[Continuous integration|ContinuousIntegration]]
-- [[Architecture]]
 - [[Architecture PowerMatcher]]
     - [[PM overview|PMOverview]]
     - [[API and Core components|CoreComponents]]
