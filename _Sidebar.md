@@ -6,7 +6,7 @@
 - [[Continuous integration|ContinuousIntegration]]
 - [[Architecture PowerMatcher]]
     - [[PM overview|PMOverview]]
-    - [[API and Core components|CoreComponents]]
+    - [[API and Core components|ApiCoreComponents]]
          - [[API components|Apicomponents]]
          - [[Core components|Corecomponents]]
          - [[Data Objects|DataObjects]]
