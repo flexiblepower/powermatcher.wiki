@@ -21,6 +21,7 @@
 - [[PM tutorial|PMTutorial]]
     - [[Setting up the IDE|SettingUpTheIDE]]
     - [[Simple PM cluster|SimplePMCluster]]
+    - [[Advanced PM cluster|AdvancedPMCluster]]
     - [[Creation of a device agent|CreationOfDeviceAgent]]
     - [[Cluster manipulation|ClusterManipulation]]
     - [[Using the visualizer|Visualizer]]
