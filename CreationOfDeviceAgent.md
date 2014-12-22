@@ -10,7 +10,7 @@ In eclipse, right click on the `net.powermatcher.examples` package in the `net.p
 
 ## Inheritance
 
-Powermatcher has a `BaseDeviceAgent` that acts as the base class for all device agents. A device agent also has to implement the `AgentRole` interface. Next, hover your mouse over WindTurbine and select `Add unimplemented methods`. Eclipse will provide all methods that need to be implemented.
+Powermatcher has a `BaseDeviceAgent` that acts as the base class for all device agents, so we'll extend from it. A device agent also has to implement the `AgentRole` interface. Next, hover your mouse over WindTurbine and select `Add unimplemented methods`. Eclipse will provide all the methods that need to be implemented.
 
 ```
 package net.powermatcher.examples;
@@ -42,9 +42,9 @@ public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
 ```
 ## Adding fields
 
-The BaseDeviceAgent provides a lot of fields we need, but we have to add the following fields:
+The BaseDeviceAgent provides a lot of fields we need, but we have to add the following ourselves:
 
-*  Logger LOGGER to display console output. Powermatcher uses slf4j 
+*  `Logger LOGGER` to display console output. Powermatcher uses slf4j.
 * `ScheduledFuture<?> scheduledFuture` and `ScheduledExecutorService scheduler` to be able to function in the multithreaded powermatcher environment.
 * `TimeService timeService` to provide the `LOGGER` and Observable events with the current time.
 *  `Random generator` will be used to generate a random demand between the `minimumDemand` and the  `maximumDemand`
@@ -52,7 +52,7 @@ The BaseDeviceAgent provides a lot of fields we need, but we have to add the fol
     
 Now that we have these fields, let's create some setters methods:
 
-* Create setters for `timeService` and `scheduler`. Setters are needed because you can add your own implementation of these interfaces. For example: a TimeService that runs faster for simulation purposes.
+* Create setters for `timeService` and `scheduler`. Setters are needed because you can add your own implementation of these interfaces. For example: a `TimeService` that runs faster for simulation purposes.
 * Implement `now` to return the current date from the `timeService`.
 
 ```
@@ -108,7 +108,7 @@ To send bids, we will implements `doBidUpdate()`. The basic functionality of thi
 2. create 2 PricePoints, one based on the random demand and the other one on the `minimumDemand` to get a descending demand
 3. call the `createBid` super method to create a `PointBid`.
 4. use the LOGGER to log this new bid
-5. finally, call the `publishBid` method. `publishBid` sends an `OutgoingBidUpdateEvent` to all `Observers` of this `WindTurbine` instance, and send the Bid to its `MatcherEndpoint` through the session. 
+5. finally, call `BaseDeviceAgent`'s `publishBid` method. `publishBid` sends an `OutgoingBidUpdateEvent` to all `Observers` of this `WindTurbine` instance, and send the Bid to its `MatcherEndpoint` through the session. 
 
 ```
     @Override
@@ -191,23 +191,26 @@ To create managed instances, OSGi needs 2 things: an `activate` method and a `de
 ### Activate
 
 
-We will start by creating an configurable instance of our `Config` interface to be able to access the configuration parameters. We set the agentId value and then `scheduledFuture` will create a thread that will call `doBidUpdate()` at a set interval, defined by the `bidUpdateRate`. As always, this action will be logged.
+We will start by creating an configurable instance of our `Config` interface to be able to access the configuration parameters. We set the property values and then `scheduledFuture` will create a thread that will call `doBidUpdate()` at a set interval, defined by the `bidUpdateRate`. As always, this action will be logged.
 
 Finally, this method has to be annotated with `@Activate` 
 
 ```
-    @Activate
+      @Activate
     public void activate(Map<String, Object> properties) {
         Config config = Configurable.createConfigurable(Config.class, properties);
-        agentId = config.agentId();
+        this.setAgentId(config.agentId());
+        this.setDesiredParentId(config.desiredParentId());
+        this.setServicePid((String) properties.get("service.pid"));
 
+        this.minimumDemand = config.minimumDemand();
+        this.maximumDemand = config.maximumDemand();
         scheduledFuture = scheduler.scheduleAtFixedRate(new Runnable() {
             @Override
             public void run() {
                 doBidUpdate();
             }
         }, 0, config.bidUpdateRate(), TimeUnit.SECONDS);
-
         LOGGER.info("Agent [{}], activated", config.agentId());
     }
 ```
@@ -219,18 +222,17 @@ Similar to the `activate` method, this method will be annotated with `@Deactivat
 ```
     @Deactivate
     public void deactivate() {
+        Session session = getSession();
         if (session != null) {
             session.disconnect();
         }
-
         scheduledFuture.cancel(false);
-
-        LOGGER.info("Agent [{}], deactivated", agentId);
+        LOGGER.info("Agent [{}], deactivated", this.getAgentId());
     }
 ```
 ### Annotation
 
-The only thing left to to now, is add the `@Reference` annotation to `setTimeService` and `setScheduler`
+The only thing left to to now, is add the `@Reference` annotation to `setTimeService` and `setScheduler`. This will allow OSGi to inject an instance of these interfaces into your class.
  
 ```
     @Reference
@@ -244,7 +246,7 @@ The only thing left to to now, is add the `@Reference` annotation to `setTimeSer
     }
 ```
 
-That's it! You just created a Basic device agent. You can now fire up OSGI like we did in the [SimplePMCluster](Simple PM cluster) section and add a `WindTurbine` to the mix. If you run both a windturbine and a pvpanel, you will notce that the aggregated bid will be different this time.
+That's it! You just created a Basic device agent. You can now fire up OSGI like we did in the [SimplePMCluster](Simple PM cluster) section and add a `WindTurbine` to the mix. 
 
 If the `WindTurbine `does not show up in your config adming, you will probably have to rebuild the project with the bundle file of the net.powermatcher.examples project.
 
@@ -268,6 +270,8 @@ import net.powermatcher.api.data.Price;
 import net.powermatcher.api.data.PricePoint;
 import net.powermatcher.api.data.PriceUpdate;
 import net.powermatcher.api.monitoring.ObservableAgent;
+import net.powermatcher.api.monitoring.Qualifier;
+import net.powermatcher.api.monitoring.events.IncomingPriceUpdateEvent;
 import net.powermatcher.core.BaseDeviceAgent;
 
 import org.slf4j.Logger;
@@ -291,16 +295,16 @@ public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
         @Meta.AD(deflt = "concentrator")
         String desiredParentId();
 
-        @Meta.AD(deflt = "windTurbine")
+        @Meta.AD(deflt = "windturbine")
         String agentId();
 
         @Meta.AD(deflt = "30", description = "Number of seconds between bid updates")
         long bidUpdateRate();
 
-        @Meta.AD(deflt = "-2100", description = "The mimimum value of the random demand.")
+        @Meta.AD(deflt = "100", description = "The mimimum value of the random demand.")
         double minimumDemand();
 
-        @Meta.AD(deflt = "-2000", description = "The maximum value the random demand.")
+        @Meta.AD(deflt = "121", description = "The maximum value the random demand.")
         double maximumDemand();
     }
 
@@ -315,6 +319,8 @@ public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
         Config config = Configurable.createConfigurable(Config.class, properties);
         this.setAgentId(config.agentId());
         this.setDesiredParentId(config.desiredParentId());
+        this.setServicePid((String) properties.get("service.pid"));
+
         this.minimumDemand = config.minimumDemand();
         this.maximumDemand = config.maximumDemand();
         scheduledFuture = scheduler.scheduleAtFixedRate(new Runnable() {
@@ -323,7 +329,7 @@ public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
                 doBidUpdate();
             }
         }, 0, config.bidUpdateRate(), TimeUnit.SECONDS);
-        LOGGER.info("WindTurbine [{}], activated", config.agentId());
+        LOGGER.info("Agent [{}], activated", config.agentId());
     }
 
     @Deactivate
@@ -333,17 +339,18 @@ public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
             session.disconnect();
         }
         scheduledFuture.cancel(false);
-        LOGGER.info("WindTurbine [{}], deactivated", this.getAgentId());
+        LOGGER.info("Agent [{}], deactivated", this.getAgentId());
     }
 
+    @Override
     protected void doBidUpdate() {
         if (getMarketBasis() != null) {
             double demand = minimumDemand + (maximumDemand - minimumDemand) * generator.nextDouble();
 
-            PricePoint pricePoint1 = new PricePoint(new Price(getMarketBasis(),
-                    getMarketBasis().getMinimumPrice()), demand);
-            PricePoint pricePoint2 = new PricePoint(new Price(getMarketBasis(),
-                    getMarketBasis().getMaximumPrice()), minimumDemand);
+            PricePoint pricePoint1 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMinimumPrice()),
+                    demand);
+            PricePoint pricePoint2 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMaximumPrice()),
+                    minimumDemand);
 
             Bid newBid = createBid(pricePoint1, pricePoint2);
             LOGGER.debug("updateBid({})", newBid);
@@ -352,9 +359,10 @@ public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
     }
 
     @Override
-    public void updatePrice(PriceUpdate newPrice) {
-        LOGGER.debug("Received price update [{}], current bidNr = {}", newPrice, getCurrentBidNr());
-        super.updatePrice(newPrice);
+    public synchronized void updatePrice(PriceUpdate priceUpdate) {
+        LOGGER.debug("Received price update [{}], current bidNr = {}", priceUpdate, getCurrentBidNr());
+        publishEvent(new IncomingPriceUpdateEvent(getClusterId(), getAgentId(), getSession().getSessionId(), now(),
+                priceUpdate, Qualifier.AGENT));
     }
 
     @Reference
