@@ -111,21 +111,20 @@ To send bids, we will implements `doBidUpdate()`. The basic functionality of thi
 5. finally, call `BaseDeviceAgent`'s `publishBid` method. `publishBid` sends an `OutgoingBidUpdateEvent` to all `Observers` of this `WindTurbine` instance, and send the Bid to its `MatcherEndpoint` through the session. 
 
 ```
-    @Override
-    protected void doBidUpdate() {
-        if (getMarketBasis() != null) {
-            double demand = minimumDemand + (maximumDemand - minimumDemand) * generator.nextDouble();
-
-            PricePoint pricePoint1 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMinimumPrice()),
+@Override
+protected void doBidUpdate() {
+    if (getMarketBasis() != null) {
+        double demand = minimumDemand + (maximumDemand - minimumDemand) * generator.nextDouble();
+         PricePoint pricePoint1 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMinimumPrice()),
                     demand);
-            PricePoint pricePoint2 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMaximumPrice()),
+        PricePoint pricePoint2 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMaximumPrice()),
                     minimumDemand);
 
-            Bid newBid = createBid(pricePoint1, pricePoint2);
-            LOGGER.debug("updateBid({})", newBid);
-            publishBid(newBid);
-        }
+        Bid newBid = createBid(pricePoint1, pricePoint2);
+        LOGGER.debug("updateBid({})", newBid);
+        publishBid(newBid);
     }
+}
 ```
 
 ### Receiving prices
@@ -133,11 +132,11 @@ To send bids, we will implements `doBidUpdate()`. The basic functionality of thi
 A price is updated by a MatcherRole calling the `updatePrice(PriceUpdate priceUpdate)` method. Again, in the demo we won't be doing anything with the incoming price. We are only going to log it and send an `IncomingPriceUpdateEvent` to all `Observers` of this `WindTurbine` instance. Make sure to turn this into a synchronized method to prevent concurrency issues.
 
 ```
-    @Override
-    public synchronized void updatePrice(PriceUpdate priceUpdate) {
-        LOGGER.log("Received price update [{}], current bidNr = {}", priceUpdate, getCurrentBidNr());
-        publishEvent(new IncomingPriceUpdateEvent(getClusterId(), getAgentId(), getSession().getSessionId(), now(),
-                priceUpdate, Qualifier.AGENT));
+@Override
+public synchronized void updatePrice(PriceUpdate priceUpdate) {
+    LOGGER.log("Received price update [{}], current bidNr = {}", priceUpdate, getCurrentBidNr());
+    publishEvent(new IncomingPriceUpdateEvent(getClusterId(), getAgentId(), 
+        getSession().getSessionId(), now(), priceUpdate, Qualifier.AGENT));
     }
 ```
 # OSGI
@@ -159,22 +158,22 @@ A `WindTurbine` instance needs 5 properties:
 We will use the OSGi `@Meta.AD` annotation to provide a default value for both fields and a description for these values.
 
 ```
-    public static interface Config {
-        @Meta.AD(deflt = "concentrator")
-        String desiredParentId();
+public static interface Config {
+    @Meta.AD(deflt = "concentrator")
+    String desiredParentId();
 
-        @Meta.AD(deflt = "windturbine")
-        String agentId();
+    @Meta.AD(deflt = "windturbine")
+    String agentId();
 
-        @Meta.AD(deflt = "30", description = "Number of seconds between bid updates")
-        long bidUpdateRate();
+    @Meta.AD(deflt = "30", description = "Number of seconds between bid updates")
+    long bidUpdateRate();
 
-        @Meta.AD(deflt = "-700", description = "The mimimum value of the random demand.")
-        double minimumDemand();
+    @Meta.AD(deflt = "-700", description = "The mimimum value of the random demand.")
+    double minimumDemand();
 
-        @Meta.AD(deflt = "-600", description = "The maximum value the random demand.")
-        double maximumDemand();
-    }
+    @Meta.AD(deflt = "-600", description = "The maximum value the random demand.")
+    double maximumDemand();
+}
 ```
 
 Now the class itself can be annotated and `Config` can be configured to be the `Service Factory object`
@@ -190,29 +189,27 @@ To create managed instances, OSGi needs 2 things: an `activate` method and a `de
 
 ### Activate
 
-
 We will start by creating an configurable instance of our `Config` interface to be able to access the configuration parameters. We set the property values and then `scheduledFuture` will create a thread that will call `doBidUpdate()` at a set interval, defined by the `bidUpdateRate`. As always, this action will be logged.
 
 Finally, this method has to be annotated with `@Activate` 
 
 ```
-      @Activate
-    public void activate(Map<String, Object> properties) {
-        Config config = Configurable.createConfigurable(Config.class, properties);
-        this.setAgentId(config.agentId());
-        this.setDesiredParentId(config.desiredParentId());
-        this.setServicePid((String) properties.get("service.pid"));
-
-        this.minimumDemand = config.minimumDemand();
-        this.maximumDemand = config.maximumDemand();
-        scheduledFuture = scheduler.scheduleAtFixedRate(new Runnable() {
-            @Override
-            public void run() {
-                doBidUpdate();
-            }
-        }, 0, config.bidUpdateRate(), TimeUnit.SECONDS);
-        LOGGER.info("Agent [{}], activated", config.agentId());
-    }
+@Activate
+public void activate(Map<String, Object> properties) {
+    Config config = Configurable.createConfigurable(Config.class, properties);
+    this.setAgentId(config.agentId());
+    this.setDesiredParentId(config.desiredParentId());
+    this.setServicePid((String) properties.get("service.pid"));
+    this.minimumDemand = config.minimumDemand();
+    this.maximumDemand = config.maximumDemand();
+    scheduledFuture = scheduler.scheduleAtFixedRate(new Runnable() {
+        @Override
+        public void run() {
+            doBidUpdate();
+        }
+    }, 0, config.bidUpdateRate(), TimeUnit.SECONDS);
+    LOGGER.info("Agent [{}], activated", config.agentId());
+}
 ```
 
 ### Deactivate
@@ -220,30 +217,30 @@ Finally, this method has to be annotated with `@Activate`
 This method disconnects the session and cancels the scheduledFuture that is running the thread doing all the bid updates. Add some logging and you're done.
 Similar to the `activate` method, this method will be annotated with `@Deactivate`.
 ```
-    @Deactivate
-    public void deactivate() {
-        Session session = getSession();
-        if (session != null) {
-            session.disconnect();
-        }
-        scheduledFuture.cancel(false);
-        LOGGER.info("Agent [{}], deactivated", this.getAgentId());
+@Deactivate
+public void deactivate() {
+    Session session = getSession();
+    if (session != null) {
+        session.disconnect();
     }
+    scheduledFuture.cancel(false);
+    LOGGER.info("Agent [{}], deactivated", this.getAgentId());
+}
 ```
 ### Annotation
 
 The only thing left to to now, is add the `@Reference` annotation to `setTimeService` and `setScheduler`. This will allow OSGi to inject an instance of these interfaces into your class.
  
 ```
-    @Reference
-    public void setScheduler(ScheduledExecutorService scheduler) {
-        this.scheduler = scheduler;
-    }
+@Reference
+public void setScheduler(ScheduledExecutorService scheduler) {
+    this.scheduler = scheduler;
+}
 
-    @Reference
-    public void setTimeService(TimeService timeService) {
-        this.timeService = timeService;
-    }
+@Reference
+public void setTimeService(TimeService timeService) {
+    this.timeService = timeService;
+}
 ```
 
 That's it! You just created a Basic device agent. You can now fire up OSGI like we did in the [SimplePMCluster](Simple PM cluster) section and add a `WindTurbine` to the mix. 
