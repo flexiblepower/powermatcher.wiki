@@ -44,7 +44,7 @@ public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
 
 The BaseDeviceAgent provides a lot of fields we need, but we have to add the following ourselves:
 
-*  `Logger LOGGER` to display console output. Powermatcher uses slf4j.
+*  `Logger LOGGER` to log events. In our example, it will simply log to console. Powermatcher uses slf4j.
 * `ScheduledFuture<?> scheduledFuture` and `ScheduledExecutorService scheduler` to be able to function in the multithreaded powermatcher environment.
 * `TimeService timeService` to provide the `LOGGER` and Observable events with the current time.
 *  `Random generator` will be used to generate a random demand between the `minimumDemand` and the  `maximumDemand`
@@ -105,7 +105,7 @@ Now we get to the actual functionality of our `WindTurbine`: sending `bids`and r
 To send bids, we will implements `doBidUpdate()`. The basic functionality of this method is to create a `Bid` and send that bid to a `MatcherEndpoint` through the `session`. For the purposes of this demo, we will be sending randomly generated bids. 
 
 1. use the generator to create a random demand, based on the `minimumDemand` and the  `maximumDemand`
-2. create 2 PricePoints, one based on the random demand and the other one on the `minimumDemand` to get a descending demand
+2. create 2 `PricePoints`, one based on the random demand and the other one on the `minimumDemand` to get a descending demand.
 3. call the `createBid` super method to create a `PointBid`.
 4. use the LOGGER to log this new bid
 5. finally, call `BaseDeviceAgent`'s `publishBid` method. `publishBid` sends an `OutgoingBidUpdateEvent` to all `Observers` of this `WindTurbine` instance, and send the Bid to its `MatcherEndpoint` through the session. 
