@@ -24,8 +24,6 @@
     - [[Advanced PM cluster|AdvancedPMCluster]]
     - [[Creation of a device agent|CreationOfDeviceAgent]]
     - [[Cluster manipulation|ClusterManipulation]]
-    - [[Deployment options|DeploymentOptions]]
-    - [[Running PM examples|RunningPMExamples]]
     - [[Using the visualizer|Visualizer]]
 - [[PM Monitoring|PowerMatcher-Monitoring]]
     - [[PM Logging|PMLogging]]
