@@ -76,19 +76,16 @@ Every 10 seconds, powermatcher will log transactions. We will go over them, line
 DEBUG n.powermatcher.examples.PVPanelAgent - updateBid(PointBid{bidNumber=1, PricePoint[]{PricePoint{Price{priceValue=0}, demand = -628.4498098610256),PricePoint{Price{priceValue=1}, demand = -700.0)}, MarketBasis{commodity=electricity, currency=EUR, minimumPrice=0, maximumPrice=1, priceSteps=100}})
 ```
 The `pvpanel` sends a PointBid to the `concentrator`. The bid contains the bidnumber, pricePointArray and the Marketbasis.
-
 ```
 INFO  n.p.core.concentrator.Concentrator - Received from session [pvpanel:concentrator] bid update [PointBid{bidNumber=1, PricePoint[]{PricePoint{Price{priceValue=0}, demand = -628.4498098610256),PricePoint{Price{priceValue=1}, demand = -700.0)}, MarketBasis{commodity=electricity, currency=EUR, minimumPrice=0, maximumPrice=1, priceSteps=100}}] 
 ```
 The `concentrator` receives the bid because they are linked by the session `pvpanel:concentrator`
 ```
 DEBUG n.p.core.concentrator.Concentrator - Updating aggregated bid [ArrayBid{bidNumber=1, demand[]{-6.581E2,-6.585E2,-6.589E2,-6.593E2,-6.597E2,-6.602E2,-6.606E2,-6.61E2,-6.614E2,-6.619E2,-6.623E2,-6.627E2,-6.631E2,-6.636E2,-6.64E2,-6.644E2,-6.648E2,-6.653E2,-6.657E2,-6.661E2,-6.665E2,-6.67E2,-6.674E2,-6.678E2,-6.682E2,-6.686E2,-6.691E2,-6.695E2,-6.699E2,-6.703E2,-6.708E2,-6.712E2,-6.716E2,-6.72E2,-6.725E2,-6.729E2,-6.733E2,-6.737E2,-6.742E2,-6.746E2,-6.75E2,-6.754E2,-6.758E2,-6.763E2,-6.767E2,-6.771E2,-6.775E2,-6.78E2,-6.784E2,-6.788E2,-6.792E2,-6.797E2,-6.801E2,-6.805E2,-6.809E2,-6.814E2,-6.818E2,-6.822E2,-6.826E2,-6.831E2,-6.835E2,-6.839E2,-6.843E2,-6.847E2,-6.852E2,-6.856E2,-6.86E2,-6.864E2,-6.869E2,-6.873E2,-6.877E2,-6.881E2,-6.886E2,-6.89E2,-6.894E2,-6.898E2,-6.903E2,-6.907E2,-6.911E2,-6.915E2,-6.919E2,-6.924E2,-6.928E2,-6.932E2,-6.936E2,-6.941E2,-6.945E2,-6.949E2,-6.953E2,-6.958E2,-6.962E2,-6.966E2,-6.97E2,-6.975E2,-6.979E2,-6.983E2,-6.987E2,-6.992E2,-6.996E2,-7E2}, MarketBasis{commodity=electricity, currency=EUR, minimumPrice=0, maximumPrice=1, priceSteps=100}}]
-
 ```
 The `concentrator` aggregates the bids and sends it to the `auctioneer`. The aggregated bid contains a bid number, a demandArray and the marketbasis.
 ```
 DEBUG n.p.core.auctioneer.Auctioneer - Received from session [concentrator:auctioneer] bid update [ArrayBid{bidNumber=1, demand[]{-6.157E2,-6.165E2,-6.174E2,-6.182E2,-6.191E2,-6.199E2,-6.208E2,-6.217E2,-6.225E2,-6.234E2,-6.242E2,-6.251E2,-6.259E2,-6.268E2,-6.276E2,-6.285E2,-6.293E2,-6.302E2,-6.31E2,-6.319E2,-6.327E2,-6.336E2,-6.344E2,-6.353E2,-6.361E2,-6.37E2,-6.378E2,-6.387E2,-6.395E2,-6.404E2,-6.412E2,-6.421E2,-6.429E2,-6.438E2,-6.446E2,-6.455E2,-6.463E2,-6.472E2,-6.481E2,-6.489E2,-6.498E2,-6.506E2,-6.515E2,-6.523E2,-6.532E2,-6.54E2,-6.549E2,-6.557E2,-6.566E2,-6.574E2,-6.583E2,-6.591E2,-6.6E2,-6.608E2,-6.617E2,-6.625E2,-6.634E2,-6.642E2,-6.651E2,-6.659E2,-6.668E2,-6.676E2,-6.685E2,-6.693E2,-6.702E2,-6.71E2,-6.719E2,-6.727E2,-6.736E2,-6.745E2,-6.753E2,-6.762E2,-6.77E2,-6.779E2,-6.787E2,-6.796E2,-6.804E2,-6.813E2,-6.821E2,-6.83E2,-6.838E2,-6.847E2,-6.855E2,-6.864E2,-6.872E2,-6.881E2,-6.889E2,-6.898E2,-6.906E2,-6.915E2,-6.923E2,-6.932E2,-6.94E2,-6.949E2,-6.957E2,-6.966E2,-6.974E2,-6.983E2,-6.991E2,-7E2}, MarketBasis{commodity=electricity, currency=EUR, minimumPrice=0, maximumPrice=1, priceSteps=100}}] 
-
 ```
 The `auctioneer` receives the aggreagated bid from the `concentrator` through the `concentrator::auctioneer` session.
 ```
