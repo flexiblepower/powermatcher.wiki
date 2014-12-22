@@ -96,7 +96,6 @@ public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
 }
 ```
 
-
 ## The actual business logic
 
 Now we get to the actual functionality of our `WindTurbine`: sending `bids`and receiving `prices`.
@@ -104,7 +103,12 @@ Now we get to the actual functionality of our `WindTurbine`: sending `bids`and r
 ### Sending bids
 
 To send bids, we will implements `doBidUpdate()`. The basic functionality of this method is to create a `Bid` and send that bid to a `MatcherEndpoint` through the `session`. For the purposes of this demo, we will be sending randomly generated bids. 
-We use our generator to create a random demand, based on the `minimumDemand` and the  `maximumDemand`. Then we create 2 PricePoints and call the `createBid` super method to create a `PointBid`. 
+
+1. use the generator to create a random demand, based on the `minimumDemand` and the  `maximumDemand`
+2. create 2 PricePoints, one based on the random demand and the other one on the `minimumDemand` to get a descending demand
+3. call the `createBid` super method to create a `PointBid`.
+4. use the LOGGER to log this new bid
+5. finally, call the `publishBid` method. `publishBid` sends an `OutgoingBidUpdateEvent` to all `Observers` of this `WindTurbine` instance, and send the Bid to its `MatcherEndpoint` through the session. 
 
 ```
     @Override
@@ -124,29 +128,16 @@ We use our generator to create a random demand, based on the `minimumDemand` and
     }
 ```
 
-
-```
-    protected void doBidUpdate() {
-        if (session != null) {
-            Bid newBid = new Bid(session.getMarketBasis(), new PricePoint(0, -700));
-            LOGGER.debug("updateBid({})", newBid);
-            session.updateBid(newBid);
-            this.publishEvent(new OutgoingBidUpdateEvent(agentId, session.getSessionId(), timeService.currentDate(),
-                    newBid));
-        }
-    }
-```
 ### Receiving prices
 
-A price is updated by a MatcherRole calling the `updatePrice(Price newPrice)` method. Again, in the demo we won't be doing anything with the incomming price. We are only going to log it and send an `IncomingPriceUpdateEvent` to all `Observers` of this `WindTurbine` instance.
+A price is updated by a MatcherRole calling the `updatePrice(PriceUpdate priceUpdate)` method. Again, in the demo we won't be doing anything with the incoming price. We are only going to log it and send an `IncomingPriceUpdateEvent` to all `Observers` of this `WindTurbine` instance. Make sure to turn this into a synchronized method to prevent concurrency issues.
 
 ```
     @Override
-    public void updatePrice(Price newPrice) {
-        LOGGER.debug("updatePrice({})", newPrice);
-        publishEvent(new IncomingPriceUpdateEvent(agentId, session.getSessionId(), timeService.currentDate(), newPrice));
-
-        LOGGER.debug("Received price update [{}]", newPrice);
+    public synchronized void updatePrice(PriceUpdate priceUpdate) {
+        LOGGER.log("Received price update [{}], current bidNr = {}", priceUpdate, getCurrentBidNr());
+        publishEvent(new IncomingPriceUpdateEvent(getClusterId(), getAgentId(), getSession().getSessionId(), now(),
+                priceUpdate, Qualifier.AGENT));
     }
 ```
 # OSGI
@@ -157,15 +148,32 @@ Last up are the OSGI configuration, annotations and methods.
 
 We will start by creating an inner interface called Config. (It doesn't have to be called Config, but Powermatcher uses that name.) This class will be the `Service Factory object` and OSGi will use it to create new instances with the given Parameters.
 
-A `WindTurbine` instance needs 2 properties: the `agentId `and `bidUpdateRate`. We will use the OSGi `@Meta.AD` annotation to provide a default value for both fields and a description for the bidUpdateRate.
+A `WindTurbine` instance needs 5 properties: 
+
+* `desiredParentId ` : The id of the desired parent.
+* `agentId` : The id of this windTurbine.
+* `bidUpdateRate` : The number of seconds between bid updates.
+* `minimumDemand` : The mimimum value of the random demand.
+* `maximumDemand` : The maximum value the random demand.
+
+We will use the OSGi `@Meta.AD` annotation to provide a default value for both fields and a description for these values.
 
 ```
-     public static interface Config {
+    public static interface Config {
+        @Meta.AD(deflt = "concentrator")
+        String desiredParentId();
+
         @Meta.AD(deflt = "windturbine")
         String agentId();
 
         @Meta.AD(deflt = "30", description = "Number of seconds between bid updates")
         long bidUpdateRate();
+
+        @Meta.AD(deflt = "-700", description = "The mimimum value of the random demand.")
+        double minimumDemand();
+
+        @Meta.AD(deflt = "-600", description = "The maximum value the random demand.")
+        double maximumDemand();
     }
 ```
 
