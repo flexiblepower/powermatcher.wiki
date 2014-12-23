@@ -1,7 +1,5 @@
 - [[Home]]
 - [[Release Notes|ReleaseNotes]]
-- [[Release Policy|ReleasePolicy]]
-- [[Coding Conventions|CodingConventions]]
 - [[Branching|Branching]]
 - [[Continuous integration|ContinuousIntegration]]
 - [[Architecture PowerMatcher]]
