@@ -24,6 +24,7 @@
     - [[Using the visualizer|Visualizer]]
 - [[PM Monitoring|PowerMatcher-Monitoring]]
     - [[PM Logging|PMLogging]]
+    - [[CSVLogger]]
     - [[CSVLogger + KLE Stack|CSVLoggerKLEStack]]
     - [[ElasticSearchLogger|ElasticSearchLogger]]
 - [[PM Security Guidelins|PowerMatcher-Security-Guidelines]]
