@@ -13,6 +13,7 @@ To submit changes to the PowerMatcher branch:
 
 If the changes fixes a bug, mention the ticket number in the commit message or pull request message (example: fixes #101, solved #87).
 If no ticket exists, create one beforehand.
+Afterwards, please update the relevant Wiki documentation. 
 
 ###Guidelines
 Before code is merged it needs to comply with a number of guidelines:  
@@ -21,3 +22,4 @@ Before code is merged it needs to comply with a number of guidelines:
 3. Fixed/added unit tests where applicable  
 4. Code needs to build in Gradle  
 5. Javadocs added where applicable  
+
