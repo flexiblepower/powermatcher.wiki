@@ -58,6 +58,8 @@ The Eclipse plugin for bnd, called Bndtools, can be obtained from the Eclipse Ma
 
 For more information see [http://bndtools.org](http://bndtools.org). There is also a general tutorial available at [http://bndtools.org/tutorial.html](http://bndtools.org/tutorial.html).
 
+## Importing the formatting xml file
+
 ## Importing the projects
 The repository you checked out already contains some projects. We have to tell Eclipse to search for those repositories first. You can do this by going to `File` and than `Import`. Select `Existing Projects into Workspace` from the `General` directory and click the `Next` button.
 
