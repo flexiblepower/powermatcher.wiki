@@ -2,6 +2,7 @@
 - [[Release Notes|ReleaseNotes]]
 - [[Branching|Branching]]
 - [[Continuous integration|ContinuousIntegration]]
+- [[Coding Conventions|CodingConventions]]
 - [[Architecture PowerMatcher]]
     - [[PM overview|PMOverview]]
     - [[API and Core components|ApiCoreComponents]]
