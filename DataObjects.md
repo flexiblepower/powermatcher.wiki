@@ -1,10 +1,10 @@
-Bid
-ArrayBid
-PointBid
+**Bid**
+**ArrayBid**
+**PointBid**
 
-MarketBasis
+**MarketBasis**
 
-Price
-PricePoint
-PriceStep
-PriceUpdate
+**Price**
+**PricePoint**
+**PriceStep**
+**PriceUpdate**
