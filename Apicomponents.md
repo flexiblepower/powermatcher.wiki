@@ -1,3 +1,8 @@
+API components PowerMatcher
+-----------------------------------
+
+***
+
 ### Package: net.powermacther.api
 
 **Agent:** defines the interface with the basic functionality needed to act as an agent in a Powermatcher cluster.
@@ -45,10 +50,10 @@ defines the interface with the basic functionality needed to observe an Observab
 
 **IncomingPriceUpdateEvent:** An IncomingPriceUpdateEvent is sent when an AgentEndpoint receives a new Price.
 
-**OutgoingBidEvent:** An OutgoingBidUpdateEvent is sent when an AgentRole sends a new Bid.
+**OutgoingBidEvent:** An OutgoingBidUpdateEvent is sent when an AgentEndpoint sends a new Bid.
 
-**OutgoingPriceUpdateEvent:** An OutgoingPriceUpdateEvent is sent when an AgentRole sends a Price.
+**OutgoingPriceUpdateEvent:** An OutgoingPriceUpdateEvent is sent when an AgentEndpoint sends a Price.
 
 **PeakShavingEvent:** : An PeakShavingEvent is sent when an PeakShavingConcentrator transforms an aggregated Bid by peakshaving the demandArray
 
-**WhitelistEvent:** A WhitelistEvent is sent when an MatcherEndpoint rejects a connection, because the AgentEndpoint was not on its whitelist
+**WhitelistEvent:** A WhitelistEvent is sent when an MatcherEndpoint rejects a connection, because the AgentEndpoint was not on its whitelist.
