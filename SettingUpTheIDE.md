@@ -64,6 +64,8 @@ As mentioned in the [Coding Conventions](../CodingConventions) section, Powermat
 
 Go to `Window` -> `Preferences`. Then, on the left, open `Java` -> `Code Style` -> `Formatter`. Click on `import` and browse to the location of your Powermatcher repostitory, which is C:/Code/powermatcher in this tutorial. Finally, click `apply`.
 
+![import_xml](import_xml.png)
+
 ### Importing the projects
 The repository you checked out already contains some projects. We have to tell Eclipse to search for those repositories first. You can do this by going to `File` and than `Import`. Select `Existing Projects into Workspace` from the `General` directory and click the `Next` button.
 
