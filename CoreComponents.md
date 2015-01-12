@@ -25,11 +25,6 @@ calculating the equilibrium based on the {@link Bid} from the different
 agents in the topology. This equilibrium is communicated to the agents down
 the hierarchy in the form of price update messages.
 
-The Price that is communicated contains a Price and a
-MarketBasis which enables the conversion to a normalized
-Price or to any other MarketBasis for other financial
-calculation purposes.
-
 **Concentrator:**
 This class represents a {@link Concentrator} component where several
 instances can be created.
