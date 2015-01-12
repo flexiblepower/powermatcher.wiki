@@ -2,6 +2,8 @@
 
 The coding conventions for the Powermatcher project are defined in an xml format file. More on importing this xml file in the [Setting Up The IDE](../SettingUpTheIDE#importing-the-formatting-xml-file) section.
 
+The conventions are:
+
 * Use 4 spaces for indentation.
 * Use indentation for each new block of code (e.g. class, method, if statement) except in the switch body (the case statement is on the same level, after the case statement do indent).
 * All opening braces are on the same line as the statement starting the block.
