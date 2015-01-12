@@ -45,4 +45,4 @@ INFO  n.p.core.monitoring.AgentEventLogger - CSVLogger [csvLogger] wrote to C:/p
 
 The CSV file can be opened as a regular file, or with a spreadsheet application.
 
-![CSV_output.png](CSV_output)
+![CSV_output](CSV_output.png)
