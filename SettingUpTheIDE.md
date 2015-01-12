@@ -34,13 +34,13 @@ First of all, there are two ways of using the Git repository. If you only want t
 
 You can also decide to fork the repository. This way you make a private copy of the repository on Github. You can push your changes to Github and share them with other users. This requires you to create a Github account, [upload your SSH keys](https://help.github.com/articles/generating-ssh-keys/), [fork the repository](https://help.github.com/articles/fork-a-repo/) and checking out the repository over SSH. For this tutorial it doesn't really matter which method you choose.
 
-On the right side of the [repository page](https://github.com/flexiblepower/powermatcher) you can find the clone URL. If you don't have a Github account, this should be `https://github.com/flexiblepower/powermatcher.git`. Now we have to open up Git Bash and go the directory where you want your source code. Let's assume you have created this directory at `C:\Code`. Since Bash is designed for Linux, you can use forward shlashes instead of back slashes and use `/c/` instead of `C:\`. You can change the directory with the `cd` (change directory) command. In order to go to the right directory you have to type in the following command and press enter:
+On the right side of the [repository page](https://github.com/flexiblepower/powermatcher) you can find the clone URL. If you don't have a Github account, this should be `https://github.com/flexiblepower/powermatcher.git`. Now we have to open up Git Bash and go the directory where you want your source code. Let's assume you have created this directory at `C:\Code`. Since Bash is designed for Linux, you can use forward slashes instead of back slashes and use `/c/` instead of `C:\`. You can change the directory with the `cd` (change directory) command. In order to go to the right directory you have to type in the following command and press enter:
 
 ```
 cd /c/Code/
 ```
 
-Now we have to clone the Git repository into this directory and check out the development branch. After the `git clone command, `Git will have created a directory called `powermatcher` inside the `C:\Code` directory with the `powermatcher` source code. Next, We move into this directory using `cd` and then finally checkout the development branch using the `git checkout` command.
+Next, we'll clone the Git repository into this directory and check out the development branch. After the `git clone command, `Git will have created a directory called `powermatcher` inside the `C:\Code` directory with the `powermatcher` source code. Next, We move into this directory using `cd` and then finally checkout the development branch using the `git checkout` command.
 
 ```
 git clone https://github.com/flexiblepower/powermatcher.git
@@ -53,14 +53,18 @@ Now it is time to start Eclipes. The first thing Eclipse asks is the location of
 
 When you start Eclipse for the first time it will show you the Welcome page. You can close it.
 
-## Installing Bndtools
+### Installing Bndtools
 The Eclipse plugin for bnd, called Bndtools, can be obtained from the Eclipse Marketplace. In Eclipes, go to `Help` and then to `Eclipse Marketplace...`. Search for `Bndtools` and click the `Install` button. During installation you will get a warning complaining about unsigned content. You may ignore that warning. After installation, restart Eclipse.
 
 For more information see [http://bndtools.org](http://bndtools.org). There is also a general tutorial available at [http://bndtools.org/tutorial.html](http://bndtools.org/tutorial.html).
 
-## Importing the formatting xml file
+### Importing the formatting xml file
 
-## Importing the projects
+As mentioned in the [Coding Conventions](../CodingConventions) section, Powermatcher has coding conventions. Since we are using the eclipse IDE, we will use the eclipse formatter. 
+
+Go to `Window` -> `Preferences`. Then, on the left, open `Java` -> `Code Style` -> `Formatter`. Click on `import` and browse to the location of your Powermatcher repostitory, which is C:/Code/powermatcher in this tutorial. Finally, click `apply`.
+
+### Importing the projects
 The repository you checked out already contains some projects. We have to tell Eclipse to search for those repositories first. You can do this by going to `File` and than `Import`. Select `Existing Projects into Workspace` from the `General` directory and click the `Next` button.
 
 Click on the `Browse` button on top of the screen. It will automatically go to the your workspace directory. Click `OK` to select your workspace directory. Select all the projects and click `Finish`. Eclipse will add the projects to the Package explorer on the left of the screen.
