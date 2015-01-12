@@ -2,7 +2,7 @@
 
 The coding conventions for the Powermatcher project are defined in an xml format file. More on importing this xml file in the [Setting Up The IDE](../SettingUpTheIDE#importing-the-formatting-xml-file) section.
 
-The conventions are:
+### Conventions
 
 * Use 4 spaces for indentation.
 * Use indentation for each new block of code (e.g. class, method, if statement) except in the switch body (the case statement is on the same level, after the case statement do indent).
@@ -22,7 +22,7 @@ The conventions are:
 * Make private variable in classes final as much as possible. For data object, prefer to make them [immutable](http://en.wikipedia.org/wiki/Immutable_object#Java).
 * For member access, the `this.` qualifier should only be used when necessary.
 
-## Example code
+### Example code
 
 Below is an piece of dummy code to show what the effect of these rules are:
 
