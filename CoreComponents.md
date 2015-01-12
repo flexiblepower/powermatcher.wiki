@@ -4,71 +4,44 @@ CORE powermatcher
 ### Package:net.powermatcher.core
 
 **BidCache:**
-The BidCache maintains an aggregated bid, where bids can be added and
-removed explicitly, or removed implicitly after a Bid has expired.
-The Bid cache is fully thread-safe and the calculation of the
-aggregated bid is optimized.
+The BidCache maintains an aggregated bid, where bids can be added and removed explicitly, or removed implicitly after a Bid has expired. The Bid cache is fully thread-safe and the calculation of the aggregated bid is optimized.
 
 **BidCacheElement:**
-A BidCacheElement instance consists of a Bid object
-associated with a time stamp to record the age of the Bid object.
+A BidCacheElement instance consists of a Bid object associated with a time stamp to record the age of the Bid object.
 
 **BidCacheSnapshot:**
-contains a map of id's of {@link Bid}s and the id of the {@link Agent} it belongs to.
+contains a map of id's of Bids and the id of the Agent it belongs to.
 
 **BaseAgent:**
- Base implementation of an {@link Agent}. It provides basic functionality required in each {@link Agent}. Implements the {@link ObservableAgent} interface to make sure the instance van send {@link AgentEvent}s to {@link AgentObserver}s.
+ Base implementation of an Agent. It provides basic functionality required in each Agent. Implements the ObservableAgent interface to make sure the instance van send AgentEvents to AgentObservers.
 
 **BaseDeviceAgent:** defines the basic functionality of any Device Agent.
 
 ### Package:net.powermatcher.core.auctioneer
 
 **Auctioneer:**
-This class represents an Auctioneer component which will receive all
-Bid of other agents as a single Bid or as an aggregate
-Bid via one or more Concentrator.
+This class represents an Auctioneer component which will receive all Bid of other agents as a single Bid or as an aggregate Bid via one or more Concentrator.
 
-It is responsible for defining and sending the MarketBasis and
-calculating the equilibrium based on the Bid from the different
-agents in the topology. This equilibrium is communicated to the agents down
-the hierarchy in the form of price update messages.
+It is responsible for defining and sending the MarketBasis and calculating the equilibrium based on the Bid from the different agents in the topology. This equilibrium is communicated to the agents down the hierarchy in the form of price update messages.
 
 **ObjectiveAuctioneer:**
- * <p>
- * This class represents an {@link ObjectiveAuctioneer} component which will receive all {@link Bid} of other agents as
- * a single {@link Bid} or as an aggregate {@link Bid} via one or more {@link Concentrator}. If {@link ObjectiveAgent}
- * are active, the {@link ObjectiveAuctioneer} will also receive a {@link Bid} from the {@link ObjectiveAgent} as a
- * single {@link Bid} .
- * </p>
- * 
- * <p>
- * It is responsible for defining and sending the {@link MarketBasis} and calculating the equilibrium based on the
- * {@link Bid} from the different agents in the topology and the objective agent. This equilibrium is communicated to
- * the agents down the hierarchy in the form of price update messages and to the objective agent.
- * 
- * In order of aggregation the {@link Bid} from the device agents and objective agents, the {@link ObjectiveAuctioneer}
- * will first aggregate the device agents bid and secondly aggregate the {@link Bid} from the objective agent. After the
- * aggregation the {@link ObjectiveAuctioneer} will determine the price and sends it to the {@link Concentrator} /
- * device agents and the objective agent.
+ This class represents an ObjectiveAuctioneer component which will receive all Bid of other agents as a single Bid or as an aggregate Bid via one or more Concentrator. If ObjectiveAgent are active, the ObjectiveAuctioneer will also receive a Bid from the ObjectiveAgent as a single Bid .
+
+ It is responsible for defining and sending the MarketBasis and calculating the equilibrium based on the Bid from the different agents in the topology and the objective agent. This equilibrium is communicated to the agents down the hierarchy in the form of price update messages and to the objective agent.
+ 
+ In order of aggregation the Bid from the device agents and objective agents, the ObjectiveAuctioneer will first aggregate the device agents bid and secondly aggregate the Bid from the objective agent. After the aggregation the ObjectiveAuctioneer will determine the price and sends it to the Concentrator device agents and the objective agent.
 
 ### Package:net.powermatcher.core.concentrator
 
 **Concentrator:**
-This class represents a Concentrator component where several
-instances can be created.
+This class represents a Concentrator component where several instances can be created.
 
-The Concentrator receives a Bid from the agents and forwards
-this in an aggregate Bid up in the hierarchy to a
-the Concentrator or to the Auctioneer. It will receive price
-updates from the Auctioneer and forward them to its connected agents.
+The Concentrator receives a Bid from the agents and forwards this in an aggregate Bid up in the hierarchy to a the Concentrator or to the Auctioneer. It will receive price updates from the Auctioneer and forward them to its connected agents.
 
 **PeakShavingConcentrator:**
+This class represents a PeakShavingConcentrator component where several instances can be created.
 
-  This class represents a {@link PeakShavingConcentrator} component where several instances can be created.
-
-  The {@link PeakShavingConcentrator} receives {@link Bid} from the agents and forwards this in an aggregate
-  {@link Bid} up in the hierarchy to a {@link PeakShavingConcentrator} or to the {@link Auctioneer}. It will re price updates from the {@link Auctioneer} and forward them to its connected agents.
-
+ The PeakShavingConcentrator receives Bid from the agents and forwards this in an aggregate Bid up in the hierarchy to a PeakShavingConcentrator or to the Auctioneer. It will re price updates from the Auctioneer and forward them to its connected agents.
 
 ## Package:net.powermatcher.core.connectivity
 
@@ -76,55 +49,61 @@ updates from the Auctioneer and forward them to its connected agents.
 base implementation for remote agents. This is the "receiving end" of a remote communication pair.
 
 **BaseAgentEndpointProxy:**
-
 base implementation for remote agents. This is the "sending end" of a remote communication pair.
 
 ## Package:net.powermatcher.core.monitoring
 
-**:**
+**LogRecord:**
+an abstract class that contains the basic information needed to log an AgentEvent.
 
-**:**
+**AgentEventLogger:**
+he basic class to store incoming AgentEvents. Subclasses of this abstract class implements their specific logging method in the dumpLogs() method.
 
-**:**
+**AgentEventType:**
+ enum containing all existing AgentEvent implementations. This enum is used by
+ AgentEventLogger to be able to select an AgentEventType in the Apache Felix config admin.
 
-**:**
+**BaseObserver:**
+Base class used to create an AgentObserver. The AgentObserver searches for ObservableAgent services and adds itself.
+ 
+ObservableAgent services are able to call the update method of AgentObserver with AgentEvent events.
 
-**:**
+**BidLogRecord:**
+an implementation of LogRecord that stores a BidEvent.
 
-**:**
+**CSVLogger:**
+an implementation of AgentEventLogger where the AgentEvents are logged to a comma separated file.
 
-**:**
+**PeakShavingLogRecord:**
+an implementation of LogRecord that stores a PeakShavingEvent.
 
-**:**
+**PriceUpdateLogRecord:**
+an implementation of LogRecord that stores a PriceUpdateEvent.
+
+**WhitelistLogRecord:**
+an implementation of LogRecord that stores a WhitelistLogRecord.
 
 ## package:net.powermatcher.core.objectiveagent
 
 **BaseObjectiveAgent:**
-se implementation of an {@link BaseObjectiveAgent}. Each objective agent will require the interface of ObjectiveEndpoint with notifyPriceUpdate(Price) and handleAggregateBid(Bid).
+base implementation of an BaseObjectiveAgent. Each objective agent will require the interface of ObjectiveEndpoint with notifyPriceUpdate(Price) and handleAggregateBid(Bid).
 
 ### Package:net.powermatcher.core.sessions
 
 **SessionImpl:**
 This class represents an implementation of the Session object.
 
-It is responsible to hold serveral properties like sessionId, agentId,
-matcherId. 
-There are two important methods. UpdateBid() and updatePrice().
-UpdateBid() is called by Concentrator and agents. 
-UpdatePrice() is called by the Auctioneer and Concentrator.
+It is responsible to hold serveral properties like sessionId, agentId, matcherId. There are two important methods. UpdateBid() and updatePrice(). UpdateBid() is called by Concentrator and agents. UpdatePrice() is called by the Auctioneer and Concentrator.
 
 **SessionManager:**
-This class represents a SessionManager component which will store the
-active sessions between an AgentRole and a MatcherRole object.
+This class represents a SessionManager component which will store the active sessions between an AgentEndpoint and a MatcherEndpoint object.
 
-It is responsible for connecting and disconnecting an Auctioneer,
-Concentrator and agents. In activeSessions the
-Session will be stored. The SessionManager will connect a
-MatcherRole to an agent and an AgentRole with a
-MatcherRole.
+It is responsible for connecting and disconnecting an Auctioneer, Concentrator and agents. In activeSessions the Session will be stored. The SessionManager will connect a MatcherEndpoint to an agent and an AgentEndpoint with a MatcherEndpoint.
+
+## Package:net.powermatcher.core.time
 
 **LoggingScheduler:**
-This class represents a LoggingScheduler component which will log at a certain scheduled job.
+an implementation of ScheduledExecutorService. It is used by all Powermatcher instances that have to perform periodic tasks.
 
 **SystemTimeService:**
-This class represents a SystemTimeService component which will indicate the system time of an agent.
+an implementation of the TimeService interface. The "current time" in this class is the current time, returned by the System class.
