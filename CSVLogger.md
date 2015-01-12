@@ -8,7 +8,9 @@ This section will explain how to start the CSV logger and how you can configure 
 
 Start the example.bndrun and open the felix webconsole, as described [here](../SimplePMCluster#starting-up-powermatcher-in-osgi).
 
-In the menu, select OSGi -> configuration to open the configuration manager. Create a concentrator with `freezer` in its whitelist. This means only agents with the agentId `freezer` will be allowed in a session with concentrator.
+In the menu, select OSGi -> configuration to open the configuration manager. 
+
+Create a concentrator with `freezer` in its whitelist. This means only agents with the agentId `freezer` will be allowed in a session with concentrator.
 
 ![felix_config_mgr](felix_config_mgr.png)
 
@@ -22,14 +24,14 @@ Click on the + button at the end of the `CSVLogger config` line to create a new 
 
 When you click on save, This AgentObserver will be attached to concentrator. 
 
-The eclipse console will contain the following output. 
+The eclipse console will contain the following output:
 
 ```
 INFO  n.p.core.monitoring.BaseObserver - Attached to observable [concentrator]
 INFO  n.p.core.monitoring.AgentEventLogger - CSVLogger [csvLogger], activated
 ```
 
-Next, try to create a pvPanel with concentrator as its desiredParentId. This will trigger a WhiteListEvent. The CSVLogger will receive it and log to the console.
+Next, try to create a `pvPanel` with `concentrator` as its `desiredParentId`. This will trigger a WhiteListEvent. The CSVLogger will receive it and log to the console.
 
 ```
 AgentEventLogger [csvLogger] received event: clusterId = DefaultCluster, agentId = concentrator, timestamp = Mon Jan 12 13:14:30 CET 2015 blocked agent pvpanel
