@@ -21,12 +21,12 @@ Bid of other agents as a single Bid or as an aggregate
 Bid via one or more Concentrator.
 
 It is responsible for defining and sending the MarketBasis and
-calculating the equilibrium based on the {@link Bid} from the different
+calculating the equilibrium based on the Bid from the different
 agents in the topology. This equilibrium is communicated to the agents down
 the hierarchy in the form of price update messages.
 
 **Concentrator:**
-This class represents a {@link Concentrator} component where several
+This class represents a Concentrator component where several
 instances can be created.
 
 The Concentrator receives a Bid from the agents and forwards
