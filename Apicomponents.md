@@ -1,67 +1,54 @@
-API components PowerMatcher
------------------------------------
-
-***
-
 ### Package: net.powermacther.api
 
-**Agent:**
-An Agent defines the interface for classes which implement an Agent. 
-It defines which identifications are required for an Agent to provide to a cluster.
+**Agent:** defines the interface with the basic functionality needed to act as an agent in a Powermatcher cluster.
 
-**AgentEndpoint:**
-An AgentEndpoint defines the interface for classes that can receive a
-PriceUpdate and send a Bid, based on that Price. An
-AgentEndpoint can be linked with zero of one MatcherEndpoint
-instances. These are linked by a Session.
+**AgentEndpoint:** defines the interface for classes that can receive a PriceUpdate and send a Bid , based on the Price of that PriceUpdate. An AgentEndpoint can be linked with zero or one MatcherEndpoint instances. These are linked by a Session
 
-**MatcherEndpoint:**
-A MatcherEndpoint defines the interface for classes that can receive a
-Bid and send a PriceUpdate, based on that Bid. A
-MatcherEndpoint can be linked with zero of more AgentEndpoint
-instances. These are linked by a Session.
+**MatcherEndpoint:** defines the interface for classes that can receive a Bid and send a PriceUpdate, containing a Price based on that Bid. A MatcherEndpoint can be linked with zero or more AgentEndpoint instances. These are linked by a Session.
 
-**ObjectiveEndpoint**
-An ObjectiveEndpoint defines the interface for classes like objective agents. 
-HandleAggregateBid(Bid) will process the logical code typically for a objective agent.
+**ObjectiveEndpoint** defines the interface for Objective Agents. Objective Agents are objects that can manipulate the Price in a Powermatcher cluster by sending a modified Bid
 
 **Session:**
-The Session interface defines the basic functionality needed to link an AgentEndpoint with a MatcherEndpoint object.
+defines the interface for a link between an AgentEndpoint with a MatcherEndpoint in a Powermatcher cluster.
 
 **TimeService:**
-The TimeService defines the interface used to obtain the current time. The
-current time could be the actual time, or it could be the simulated time that
-is advancing at different a rate or stepwise.
+defines the interface with the basic functionality needed to obtain the current time. The current time could be the actual time, or it could be the simulated time that is advancing at different a rate or stepwise.
 
-**WhiteList:**
-A WhiteList defines the interface for classes that can get/create/add/remove a whitelist.
-A WhiteList holds for concentrators valid agentId's in the cluster.
+**WhitelistableMatcherEndpoint:**
+defines the interface with the basic functionality needed to a whitelist in a Concentrator. The Whitelist will be used to decicide if a new AgentEndpoint is allowed to have a Session with the MatcherEndpoint instance.
+
+### Package: net.powermacther.api.connectivity
+
+**AgentEndpointProxy:** defines the interface and contains all basic methods needed to enable remote communication between an AgentEndpoint and a remote MatcherEndpoint through a MatcherEndpointProxy. The means of communication is up to the implementing class.
+
+**MatcherEndpointProxy:** defines the interface and contains all basic methods needed to enable remote communication between a MatcherEndpointProxy and a remote AgentEndpoint through an AgentEndpointProxy. The means of communication is up to the implementing class.
 
 ### Package: net.powermacther.api.monitoring
 
-**IncomingBidUpdateEvent:**
-An IncomingBidUpdateEvent is sent when an AgentRole receives
-a new Bid.
+**ObservableAgent:**
+defines the interface with the basic functionality needed to be able to be observed by an AgentObserver.
 
-**IncomingPriceUpdateEvent:**
-An IncomingPriceUpdateEvent is sent when an AgentRole receives a new Price.
+**AgentObserver:**
+defines the interface with the basic functionality needed to observe an ObservableAgent and receive AgentEvents
 
-**Observable:**
-A Observable defines the interface for classes that can add or remove
-Observer.
+**Qualifier:** enum that contains the possible qualifiers of an AgentEvent.
 
-**Observer:**
-A Observer defines the interface for classes that wants to update an event for all subclasses.
+### Package: net.powermacther.api.monitoring.events
 
-**OutgoingBidUpdateEvent:**
-An OutgoingBidUpdateEvent is sent when an AgentRole sends a
-new Bid.
+**AgentEvent:** This immutable abstract data object defines the basis for a event. AgentEvent is an event worthy of notifying other object of. Classes implementing the ObservableAgent interface and can send an AgentEvent to every AgentObserver that observes this class.
 
-**OutgoingPriceUpdateEvent:**
-An OutgoingPriceUpdateEvent is sent when an AgentRole sends a
-Price.
+**BidEvent:** A BidEventis sent when an AgentEndpoint receives a new Bid.
 
-**UpdateEvent: **
-The base class for update events.
-AgentRole subclasses implement the Observable interface and
-can send an UpdateEvent to every Observer that observes this class.
+**PriceUpdateEvent:** A PriceEventis sent when an AgentEndpoint receives a new Bid.
+
+**IncomingBidEvent:** An IncomingBidUpdateEvent is sent when an AgentEndpoint receives a new Bid.
+
+**IncomingPriceUpdateEvent:** An IncomingPriceUpdateEvent is sent when an AgentEndpoint receives a new Price.
+
+**OutgoingBidEvent:** An OutgoingBidUpdateEvent is sent when an AgentRole sends a new Bid.
+
+**OutgoingPriceUpdateEvent:** An OutgoingPriceUpdateEvent is sent when an AgentRole sends a Price.
+
+**PeakShavingEvent:** : An PeakShavingEvent is sent when an PeakShavingConcentrator transforms an aggregated Bid by peakshaving the demandArray
+
+**WhitelistEvent:** A WhitelistEvent is sent when an MatcherEndpoint rejects a connection, because the AgentEndpoint was not on its whitelist
