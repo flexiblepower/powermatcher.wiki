@@ -25,6 +25,8 @@ In eclipse, open `examples.bndrun` of the `net.powermatcher.examples` project. C
 
 Felix will start logging to the eclipse console. When `[INFO] Started Jetty ... at port(s) HTTP:8080 on context path /` appears, the webconsole has been loaded and is ready for use. Open your favourite web browser and go to [http://localhost:8080/system/console/components](http://localhost:8080/system/console/components) 
 
+The default username and password are both: 'admin'
+
 ![OSGi components](felix_components.png)
 
 In this example, we will be using the `Auctioneer`, `Concentrator`, `PVPanel` and `Freezer` bundles. As you can see, they are all either `registered `or `unsatified`. After the configuration, they all have an `active` status.
