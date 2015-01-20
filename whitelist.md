@@ -30,5 +30,7 @@ http://serverName/agents/whitelist/concentratorA
 In the body of the call the expected format for the whitelist agent:
 {["freezer","pvpanel"]}.
 
+For clearing the whiteList of a Concentrator, the body of the call would be: 
+{["null"]}
 
 For instance, after updating a cluster with new valid agents (for all concentrators), the concentrators handles this update and will update the cluster with the valid agents and disconnects agents with no valid agentId. This implies that agents with no valid agentId will disconnect from the cluster, but the agents stay active in the configuration manager. The editing of the whitelist can be realized local in the configuration manager of felix, or the remote calls explained above.
