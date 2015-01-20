@@ -23,7 +23,7 @@ Additional there are 4 remote calls for a particular concentratorId:
 -    Delete particular agents on whitelist
 
 
-![remotewhiteList](whitelistagentremote.png)
+![remotewhiteList](whitelistagent.png)
 
 The URL for updating all concentrators with the whitelist:
 http://serverName/agents/whitelist
