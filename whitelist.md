@@ -9,18 +9,14 @@ Each concentrator has his own whitelist of agents. This whitelist holds the agen
 ### Project:  project net.powermatcher.remote
 
 The agent whitelists can be set remotely for all concentrators or for a particular concentrator.
-There are 4 remote calls for all concentrators:
+There are 2 remote calls for all concentrators:
 -    Get the whitelist
--    Create a new whitelist
--    Update an existing whitelist
--    Delete particular agents on whitelist
+-    Set a new whitelist
 
  
-Additional there are 4 remote calls for a particular concentratorId:
+Additional there are 2 remote calls for a particular concentratorId:
 -    Get the whitelist
--    Create a new whitelist
--    Update an existing whitelist
--    Delete particular agents on whitelist
+-    Set a new whitelist
 
 
 ![remotewhiteList](whitelistagent.png)
