@@ -27,7 +27,7 @@ http://serverName/agents/whitelist
 The URL for updating a particular concentrator:
 http://serverName/agents/whitelist/concentratorA
 
-In the body of the call the expected format for the whitelist agent:
+In the body of the call the expected format for the whitelist:
 {["freezer","pvpanel"]}.
 
 For clearing the whiteList of a Concentrator, the body of the call would be: 
