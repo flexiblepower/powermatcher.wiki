@@ -69,11 +69,34 @@ The sessionmanager will receive an update.
 Powermatcher will create a new session with id = "agentId:matcherId". 
 The agentEndpoint and matcherEndpoint will be connected.
 
+### Self-acting connection
+---------------------------------
+![](sessionmanagerConnections.png)
+
+**Figure 5 - Automatic connection in sessionmanager**
+
+An agent has two important id’s. The agentId and the desiredParentId. 
+The desiredParentId of an agent is an id where the agent wants to connect to.
+E.g. an agent called freezer normally should have the desiredParentId = concentrator. A concentrator normally should have a desiredParentId = auctioneer. Only the auctioneer has no desiredParentId.
+
+In figure 5 you can see the Id’s of the agents.
+DeviceAgent: 	agentId = deviceAgent, desiredParentId = concentrator.
+Concentrator:	agentId = concentrator, desiredParentId = auctioneer.
+Auctioneer:	agentId = auctioneer, desiredParentId = NULL.
+DesiredConnection: "deviceAgent:concentrator"  or "concentrator:auctioneer"
+
+**Automatic connect to the cluster and the parent agent.**
+The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists. If there is a desiredConnection for that agentId and desiredParentId, the connection will be established. If there is no desiredConnection for that agentId and desiredParentId, the agent will not be connected to the cluster till a desiredConnection is made for that agentId. 
+In figure 5 you can see that when a desiredConnection exists for that agentId, the session is made and connects the agent with his desiredParentId.
+
+
 ---------------------------------
 
 ### Objective agent and Objective auctioneer
 
 ![](objective_agent.png)
+
+**Figure 6 - Objective agent**
 
 PowerMatcher core contains a special agent called the ObjectiveAgent. Also PowerMatcher core contains an object ObjectiveAuctioneer. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
 The ObjectiveAuctioneer has the same purpose like the normal Auctioneer to receive Arraybids from device agents. Additional the ObjectiveAuctioneer receives a bid from the ObjectiveAgent. This special ObjectiveAuctioneer aggregates the device agent bids with the objective agent bid. After aggregation the price will be send to the device agents and the objective agent.
@@ -81,6 +104,8 @@ The ObjectiveAuctioneer has the same purpose like the normal Auctioneer to recei
 When the ObjectiveAgent is absent, the goal of the cluster is to balance itself, it strives for an equal supply and demand within the cluster. Depending on the specific application, the goal of the cluster might be different. If the cluster has to operate as a virtual power plant, for example, it needs to follow a certain externally provided set point schedule. Such an externally imposed objective can be realized by implementing an ObjectiveAgent. The ObjectiveAgent interfaces to the business logic behind the specific application.
 
 ![](seq_diagram_objective_agent.png)
+
+**Figure 7 - Sequence diagram for the Objective agent**
 
 The ObjectiveAgent has an interface ObjectiveEndpoint which will add two methods notifyPriceUpdate(Price) and handleAggregatedBid(Bid). 
 In handleAggregatedBid(Bid) the ObjectiveAgent receives the aggregated Bid from the device agents from the ObjectiveAuctioneer. 

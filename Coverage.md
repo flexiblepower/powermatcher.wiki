@@ -1,0 +1,2 @@
+# Coverage  
+The unit tests should cover all essentials parts of the code. More coverage, however, is always a good thing. As mentioned in the Contributions page, new contributions to powermatcher should be accompanied by changes to the relevant tests, or the addition of new unit tests.

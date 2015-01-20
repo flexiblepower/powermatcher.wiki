@@ -24,7 +24,7 @@ If Device Agent 1 assumes that price 20 is the correct and current price it will
 
 However, if Device Agent 1 would have waited for the new market price it would know that it was about to be turned off again. Namely, his own bid (bidnr 2) would have had an effect that resulted in a new market price of 25. 
 
-The conclusion is that Device Agent 1 acted to soon, if he had known that the price known to him belonged to his old bidcurve he would not have acted and waited for the new market price that has processed his bid.
+The conclusion is that Device Agent 1 acted too soon, if he had known that the price known to him belonged to his old bidcurve he would not have acted and waited for the new market price that has processed his bid.
 
 Hence as a solution we have added a mechanism so that a Device Agent can receive a price with the bidNumber that has been processed by the Auctioneer. 
 
