@@ -11,12 +11,12 @@ Each concentrator has his own whitelist of agents. This whitelist holds the agen
 The agent whitelists can be set remotely for all concentrators or for a particular concentrator.
 There are 2 remote calls for all concentrators:
 -    Get the whitelist
--    Set a new whitelist
+-    Set the whitelist
 
  
 Additional there are 2 remote calls for a particular concentratorId:
 -    Get the whitelist
--    Set a new whitelist
+-    Set the whitelist
 
 
 ![remotewhiteList](whitelistagent.png)
