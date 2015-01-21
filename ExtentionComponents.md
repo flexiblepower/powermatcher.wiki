@@ -1,6 +1,8 @@
 EXTENSIONS powermatcher
 -----------------------
 
+![websockets.jpg](websockets.jpg)
+
 ### Package:net.powermatcher.extensions.websockets
 This package contains the main packages which enable the Powermatcher to communicate over websockets. Websockets is a flexible open communication mechanism which utilizes HTTP as a communication mechanism. The goal of this functionality to allow agents running in environments which are separated from the Auctioneer. This allows for a more scalable system (ie. more servers) or agents running in field stations or residential areas.
 
