@@ -27,6 +27,5 @@
     - [[PM Logging|PMLogging]]
     - [[CSVLogger]]
     - [[CSVLogger + KLE Stack|CSVLoggerKLEStack]]
-    - [[ElasticSearchLogger|ElasticSearchLogger]]
 - [[PM Security Guidelines|PowerMatcher-Security-Guidelines]]
 - [[How to contribute to PM community|PMCommunity]]
