@@ -134,7 +134,7 @@ A price is updated by a MatcherRole calling the `updatePrice(PriceUpdate priceUp
 ```
 @Override
 public synchronized void updatePrice(PriceUpdate priceUpdate) {
-    LOGGER.log("Received price update [{}], current bidNr = {}", priceUpdate, getCurrentBidNr());
+    LOGGER.debug("Received price update [{}], current bidNr = {}", priceUpdate, getCurrentBidNr());
     publishEvent(new IncomingPriceUpdateEvent(getClusterId(), getAgentId(), 
         getSession().getSessionId(), now(), priceUpdate, Qualifier.AGENT));
     }
