@@ -17,7 +17,7 @@ First we have to configure a CSVLogger component in Felix web console. This logg
 - install Logstash
 - configure Logstash
 
-input {
+  input {
 	file {
 		path => "${LOG_PATH}/*_bid_log_*.csv"
 		start_position => "beginning"
@@ -28,7 +28,7 @@ input {
 		start_position => "beginning"
 		type => "pricelog"
 	}
-}
+  }
 
 
 
