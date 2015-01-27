@@ -8,15 +8,16 @@ First we have to configure a CSVLogger component in Felix web console. This logg
 ![](https://raw.githubusercontent.com/wiki/flexiblepower/powermatcher/configuration-csvlogger.png)
 
 ## Elastic Search
-- Download http://www.elasticsearch.org/overview/elkdownloads/ and unzip Elastic Search
+- Download the latest version on http://www.elasticsearch.org/overview/elkdownloads/
+- Unzip Elastic Search
 - Run `bin/elasticsearch` on Unix,or `bin/elasticsearch.bat` on Windows
 - Open your browser and surf to http://localhost:9200/
 
 ## Logstash
-- download Logstash
-- install Logstash
-- configure Logstash
-- run Logstash
+- Download Logstash at http://www.elasticsearch.org/overview/logstash/download/
+- Unzip Logstash
+- Prepare a `logstash-powermatcher.conf` config file
+- Run `bin/logstash agent -f logstash-powermatcher.conf`
 
 ## Kibana
 - download Kibana
