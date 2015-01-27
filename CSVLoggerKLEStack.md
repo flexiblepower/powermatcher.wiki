@@ -15,6 +15,23 @@ First we have to configure a CSVLogger component in Felix web console. This logg
 ## Logstash
 - download Logstash
 - install Logstash
+- configure Logstash
+
+input {
+	file {
+		path => "${LOG_PATH}/*_bid_log_*.csv"
+		start_position => "beginning"
+		type => "bidlog"
+	}
+	file {
+		path => "${LOG_PATH}/*_price_log_*.csv"
+		start_position => "beginning"
+		type => "pricelog"
+	}
+}
+
+
+
 - run Logstash
 
 ## Kibana
