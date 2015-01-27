@@ -28,3 +28,4 @@ First we have to configure a CSVLogger component in Felix web console. This logg
 - Check if  the elasticsearch url points to your Elasticsearch instance
 - Run `./bin/kibana` (or `bin/kibana.bat` on windows)
 - Point your browser at http://yourhost.com:5601
+- More information can be found on https://github.com/elasticsearch/kibana/blob/master/README.md
