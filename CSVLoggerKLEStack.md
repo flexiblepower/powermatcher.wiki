@@ -18,6 +18,7 @@ First we have to configure a CSVLogger component in Felix web console. This logg
 - Unzip Logstash
 - Prepare a `logstash-powermatcher.conf` config file
 - Run `bin/logstash agent -f logstash-powermatcher.conf`
+- An example Power Matcher logstash config file [can be found here](logstash-powermatcher.conf)
 
 ## Kibana
 - download Kibana
