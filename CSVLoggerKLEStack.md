@@ -22,8 +22,9 @@ First we have to configure a CSVLogger component in Felix web console. This logg
 - Replace `${LOG_PATH}` in the conf file with the path to the CSVLogger files
 
 ## Kibana
-- download Kibana
-- install Kibana
-- run Kibana
-
-## Remote monitoring options
+- Download the latest version of Kibana http://www.elasticsearch.org/overview/kibana/installation/
+- Extract the archive
+- Open `config/kibana.yml` in an editor
+- Check if  the elasticsearch url points to your Elasticsearch instance
+- Run `./bin/kibana` (or `bin/kibana.bat` on windows)
+- Point your browser at http://yourhost.com:5601
