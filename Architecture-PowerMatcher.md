@@ -28,9 +28,13 @@ Lastly, the concentrator can be used to manipulate the children agents that are 
 
 ## The Device Agent
 
-In the PowerMatcher framework a smart device is represented by a device agent. The device agent contains logic to operate the process associated with the device in an economical optimal way. It translates the state of a smart device (battery charge is low or CHP output is 1500W and gas consumption is 0,61 Euro/m3) to a bid on the PowerMatcher market (see Protocol section).
+In the PowerMatcher framework a device is represented by a device agent. The device agent sends bids and receives prices, by acting on the market it also influences the market. 
 
-The device agent could also contain logic to make the device “smart” by including end user wishes as well as external input such as weather or energy price forecasts. By taking into account this extra information the device can determine for itself what would be the best time to consume…. or produce energy.
+A small thought exercise: try to picture a normal auction where a potential buyer would bid on an object and this process would iterate a couple of times because the buyer does not want to 'show all his cards' in order to get the cheapest price possible. A PowerMatcher auction does _NOT!!_ work that way... **in the PowerMatcher protocol a bid describes the device's entire demand or supply relationship**; basically laying out all your cards on the table. (Hence the Auctioneer has all the demand and supply information in the market and requires 0 iterations to determine the market equilibrium).  
+
+The device agent contains logic to operate the process associated with the device in an economical optimal way. It translates the state of a smart device (battery charge is low or CHP output is 1500W and gas consumption is 0,61 Euro/m3) to a bid on the PowerMatcher market.
+
+The device agent can be made even more advanced by including end user wishes/comfort levels or additional external input such as weather or energy price forecasts. By taking into account this extra information the device can determine for itself what would be the best time to consume…. or produce energy and consequently adapt his bid.
 
 On one side the device agent is connected to the the PowerMatcher market, on the other side to the physical device.
 
