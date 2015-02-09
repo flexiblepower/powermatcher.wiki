@@ -1,0 +1,43 @@
+The PowerMatcher is an Agent Technology:
+
+We distinguish at least 4 functional agents in a hierarchical structure:
+
+From top to bottom:
+1) Auctioneer Agent
+2) Concentrator Agent
+3) Device Agent
+
+This agent is different since it also connects Auctioneer:
+4) Objective Agent
+
+**The Auctioneer Agent
+
+The auctioneer always stands on top of the hierarchy and bundles all messages received from child agents. The auctioneer determines the equilibrium of the cluster and returns the price to each child agent; each child node will receive this price and forward it to his children….and so forth.
+
+**The Concentrator Agent
+
+The concentrator agent performs three functions. 
+
+The first function of the concentrator is the bundling of messages received from child agents. Children could be other concentrator agents or other device agents. The concentrator concentrates, or aggregates, all these messages and publishes a single message upward in the hierarchy thereby reducing overhead in the system and making it very scalable.
+
+The second function entails the virtual representation of concepts or physical entities in the real world. A concentrator can bundle every smart device in a single household and therefore represent that household. A concentrator can also represent an electric cable, transformer or for instance a neighborhood. 
+
+Lastly, the concentrator can be used to manipulate the children agents that are present in a sub cluster. Affecting a single concentrator allows for localized manipulation. The first idea of local manipulation that has been implemented in the PowerMatcher is the capability of local congestion management; by making the concentrator more intelligent it can peak shave loads and make sure that the net output of sub cluster stays within certain power limits.
+
+**The Device Agent
+
+In the PowerMatcher framework a smart device is represented by a device agent. The device agent contains logic to operate the process associated with the device in an economical optimal way. It translates the state of a smart device (battery charge is low or CHP output is 1500W and gas consumption is 0,61 Euro/m3) to a bid on the PowerMatcher market (see Protocol section).
+
+The device agent could also contain logic to make the device “smart” by including end user wishes as well as external input such as weather or energy price forecasts. By taking into account this extra information the device can determine for itself what would be the best time to consume…. or produce energy.
+
+On one side the device agent is connected to the the PowerMatcher market, on the other side to the physical device.
+
+To steer and read out the machine, a “physical” connection has to be made with the device. This could be done by mapping the agent directly to the IO of the device API. 
+
+Alternatively PowerMatcher can also be run on the [[FPAI technology|https://github.com/flexiblepower/fpai-core/wiki]] as an intermediate layer; this only requires a mapping of the device agent to the abstraction layer of FPAI. FPAI takes care of the actual physical connection with the device (see FPAI section). As a result the PowerMatcher device agent does not have to think about the type of machine, brand, or model number. The reader is referred to the FPAI section for a more detailed explanation of FPAI technology.
+
+**The Objective Agent
+
+The objective agent gives a cluster its purpose. The objective agent interfaces to the business logic behind the specific application.  When the objective agent is absent, the goal of the cluster is to balance itself, i.e., it strives for an equal supply and demand within the cluster itself. Depending on the specific application, the goal of the cluster might be different. If the cluster has to operate as a virtual power plant, for example, it needs to follow a certain externally provided setpoint schedule. Such an externally imposed objective can be realized by implementing an objective agent. Other couplings could be with the energy trading market, external optimization algorithms etc.
+
+![Example of a PowerMatcher cluster](http://flexiblepower.github.io/images/site/powermatcher.png)
