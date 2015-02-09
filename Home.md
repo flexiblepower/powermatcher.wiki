@@ -12,4 +12,4 @@ When supply and demand are equal (i.e. when the supply function and demand funct
 
 The same mechanism is used in PowerMatcher.  **The PowerMatcher core application provides the market mechanism for the determination of the market equilibrium, while the devices work as actors for demand and/or supply.** Each device, whether this is a washing maschine, windmill, or industrial turbine can express his willingness to consume or produce energy in the form of a bid (a demand or supply _relationship_). All bids come together in the market mechanism of the PowerMatcher and result in an equilibrium price.
  
-Please continue to the [[Architecture|Architecture]] section.
+Please continue to the [[Architecture|https://github.com/flexiblepower/powermatcher/wiki/PMOverview]] section.
