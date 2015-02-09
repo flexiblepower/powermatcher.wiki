@@ -13,7 +13,7 @@ Our rules for participating in the system are:
 * communicate Bids
 * communicate Prices
 
-And Agents can strive for different goals as long as they communicate the PowerMatcher languange/protocol that defines our system.
+Each Agent can strive for different goals as long as they communicate the PowerMatcher languange/protocol that defines our system.
 
 # The Agents
 
