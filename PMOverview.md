@@ -14,7 +14,7 @@ The connections between the agents are realized through AgentEndpoints and Match
 * An AgentEndPoint can **send Bids** and **receive Prices**.
 * A  MatcherEndPoint can **receive Bids** and **send Prices**
 
-An Auctioneer will always be an MatcherEndpoint, the Concentrator will be an AgentEndpoint and a MatcherEndpoint and a DeviceAgent will be an AgentEndpoint. As you may have noticed, the Concentrator has two Endpoints. This is made for the connection towards the Auctioneer and towards a DeviceAgent. 
+An Auctioneer will always implement a MatcherEndpoint, the Concentrator will implement an AgentEndpoint and a MatcherEndpoint. A DeviceAgent will implement an AgentEndpoint. As you may have noticed, the Concentrator has two Endpoints. This is made for the connection towards the Auctioneer and towards a DeviceAgent. 
 
 **DeviceAgent->Concentrator**
 A DeviceAgent is an AgentEndpoint and connects to the Concentrator by calling connectToMatcher().
