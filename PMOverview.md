@@ -4,9 +4,6 @@ In the previous section [[Architecture|https://github.com/flexiblepower/powermat
 
 ***
 
-![](endpoints.png)
-**Figure 1 - Inheritance agents**
-
 Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]], [[Concentrator|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java]], [[Device Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]], [[Objective Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/objectiveagent/BaseObjectiveAgent.java]], inherits from the base class [[BaseAgent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseAgent.java]].
 
 The connections between the agents are realized through AgentEndpoints and MatcherEndpoints (Interfaces).
@@ -18,22 +15,7 @@ Both EndPoints extend the [[Agent|https://github.com/flexiblepower/powermatcher/
 
 An Auctioneer will always implement a MatcherEndpoint, the Concentrator will implement an AgentEndpoint and a MatcherEndpoint. A DeviceAgent will implement an AgentEndpoint. As you may have noticed, the Concentrator has two Endpoints. This is made for the connection towards the Auctioneer and towards a DeviceAgent. 
 
-**DeviceAgent->Concentrator**
-A DeviceAgent is an AgentEndpoint and connects to the Concentrator by calling connectToMatcher().
-The DeviceAgent will publish bid updates to the Concentrator. 
-
-**Concentrator->DeviceAgent**
-A Concentrator is an AgentEndpoint and connects to the DeviceAgent by calling connectToAgent().
-The Concentrator will publish price updates back to the DeviceAgent.
-
-**Concentrator->Auctioneer**
-A Concentrator is also a MatcherEndpoint and connects to the Auctioneer by calling connectToAgent().
-The Concentrator will publish bid updates to the Auctioneer.
-
-**Auctioneer->Concentrator**
-An Auctioneer is a MatcherEndpoint and connects to the Auctioneer by calling connectToAgent().
-The Auctioneer will publish price updates to the Concentrator.
-
+Agents are connected and communicate through sessions.
 
 ---------------------------------
 ![](agentendpoints.png)
@@ -44,34 +26,18 @@ Figure 2 represents the connections between the agents.
 A DeviceAgent has one interface, the AgentEndpoint. Also the Auctioneer has one interface, the MatcherEndpoint. 
 Only a Concentrator has both interfaces: the MatcherEndpoint and the AgentEndpoint.
 
-### Update price and update bid
-
-***
-
-![](publishPrice.png)
-
-**Figure 3 - Publish PriceUpdates and update ArrayBids**
-
-The device agent will send PointBids to the concentrator. The Concentrator will send an ArrayBids to the Auctioneer. The device agent will send PointBids to the matcher part of the Concentrator and the agent part of the Concentrator will send a ArrayBids to the Auctioneer.
-
-The Auctioneer will publish PriceUpdates to the agent part of the Concentrator and the matcher part of the concentrator updates PriceUpdates to the device agent.
-
-
 ### Sessions
 
 ***
 
 ![](sessionManager.png)
 
-**Figure 4 - Connection with Sessions**
+**Figure 3 - Connection with Sessions**
 
-Figure 4 illustrates the connections between device agents/concentrator and auctioneer.
+Figure 3 illustrates the connections between Device Agents, Concentrator and Auctioneer.
 These connections are established through an AgentEndpoint and a MatcherEndpoint.
-
-The device agent will connect to the concentrator.
-The Session: a matcherEndpoint and an agentEndpoint. 
-
-The sessionManager receives from OSGI a matcherEndpoint and agentId and connects the matcherEndpoint and agentId through a Session.
+ 
+The sessionManager receives from OSGI a MatcherEndpoint and agentId and connects the matcherEndpoint and agentId through a Session.
 
 Example: An Auctioneer with id “auctioneer” and a Concentrator with id “concentrator”. 
 The sessionmanager will receive an update.
@@ -98,6 +64,17 @@ DesiredConnection: "deviceAgent:concentrator"  or "concentrator:auctioneer"
 The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists. If there is a desiredConnection for that agentId and desiredParentId, the connection will be established. If there is no desiredConnection for that agentId and desiredParentId, the agent will not be connected to the cluster till a desiredConnection is made for that agentId. 
 In figure 5 you can see that when a desiredConnection exists for that agentId, the session is made and connects the agent with his desiredParentId.
 
+### Update price and update bid
+
+***
+
+![](publishPrice.png)
+
+**Figure 3 - Publish PriceUpdates and update ArrayBids**
+
+The device agent will send PointBids to the concentrator. The Concentrator will send an ArrayBids to the Auctioneer. The device agent will send PointBids to the matcher part of the Concentrator and the agent part of the Concentrator will send a ArrayBids to the Auctioneer.
+
+The Auctioneer will publish PriceUpdates to the agent part of the Concentrator and the matcher part of the concentrator updates PriceUpdates to the device agent.
 
 ---------------------------------
 
