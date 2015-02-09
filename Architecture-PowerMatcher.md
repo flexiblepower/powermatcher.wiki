@@ -34,7 +34,7 @@ The device agent could also contain logic to make the device “smart” by incl
 
 On one side the device agent is connected to the the PowerMatcher market, on the other side to the physical device.
 
-To steer and read out the machine, a “physical” connection has to be made with the device. This could be done by mapping the agent directly to the IO of the device API. 
+To steer and read out the machine, a “physical” connection has to be made with the device. This could be done by mapping the agent directly to the IO or the device API. 
 
 Alternatively PowerMatcher can also be run on the [[FPAI technology|https://github.com/flexiblepower/fpai-core/wiki]] as an intermediate layer; this only requires a mapping of the device agent to the abstraction layer of FPAI. FPAI takes care of the actual physical connection with the device (see FPAI section). As a result the PowerMatcher device agent does not have to think about the type of machine, brand, or model number. The reader is referred to the FPAI section for a more detailed explanation of FPAI technology.
 
