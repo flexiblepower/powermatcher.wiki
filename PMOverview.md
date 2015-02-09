@@ -7,12 +7,12 @@ In the previous section [[Architecture|https://github.com/flexiblepower/powermat
 ![](endpoints.png)
 **Figure 1 - Inheritance agents**
 
-The base structure of PowerMatcher can be explained with the inheritance of the DeviceAgent, the Concentrator and the Auctioneer from a BaseAgent.
+Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]], [[Concentrator|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java]], [[Device Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]], [[Objective Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/objectiveagent/BaseObjectiveAgent.java]], inherits from the base class [[BaseAgent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseAgent.java]].
 
 The connections between the agents are realized through AgentEndpoints and MatcherEndpoints (Interfaces).
 
-* An AgentEndPoint can **send Bids** and **receive Prices**.
-* A  MatcherEndPoint can **receive Bids** and **send Prices**
+* An [[AgentEndPoint|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/AgentEndpoint.java]] can **send Bids** and **receive Prices**.
+* A  [[MatcherEndPoint|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/AgentEndpoint.java]] can **receive Bids** and **send Prices**
 
 An Auctioneer will always implement a MatcherEndpoint, the Concentrator will implement an AgentEndpoint and a MatcherEndpoint. A DeviceAgent will implement an AgentEndpoint. As you may have noticed, the Concentrator has two Endpoints. This is made for the connection towards the Auctioneer and towards a DeviceAgent. 
 
