@@ -3,18 +3,14 @@ The PowerMatcher is an Agent Technology:
 We distinguish at least 4 functional agents in a hierarchical structure:
 
 From top to bottom:
-1) Auctioneer Agent
-2) Concentrator Agent
-3) Device Agent
+* 1) Auctioneer Agent
+* 2) Concentrator Agent
+* 3) Device Agent
 
 This agent is different since it also connects Auctioneer:
-4) Objective Agent
+* 4)and forward it to his children….and so forth.
 
-**The Auctioneer Agent
-
-The auctioneer always stands on top of the hierarchy and bundles all messages received from child agents. The auctioneer determines the equilibrium of the cluster and returns the price to each child agent; each child node will receive this price and forward it to his children….and so forth.
-
-**The Concentrator Agent
+** The Concentrator Agent
 
 The concentrator agent performs three functions. 
 
