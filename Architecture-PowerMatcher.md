@@ -3,13 +3,12 @@ The PowerMatcher is an Agent Technology:
 We distinguish at least 4 functional agents in a hierarchical structure:
 
 From top to bottom:
-1. Auctioneer Agent
-1. 
-1. 2. Concentrator Agent
-1. 3. Device Agent
+* Auctioneer Agent
+* Concentrator Agent
+* Device Agent
 
 This agent is different since it also connects Auctioneer:
-4. Objective Agent
+* Objective Agent
 
 ![Example of a PowerMatcher cluster](http://flexiblepower.github.io/images/site/powermatcher.png)
 
