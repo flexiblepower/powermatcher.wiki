@@ -23,7 +23,7 @@ An Auctioneer will always implement a MatcherEndpoint, the Concentrator will imp
 
 ### Sessions
 
-Agents don't connect directly but through "Sessions".
+Agents don't connect directly but through [["Sessions"|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/Session.java]].
 ***
 
 ![](sessionManager.png)
@@ -32,10 +32,11 @@ Agents don't connect directly but through "Sessions".
 
 The sessionManager receives the necessary information from OSGI; it will create a new session where it connects two Agents by calling connectToAgent() and connectToMatcher() and telling both Agents to communicate over that session.
 
-Example: An Auctioneer with id “auctioneer1” and a Concentrator with id “concentrator1”. 
-The sessionmanager will receive an update.
-Powermatcher will create a new session with id = "concetrator1:auctioneer1". 
-The agentEndpoint and matcherEndpoint will be connected.
+Example: 
+* An Auctioneer with id “Auctioneer_A” and a Concentrator with id “Concentrator_A”. 
+* The sessionmanager will receive an update.
+* Powermatcher will create a new session with id = "Concentrator_A:Auctioneer_A". 
+* The agentEndpoint and matcherEndpoint will be connected.
 
 However, it should also be possible for an Agent to iniate a connection by itself. For instance a Device Agent wants to connect to a particular Concentrator. This is explained in Self-establishing connection....
 
@@ -57,6 +58,7 @@ Auctioneer:	agentId = auctioneer, desiredParentId = NULL.
 DesiredConnection: "deviceAgent:concentrator"  or "concentrator:auctioneer"
 
 **Automatic connection to the cluster and the parent agent.**
+
 The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists. If there is a desiredConnection for that agentId and desiredParentId, the connection will be established. If there is no desiredConnection for that agentId and desiredParentId, the agent will not be connected to the cluster till a desiredConnection is made for that agentId. 
 In figure 5 you can see that when a desiredConnection exists for that agentId, the session is made and connects the agent with his desiredParentId.
 
