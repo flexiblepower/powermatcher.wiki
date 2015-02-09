@@ -30,7 +30,7 @@ Agents don't connect directly but through [["Sessions"|https://github.com/flexib
 
 **Figure 3 - Connection with Sessions**
 
-The sessionManager receives the necessary information from OSGI; it will create a new session where it connects two Agents by calling connectToAgent() and connectToMatcher() and telling both Agents to communicate over that session.
+The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new session where it connects two Agents by calling connectToAgent() and connectToMatcher() and telling both Agents to communicate over that session.
 
 Example: 
 * An Auctioneer with id “Auctioneer_A” and a Concentrator with id “Concentrator_A”. 
