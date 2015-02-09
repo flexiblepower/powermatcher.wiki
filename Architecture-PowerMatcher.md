@@ -8,7 +8,7 @@ By strictly defining the language or protocol that Agents must talk to each othe
 
 With these three simple rules that each agent must comply with to participate in the system, the flock moves in an extremely realistic way, creating complex motion and interaction that would be extremely hard to create otherwise.
 
-Our rules for communication are:
+Our rules for participating in the system are:
 
 * Bids
 * Prices
