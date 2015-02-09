@@ -59,7 +59,8 @@ DesiredConnection: "deviceAgent:concentrator"  or "concentrator:auctioneer"
 
 **Automatic connection to the cluster and the parent agent.**
 
-The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists. If there is a desiredConnection for that agentId and desiredParentId, the connection will be established. If there is no desiredConnection for that agentId and desiredParentId, the agent will not be connected to the cluster till a desiredConnection is made for that agentId. 
+The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists **AND** if the agentId is **unique**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique, the connection will be established. 
+
 In figure 5 you can see that when a desiredConnection exists for that agentId, the session is made and connects the agent with his desiredParentId.
 
 ### Update price and update bid
