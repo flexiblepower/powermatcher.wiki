@@ -37,7 +37,7 @@ The Auctioneer always stands on top of the hierarchy and bundles all messages re
 
 The Concentrator agent performs three functions. 
 
-The first function of the concentrator is the bundling of messages received from child agents. Children could be other concentrator agents or other device agents. The Concentrator concentrates, or **aggregates**, all these messages and publishes a single message upward in the hierarchy thereby **reducing overhead in the system and making it very scalable**.
+The first function of the concentrator is the bundling of messages received from child agents. Children could be other concentrator agents or other device agents. The Concentrator concentrates, or **aggregates**, all these messages and publishes a single bid upward in the hierarchy thereby **reducing overhead in the system and making it very scalable**.
 
 The second function entails the virtual representation of concepts or physical entities in the real world. A concentrator can bundle every smart device in a single household and therefore represent that household. A concentrator can also represent an electric cable, transformer or for instance a neighborhood. 
 
