@@ -7,7 +7,7 @@ From top to bottom:
 * Concentrator Agent
 * Device Agent
 
-This agent is different since it also connects Auctioneer:
+This agent is different since it also connects to the Auctioneer:
 * Objective Agent
 
 ![Example of a PowerMatcher cluster](http://flexiblepower.github.io/images/site/powermatcher.png)
