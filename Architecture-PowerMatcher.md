@@ -13,7 +13,7 @@ Our rules for participating in the system are:
 * communicate Bids
 * communicate Prices
 
-Each Agent can strive for different goals as long as they communicate the PowerMatcher languange/protocol that defines our system.
+Each Agent can strive for different goals as long as they communicate the PowerMatcher language/protocol that defines our system.
 
 # The Agents
 
@@ -31,13 +31,13 @@ This agent is different since it also connects to the Auctioneer:
 
 ## The Auctioneer Agent
 
-The auctioneer always stands on top of the hierarchy and bundles all messages received from child agents. The auctioneer determines the equilibrium of the cluster and returns the price to each child agent; each child agent will receive this price and forward it to his children….and so forth.
+The Auctioneer always stands on top of the hierarchy and bundles all messages received from child agents. The Auctioneer **determines the equilibrium** of the cluster and returns the price to each child agent; each child agent will receive this price and forward it to his children….and so forth.
 
 ## The Concentrator Agent
 
-The concentrator agent performs three functions. 
+The Concentrator agent performs three functions. 
 
-The first function of the concentrator is the bundling of messages received from child agents. Children could be other concentrator agents or other device agents. The concentrator concentrates, or aggregates, all these messages and publishes a single message upward in the hierarchy thereby reducing overhead in the system and making it very scalable.
+The first function of the concentrator is the bundling of messages received from child agents. Children could be other concentrator agents or other device agents. The Concentrator concentrates, or **aggregates**, all these messages and publishes a single message upward in the hierarchy thereby **reducing overhead in the system and making it very scalable**.
 
 The second function entails the virtual representation of concepts or physical entities in the real world. A concentrator can bundle every smart device in a single household and therefore represent that household. A concentrator can also represent an electric cable, transformer or for instance a neighborhood. 
 
@@ -45,7 +45,7 @@ Lastly, the concentrator can be used to manipulate the children agents that are 
 
 ## The Device Agent
 
-In the PowerMatcher framework a device is represented by a device agent. The device agent sends bids and receives prices, by acting on the market it also influences the market. 
+In the PowerMatcher framework a device is represented by a device agent. **The device agent sends bids and receives prices, by acting on the market it also influences the market. **
 
 A small thought exercise: try to picture a normal auction where a potential buyer would bid on an object e.g. someone bidding on a Van Gogh painting. This process would iterate a couple of times because the buyer does not want to 'show all his cards' in order to get the cheapest price possible. A PowerMatcher auction does _NOT!!_ work that way... **in the PowerMatcher protocol a bid describes the device's entire demand or supply relationship**. The device agent lays out all his cards on the table on _every bidding occasion_ and updates his demand or supply relationship based on the state of machine (e.g. low battery wants to charge). (A sidenote: As a result the Auctioneer has all the demand and supply information in the market and requires 0 iterations to determine the market equilibrium).  
 
@@ -59,6 +59,6 @@ Alternatively PowerMatcher can also be run on the [[FPAI technology|https://gith
 
 ## The Objective Agent
 
-The objective agent gives a cluster its purpose. The objective agent interfaces to the business logic behind the specific application.  When the objective agent is absent, the goal of the cluster is to balance itself, i.e., it strives for an equal supply and demand within the cluster itself. Depending on the specific application, the goal of the cluster might be different. If the cluster has to operate as a virtual power plant, for example, it needs to follow a certain externally provided setpoint schedule. Such an externally imposed objective can be realized by implementing an objective agent. Other couplings could be with the energy trading market, external optimization algorithms etc.
+The objective agent gives a cluster its purpose. The objective agent **interfaces to the business logic** behind the specific application.  When the objective agent is absent, the goal of the cluster is to balance itself, i.e., it strives for an equal supply and demand within the cluster itself. Depending on the specific application, the goal of the cluster might be different. If the cluster has to operate as a virtual power plant, for example, it needs to follow a certain externally provided setpoint schedule. Such an externally imposed objective can be realized by implementing an objective agent. Other couplings could be with the energy trading market, external optimization algorithms etc.
 
 Continue reading how agents were implemented architecturally [[PowerMatcher Core| https://github.com/flexiblepower/powermatcher/wiki/PMOverview]]
