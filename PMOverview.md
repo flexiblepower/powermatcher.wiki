@@ -4,7 +4,7 @@ In the previous section [[Architecture|https://github.com/flexiblepower/powermat
 
 ***
 
-Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]], [[Concentrator|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java]], [[Device Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]], [[Objective Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/objectiveagent/BaseObjectiveAgent.java]], inherits from the base class [[BaseAgent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseAgent.java]].
+Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]], [[Concentrator|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java]], [[Device Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]], [[Objective Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/objectiveagent/BaseObjectiveAgent.java]], inherits from the base class [[BaseAgent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseAgent.java]]. The BaseAgent holds some ID-information and can attach an observable for logging capabilities.
 
 The connections between the agents are realized through AgentEndpoints and MatcherEndpoints (Interfaces).
 
@@ -13,54 +13,50 @@ The connections between the agents are realized through AgentEndpoints and Match
 
 Both EndPoints extend the [[Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/Agent.java]] Interface which allows for getting some basic Agent information.
 
-An Auctioneer will always implement a MatcherEndpoint, the Concentrator will implement an AgentEndpoint and a MatcherEndpoint. A DeviceAgent will implement an AgentEndpoint. As you may have noticed, the Concentrator has two Endpoints. This is made for the connection towards the Auctioneer and towards a DeviceAgent. 
+An Auctioneer will always implement a MatcherEndpoint, the Concentrator will implement an AgentEndpoint and a MatcherEndpoint. A DeviceAgent will implement an AgentEndpoint. As you may have noticed, the Concentrator has two Endpoints. This is made for the connection towards the Auctioneer and towards a DeviceAgent. Figure 2 represents the connections between the agents. 
 
-Agents are connected and communicate through sessions.
-
----------------------------------
 ![](agentendpoints.png)
 
 **Figure 2 - Connection of agents**
 
-Figure 2 represents the connections between the agents. 
-A DeviceAgent has one interface, the AgentEndpoint. Also the Auctioneer has one interface, the MatcherEndpoint. 
-Only a Concentrator has both interfaces: the MatcherEndpoint and the AgentEndpoint.
+----------------------------
 
 ### Sessions
 
+Agents don't connect directly but through "Sessions".
 ***
 
 ![](sessionManager.png)
 
 **Figure 3 - Connection with Sessions**
 
-Figure 3 illustrates the connections between Device Agents, Concentrator and Auctioneer.
-These connections are established through an AgentEndpoint and a MatcherEndpoint.
- 
-The sessionManager receives from OSGI a MatcherEndpoint and agentId and connects the matcherEndpoint and agentId through a Session.
+The sessionManager receives the necessary information from OSGI; it will create a new session where it connects two Agents by calling connectToAgent() and connectToMatcher() and telling both Agents to communicate over that session.
 
-Example: An Auctioneer with id “auctioneer” and a Concentrator with id “concentrator”. 
+Example: An Auctioneer with id “auctioneer1” and a Concentrator with id “concentrator1”. 
 The sessionmanager will receive an update.
-Powermatcher will create a new session with id = "agentId:matcherId". 
+Powermatcher will create a new session with id = "concetrator1:auctioneer1". 
 The agentEndpoint and matcherEndpoint will be connected.
 
-### Self-acting connection
+However, it should also be possible for an Agent to iniate a connection by itself. For instance a Device Agent wants to connect to a particular Concentrator. This is explained in Self-establishing connection....
+
+### Self-establishing connection
 ---------------------------------
 ![](sessionmanagerConnections.png)
 
-**Figure 5 - Automatic connection in sessionmanager**
+**Figure 4 - Automatic connection in sessionmanager**
 
 An agent has two important id’s. The agentId and the desiredParentId. 
-The desiredParentId of an agent is an id where the agent wants to connect to.
-E.g. an agent called freezer normally should have the desiredParentId = concentrator. A concentrator normally should have a desiredParentId = auctioneer. Only the auctioneer has no desiredParentId.
+The agentId is his own id.
+The desiredParentId is the id the Agent wants to connect to.
+E.g. an agent called freezer normally could have the desiredParentId = concentrator. A concentrator normally should have a desiredParentId = auctioneer. Only the auctioneer has no desiredParentId.
 
-In figure 5 you can see the Id’s of the agents.
+In figure 4 you can see the Id’s of the agents.
 DeviceAgent: 	agentId = deviceAgent, desiredParentId = concentrator.
 Concentrator:	agentId = concentrator, desiredParentId = auctioneer.
 Auctioneer:	agentId = auctioneer, desiredParentId = NULL.
 DesiredConnection: "deviceAgent:concentrator"  or "concentrator:auctioneer"
 
-**Automatic connect to the cluster and the parent agent.**
+**Automatic connection to the cluster and the parent agent.**
 The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists. If there is a desiredConnection for that agentId and desiredParentId, the connection will be established. If there is no desiredConnection for that agentId and desiredParentId, the agent will not be connected to the cluster till a desiredConnection is made for that agentId. 
 In figure 5 you can see that when a desiredConnection exists for that agentId, the session is made and connects the agent with his desiredParentId.
 
