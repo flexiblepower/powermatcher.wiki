@@ -1,4 +1,21 @@
-The PowerMatcher is an Agent Technology:
+In the [[introduction|https://github.com/flexiblepower/powermatcher/wiki]] we explained that the PowerMatcher creates a virtual market on which devices can place bids for consumption or production! Awesome! But how does this, well the underlying structure of The PowerMatcher is Agent Technology.
+
+By strictly defining the language or protocol that Agents must talk to each other we can place a lot of smartness in each Agent and thereby creating an overall very complex system. Think for example of a flock of birds, they follow three simple rules:
+
+* Separation - avoid crowding neighbors (short range repulsion)
+* Alignment - steer towards average heading of neighbors
+* Cohesion - steer towards average position of neighbors (long range attraction)
+
+With these three simple rules that each agent must comply with to participate in the system, the flock moves in an extremely realistic way, creating complex motion and interaction that would be extremely hard to create otherwise.
+
+Our rules for communication are:
+
+* Bids
+* Prices
+
+And Agents can strive for different goals as long as they communicate the PowerMatcher languange/protocol that defines our system.
+
+# The Agents
 
 We distinguish at least 4 functional agents in a hierarchical structure:
 
