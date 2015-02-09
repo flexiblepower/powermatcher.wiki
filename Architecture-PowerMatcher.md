@@ -45,7 +45,7 @@ Lastly, the concentrator can be used to manipulate the children agents that are 
 
 ## The Device Agent
 
-In the PowerMatcher framework a device is represented by a device agent. **The device agent sends bids and receives prices, by acting on the market it also influences the market**.
+In the PowerMatcher a device (washing machine, windmill, battery etc...) is represented by a device agent. **The device agent sends bids and receives prices, by acting on the market it also influences the market**.
 
 A small thought exercise: try to picture a normal auction where a potential buyer would bid on an object e.g. someone bidding on a Van Gogh painting. This process would iterate a couple of times because the buyer does not want to 'show all his cards' in order to get the cheapest price possible. A PowerMatcher auction does _NOT!!_ work that way... **in the PowerMatcher protocol a bid describes the device's entire demand or supply relationship**. The device agent lays out all his cards on the table on _every bidding occasion_ and updates his demand or supply relationship based on the state of machine (e.g. low battery wants to charge). (A sidenote: As a result the Auctioneer has all the demand and supply information in the market and requires 0 iterations to determine the market equilibrium).  
 
