@@ -43,3 +43,5 @@ Alternatively PowerMatcher can also be run on the [[FPAI technology|https://gith
 ## The Objective Agent
 
 The objective agent gives a cluster its purpose. The objective agent interfaces to the business logic behind the specific application.  When the objective agent is absent, the goal of the cluster is to balance itself, i.e., it strives for an equal supply and demand within the cluster itself. Depending on the specific application, the goal of the cluster might be different. If the cluster has to operate as a virtual power plant, for example, it needs to follow a certain externally provided setpoint schedule. Such an externally imposed objective can be realized by implementing an objective agent. Other couplings could be with the energy trading market, external optimization algorithms etc.
+
+Continue reading how agents were implemented architecturally [[PowerMatcher Core| https://github.com/flexiblepower/powermatcher/wiki/PMOverview]]
