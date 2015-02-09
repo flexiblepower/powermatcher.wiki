@@ -2,21 +2,21 @@
 
 We have implemented a feature that ties a bid(Number) to a returned Price. So a device agent knows when receiving a priceupdate to what bid(number) it belonged he has sent out in the past. Without this feature the situation could happen that a device agent would act on the wrong price....and ultimately oscillative behaviour would occur. Let me explain with a small thought exercise:
 
-Device Agent 1: For a price <= 10 it will consume 1 kW, for a price  > 10 it will consume nothing or 0 kW
+* Device Agent 1: For a price <= 10 it will consume 1 kW, for a price  > 10 it will consume nothing or 0 kW
 
-Device Agent 2: For a price <= 30 it will consume 1 kW, for a price  > 30 it will consume nothing or 0 kW
+* Device Agent 2: For a price <= 30 it will consume 1 kW, for a price  > 30 it will consume nothing or 0 kW
 
-Device Agent 3 (PV panel): The PV panel will produce 1 kW, and offer it for every price.
+* Device Agent 3 (PV panel): The PV panel will produce 1 kW, and offer it for every price.
 
 This will results in a market price of 20: Device Agent 1 consumes 0 kW (20>10), Device Agent 2 consumes 1 kW (20<30) and the PV panel produces 1 kW: the market is in balance.
 
 Now an event occurs that Device Agent 1 is willing to pay a little extra (For instance the deadline of the Electric Vehicle was reset earlier in time). Now the new situation becomes:
 
-Device Agent 1: For a price <= 20 it will consume 1 kW, for a price  > 10 it will consume nothing or 0 kW
+* Device Agent 1: For a price <= 20 it will consume 1 kW, for a price  > 10 it will consume nothing or 0 kW
 
-Device Agent 2: For a price <= 30 it will consume 1 kW, for a price  > 30 it will consume nothing or 0 kW
+* Device Agent 2: For a price <= 30 it will consume 1 kW, for a price  > 30 it will consume nothing or 0 kW
 
-Device Agent 3 (PV panel): The PV panel will produce 1 kW, and offer it for every price.
+* Device Agent 3 (PV panel): The PV panel will produce 1 kW, and offer it for every price.
 
 Remember the moment Device Agent 1 sends out the new bidcurve nr2, it knows the current market price to be 20.
 
