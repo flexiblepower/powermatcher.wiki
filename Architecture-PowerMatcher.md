@@ -10,8 +10,8 @@ With these three simple rules that each agent must comply with to participate in
 
 Our rules for participating in the system are:
 
-* Bids
-* Prices
+* communicate Bids
+* communicate Prices
 
 And Agents can strive for different goals as long as they communicate the PowerMatcher languange/protocol that defines our system.
 
