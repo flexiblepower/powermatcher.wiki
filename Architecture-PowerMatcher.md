@@ -3,7 +3,8 @@ The PowerMatcher is an Agent Technology:
 We distinguish at least 4 functional agents in a hierarchical structure:
 
 From top to bottom:
-1. 1. Auctioneer Agent
+1. Auctioneer Agent
+1. 
 1. 2. Concentrator Agent
 1. 3. Device Agent
 
