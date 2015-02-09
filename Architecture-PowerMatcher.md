@@ -3,14 +3,20 @@ The PowerMatcher is an Agent Technology:
 We distinguish at least 4 functional agents in a hierarchical structure:
 
 From top to bottom:
-* 1) Auctioneer Agent
-* 2) Concentrator Agent
-* 3) Device Agent
+1. Auctioneer Agent
+2. Concentrator Agent
+3. Device Agent
 
 This agent is different since it also connects Auctioneer:
-* 4)and forward it to his children….and so forth.
+4. Objective Agent
 
-** The Concentrator Agent
+![Example of a PowerMatcher cluster](http://flexiblepower.github.io/images/site/powermatcher.png)
+
+## The Auctioneer Agent
+
+The auctioneer always stands on top of the hierarchy and bundles all messages received from child agents. The auctioneer determines the equilibrium of the cluster and returns the price to each child agent; each child agent will receive this price and forward it to his children….and so forth.
+
+## The Concentrator Agent
 
 The concentrator agent performs three functions. 
 
@@ -20,7 +26,7 @@ The second function entails the virtual representation of concepts or physical e
 
 Lastly, the concentrator can be used to manipulate the children agents that are present in a sub cluster. Affecting a single concentrator allows for localized manipulation. The first idea of local manipulation that has been implemented in the PowerMatcher is the capability of local congestion management; by making the concentrator more intelligent it can peak shave loads and make sure that the net output of sub cluster stays within certain power limits.
 
-**The Device Agent
+## The Device Agent
 
 In the PowerMatcher framework a smart device is represented by a device agent. The device agent contains logic to operate the process associated with the device in an economical optimal way. It translates the state of a smart device (battery charge is low or CHP output is 1500W and gas consumption is 0,61 Euro/m3) to a bid on the PowerMatcher market (see Protocol section).
 
@@ -32,8 +38,6 @@ To steer and read out the machine, a “physical” connection has to be made wi
 
 Alternatively PowerMatcher can also be run on the [[FPAI technology|https://github.com/flexiblepower/fpai-core/wiki]] as an intermediate layer; this only requires a mapping of the device agent to the abstraction layer of FPAI. FPAI takes care of the actual physical connection with the device (see FPAI section). As a result the PowerMatcher device agent does not have to think about the type of machine, brand, or model number. The reader is referred to the FPAI section for a more detailed explanation of FPAI technology.
 
-**The Objective Agent
+## The Objective Agent
 
 The objective agent gives a cluster its purpose. The objective agent interfaces to the business logic behind the specific application.  When the objective agent is absent, the goal of the cluster is to balance itself, i.e., it strives for an equal supply and demand within the cluster itself. Depending on the specific application, the goal of the cluster might be different. If the cluster has to operate as a virtual power plant, for example, it needs to follow a certain externally provided setpoint schedule. Such an externally imposed objective can be realized by implementing an objective agent. Other couplings could be with the energy trading market, external optimization algorithms etc.
-
-![Example of a PowerMatcher cluster](http://flexiblepower.github.io/images/site/powermatcher.png)
