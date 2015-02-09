@@ -1,12 +1,19 @@
 ### Base structure PowerMatcher
 
+In the previous section [[Architecture|https://github.com/flexiblepower/powermatcher/wiki/Architecture-PowerMatcher]] you've learned about our different Agents. This section delves deeper in how the Agents were implemented technically.
+
 ***
 
 ![](endpoints.png)
 **Figure 1 - Inheritance agents**
 
-The base structure of powermatcher can be explained about the inheritance of the DeviceAgent, the Concentrator and the Auctioneer.
-The connections between the agents are realized through AgentEndpoints and MatcherEndpoints.
+The base structure of PowerMatcher can be explained with the inheritance of the DeviceAgent, the Concentrator and the Auctioneer from a BaseAgent.
+
+The connections between the agents are realized through AgentEndpoints and MatcherEndpoints (Interfaces).
+
+* An AgentEndPoint can **send Bids** and **receive Prices**.
+* A  MatcherEndPoint can **receive Bids** and **send Prices**
+
 An Auctioneer will always be an MatcherEndpoint, the Concentrator will be an AgentEndpoint and a MatcherEndpoint and a DeviceAgent will be an AgentEndpoint. As you may have noticed, the Concentrator has two Endpoints. This is made for the connection towards the Auctioneer and towards a DeviceAgent. 
 
 **DeviceAgent->Concentrator**
