@@ -48,15 +48,15 @@ However, it should also be possible for an Agent to iniate a connection by itsel
 
 Instead of manually wiring each of the Agents it is desirable that an Agent can connect to the PowerMatcher cluster if it knows where to connect. The Agent informs the sessionManager (this could be from a remote location) that he wants to connect to a specific agent; how to this? Well...
 
-An agent has two important ID’s: The **agentId** and the **desiredParentId**. 
-The agentId is his own ID.
-The desiredParentId is the ID the Agent wants to connect with.
+* An agent has two important ID’s: The **agentId** and the **desiredParentId**. 
+* The agentId is his own ID.
+* The desiredParentId is the ID the Agent wants to connect with.
 
 In Figure 4 you can see the ID’s of the agents.
 
-DeviceAgent: 	agentId = DeviceAgent, desiredParentId = Concentrator.
-Concentrator:	agentId = Concentrator, desiredParentId = Auctioneer.
-Auctioneer:	agentId = Auctioneer, desiredParentId = NULL.
+* DeviceAgent: 	agentId = DeviceAgent, desiredParentId = Concentrator.
+* Concentrator:	agentId = Concentrator, desiredParentId = Auctioneer.
+* Auctioneer:	agentId = Auctioneer, desiredParentId = NULL.
 
 Resulting Sessions: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
 
