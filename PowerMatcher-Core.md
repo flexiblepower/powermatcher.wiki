@@ -77,12 +77,12 @@ The Whitelist feature validates which Agents are allowed to connect to the clust
 
 The PowerMatcher is an event driven system. 
 
-A Device Agent can choose to update his bid at any point in time. To get a new bid from a Device Agent to the receiving Agent we have to go through several call functions (since we are passing through multiple abstractions).
+A Device Agent can choose to update his bid at any point in time. To get a new bid from a Device Agent to the receiving Agent we have to go through several call functions (since we are passing through multiple abstractions):
 
-* When the Device Agent is running the function [[doBidUpdate()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.examples/src/net/powermatcher/examples/Freezer.java]] (this opens an example Device Agent: the Freezer), 
+* When the Device Agent is running/schedules the function [[doBidUpdate()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.examples/src/net/powermatcher/examples/Freezer.java]] (this opens an example Device Agent: the Freezer), 
 * this function calls the more general function publishBid() in the abstract class [[BaseDeviceAgent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]]. This abstract outlines the basic functions needed for a Device Agent (see [[Create a Device Agent|https://github.com/flexiblepower/powermatcher/wiki/CreationOfDeviceAgent]] for a more in depth tutorial). 
 * The abstract function publishBid() in turn calls the Session: [[session.updateBid()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java]] 
-* which in turn calls updateBid() at the MatcherEndPoint. 
+* which in turn calls updateBid() at the MatcherEndPoint that delivers the new Bid to the Concentrator. 
 
 So concurrently Bids from multiple Device Agents flow upward to the concentrators as seperate events. 
 
