@@ -1,4 +1,4 @@
-In the [[introduction|https://github.com/flexiblepower/powermatcher/wiki]] we explained that the PowerMatcher creates a virtual market on which devices can place bids for consumption or production! Awesome! But how does this work?, well the underlying structure of The PowerMatcher is Agent Technology.
+In the [[Introduction|https://github.com/flexiblepower/powermatcher/wiki]] we explained that the PowerMatcher creates a virtual market on which devices can place bids for consumption or production! Awesome! But how does this work?, well the underlying structure of The PowerMatcher is Agent Technology.
 
 By strictly defining the language or protocol that Agents must talk to each other we can place a lot of smartness in each Agent and thereby creating an overall very complex system. Think for example of a flock of birds, they follow three simple rules:
 
