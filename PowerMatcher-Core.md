@@ -35,7 +35,7 @@ The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/master/n
 Example: 
 * An Auctioneer with ID “Auctioneer” and a Concentrator with ID “Concentrator_A”. 
 * The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]] will receive an update.
-* Powermatcher will create a new Session with ID = "Concentrator_A:Auctioneer". 
+* The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]]  will create a new Session with ID = "Concentrator_A:Auctioneer". 
 * The agentEndpoint and matcherEndpoint will be connected through a new [[Session|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java]].
 
 However, it should also be possible for an Agent to iniate a connection by itself. For instance a Device Agent wants to connect to a particular Concentrator. This is explained in the following section....
