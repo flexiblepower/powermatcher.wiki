@@ -96,9 +96,9 @@ The Auctioneer does not send any bids further up the hierarchy, it is the last i
 
 Similar to the process of a bidUpdate, the [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]]: 
 
-* is running doPriceUpdates()
-* which calls session.updatePrice for each of his sessions. 
-* which in turn call updatePrice() at the AgentEndPoint to deliver the Price .
+* is running [[publishNewPrice()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java#L194]]
+* which calls [[session.updatePrice|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java#L120]] for each of his sessions. 
+* which in turn call [[updatePrice()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java#L244]] at the AgentEndPoint to deliver the Price .
 
 In an earlier version of the PowerMatcher we learned that oscillative behaviour could occur; to solve this problem we introduced bidNumbers. So each bid has a unique ID and each Agent can lookup the correct bid when receiving a priceUpdate. For more detailed information please turn to the [[Oscillation|https://github.com/flexiblepower/powermatcher/wiki/Oscillation]] section. 
 
