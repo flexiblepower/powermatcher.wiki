@@ -46,7 +46,7 @@ Lastly, the concentrator can be used to manipulate the children agents that are 
 
 ## The Device Agent
 
-In the PowerMatcher a device (washing machine, windmill, battery etc...) is represented by a device agent. It is therefor connected to both the PowerMatcher and to the physical device. **The device agent sends bids and receives prices, by acting on the market it also influences the market. The device agent sends new setpoints to the device and receives information on its current state**.
+In the PowerMatcher a device (washing machine, windmill, battery etc...) is represented by a device agent. It is therefore connected to both the PowerMatcher and to the physical device. **The device agent sends new setpoints (based on market prices) to the device and receives information on its current state (that can result in new bids).**
 
 The device agent can be made even more advanced by including end user wishes/comfort levels or additional external input such as weather or energy price forecasts. By taking into account this extra information the device can determine for itself what would be the best time to consume…. or produce energy and consequently adapt his bid.
 
