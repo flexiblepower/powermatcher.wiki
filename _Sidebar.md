@@ -11,6 +11,7 @@
          - [[Core components|Corecomponents]]         
     - [[Extention components|ExtentionComponents]]
     - [[Features|Features]]
+         - [[Aggregation|Aggregation]]
          - [[Oscillation|Oscillation]]
          - [[Whitelist|Whitelist]]
          - [[AgentId uniqueness|UniqueAgent]]
