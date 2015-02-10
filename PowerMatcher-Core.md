@@ -46,7 +46,7 @@ However, it should also be possible for an Agent to iniate a connection by itsel
 
 **Figure 4 - Automatic connection in sessionManager**
 
-Instead of manually wiring each of the Agents it is desirable that an Agent can connect to the PowerMatcher cluster if it knows where to connect. The Agent informs the sessionManager (this could be from a remote location) that he wants to connect to a specific agent; how to this? Well...
+Instead of manually wiring each of the Agents it is desirable that an Agent can connect to the PowerMatcher cluster if it knows where to connect. The Agent informs the sessionManager (this could be from a remote location) that he wants to connect to a specific agent; how to do this? Easy Peasy...
 
 * An agent has two important ID’s: The **agentId** and the **desiredParentId**. 
 * The agentId is his own ID.
