@@ -9,5 +9,10 @@ The relationship between demand and supply is the underlying force behind the al
 When supply and demand are equal (i.e. when the supply function and demand function intersect) the economy is said to be at equilibrium.
 
 The same mechanism is used in the PowerMatcher.  **The PowerMatcher core application provides the market mechanism for the determination of the market equilibrium, while the devices work as actors for demand and/or supply.** Each device, whether this is a washing maschine, windmill, or industrial turbine can express his willingness to consume or produce energy in the form of a bid (a demand or supply _relationship_). All bids come together in the market mechanism of the PowerMatcher and result in an equilibrium price.
- 
+
+# A Small thought exercise
+
+Try to picture a normal auction where a potential buyer would bid on an object e.g. someone bidding on a Van Gogh painting. This process would iterate a couple of times because the buyer does not want to 'show all his cards' in order to get the cheapest price possible. A PowerMatcher auction does _NOT!!_ work that way... **in the PowerMatcher protocol a bid describes the device's entire demand or supply relationship**. The device agent lays out all his cards on the table on _every bidding occasion_ and updates his demand or supply relationship based on the state of machine (e.g. low battery wants to charge). As a result the Auctioneer has all the demand and supply information in the market and requires 0 iterations to determine the market equilibrium.  
+
+-----------------------------------
 Please continue to the [[Architecture|https://github.com/flexiblepower/powermatcher/wiki/Architecture-PowerMatcher]] section.
