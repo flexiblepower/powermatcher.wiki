@@ -23,7 +23,7 @@ An Auctioneer will always implement a MatcherEndpoint, the Concentrator will imp
 
 ### Sessions
 
-Agents don't connect directly, **they connect through** [[**"Sessions"**|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/Session.java]]. Sessions are really handy because this concept helps a lot for setting up a distributed system with remote agents on physically seperated computers.
+Agents don't connect directly, **they connect through** [["Sessions"|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/Session.java]]. Sessions are really handy because this concept helps a lot for setting up a distributed system with remote agents on physically seperated computers.
 ***
 
 ![](sessionManager.png)
