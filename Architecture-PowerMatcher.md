@@ -31,13 +31,13 @@ This agent is different since it also connects to the Auctioneer:
 
 ## The Auctioneer Agent
 
-The Auctioneer always stands on top of the hierarchy and bundles all messages received from child agents. The Auctioneer **determines the equilibrium** of the cluster and returns the price to each child agent; each child agent will receive this price and forward it to his children….and so forth.
+The Auctioneer always stands on top of the hierarchy and aggregates all messages received from "child" Agents. The Auctioneer **determines the equilibrium** of the cluster and returns the price to each Agent....this market price will be the incentive for devices to start producing or consuming....more...or...less! The price will balance the system so this is different for every device.
 
 ## The Concentrator Agent
 
 The Concentrator agent performs three functions. 
 
-The first function of the concentrator is the bundling of messages received from child agents. Children could be other concentrator agents or other device agents. The Concentrator concentrates, or **aggregates**, all these messages and publishes a single bid upward in the hierarchy thereby **reducing overhead in the system and making it very scalable**.
+The first function of the concentrator is the aggregation of messages received from child agents. Children could be other concentrator agents or other device agents. The Concentrator concentrates, or **aggregates**, all these bids and publishes a single aggregated bid upward in the hierarchy thereby **reducing communications in the system making it very scalable**.
 
 The second function entails the virtual representation of concepts or physical entities in the real world. A concentrator can bundle every smart device in a single household and therefore represent that household. A concentrator can also represent an electric cable, transformer or for instance a neighborhood. 
 
