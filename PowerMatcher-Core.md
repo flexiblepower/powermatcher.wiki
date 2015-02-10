@@ -60,7 +60,7 @@ In Figure 4 you can see the ID’s of the agents.
 
 Resulting Sessions: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
 
-The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionManager validates if the desiredConnection exists **AND** if the agentId is **unique** **AND**  if it is **whitelisted**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique and whitelisted, the connection will be established. 
+The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionManager [[validates if the desiredConnection exists **AND** if the agentId is **unique** **AND**  if it is **whitelisted**|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java#L125]]. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique and whitelisted, the connection will be established. 
 
 Agent Uniqueness feature checks that there are no name collisions in the cluster; this could otherwise lead to strange behaviour of a single agent connecting to multiple parents. For more information please read the [[Agent Uniquness| https://github.com/flexiblepower/powermatcher/wiki/UniqueAgent]] section.
 
