@@ -79,9 +79,9 @@ The PowerMatcher is an event driven system.
 
 A Device Agent can choose to update his bid at any point in time. He does this by calling session.updateBid() which in turn calls updateBid() at the MatcherEndPoint. The function session.updateBid() is hardcoded in the abstract class [[BaseDeviceAgent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]] where it is part of the more general function publishBid(). This abstract outlines the basic functions needed for a Device Agent (see [[Create a Device Agent|https://github.com/flexiblepower/powermatcher/wiki/CreationOfDeviceAgent]] for a more in depth tutorial).  Bids from multiple device agents flow upward to the concentrators. 
 
-At the moment Concentrators are scheduled to aggregate and forward a new aggregated bid at regular time intervals. (NOTE: high priority for the backlog: implement a different filter)
+At the moment Concentrators are **scheduled** to aggregate and forward a new aggregated bid at set time intervals. (NOTE: high priority for the backlog: implement a different filter)
 
-The Auctioneer is also scheduled to send Price Updates at regular time intervals. Price Updates trickle down the hierarchy to each end node. Similar to a bidUpdate, the Auctioneer calls session.updatePrice which in turn call updatePrice() at the AgentEndPoint.
+The Auctioneer is also **scheduled** to send Price Updates at regular time intervals. PriceUpdates trickle down the hierarchy to each end node. Similar to a bidUpdate, the Auctioneer calls session.updatePrice which in turn call updatePrice() at the AgentEndPoint.
 
 In an earlier version of the PowerMatcher we learned that oscillative behaviour could occur; to solve this problem we introduced bidNumbers. So each bid has a unique ID and each Agent can lookup the correct bid when receiving a priceUpdate. For more detailed information please turn to the [[Oscillation|https://github.com/flexiblepower/powermatcher/wiki/Oscillation]] section. 
 
