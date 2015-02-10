@@ -4,7 +4,7 @@
 - [[Continuous integration|ContinuousIntegration]]
 - [[Coding Conventions|CodingConventions]]
 - [[Architecture PowerMatcher]]
-    - [[PowerMatcher Core|PMOverview]]
+    - [[PowerMatcher Core|PowerMatcher-Core]]
     - [[API|APIComponents]]
          - [[API components|Apicomponents]]
                - [[Data Objects|DataObjects]]
