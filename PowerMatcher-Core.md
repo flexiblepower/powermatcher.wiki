@@ -73,7 +73,7 @@ The Whitelist feature validates which Agents are allowed to connect to the clust
 
 ![](publishPrice.png)
 
-**Figure 3 - Publish PriceUpdates and update Bids**
+**Figure 5 - Publish PriceUpdates and update Bids**
 
 The PowerMatcher is an event driven system. 
 
@@ -84,15 +84,21 @@ A Device Agent can choose to update his bid at any point in time. To get a new b
 * The abstract function publishBid() in turn calls the Session: [[session.updateBid()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java]] 
 * which in turn calls updateBid() at the MatcherEndPoint that delivers the new Bid to the Concentrator. 
 
-So concurrently Bids from multiple Device Agents flow upward to the concentrators as seperate events. 
+Concurrently Bids from multiple Device Agents flow upward to the concentrators as seperate events. 
 
 At the moment Concentrators are **scheduled** to aggregate and forward a new aggregated bid at set time intervals. Sending the bid upward in the hierarchy follows an almost similar process as described above:
  
  *  doBidUpdate() -> **getAggregatedBid** -> session.updateBid() -> updateBid. 
 
-The important difference that seperates the Concentrator from the Device Agent is the ability to aggregate bids and sum them to a single aggregatedBid. The following section goes deeper into [[Aggregation|https://github.com/flexiblepower/powermatcher/wiki/Aggregation]]. Aggregation is an important concept and lies at the heart of the PowerMatcher. Please read about the [[different Agents here|https://github.com/flexiblepower/powermatcher/wiki/Architecture-PowerMatcher#the-concentrator-agent]]!
+The important difference that seperates the Concentrator from the Device Agent is the ability to aggregate bids and sum them to a single aggregatedBid. The following section goes deeper into [[Aggregation|https://github.com/flexiblepower/powermatcher/wiki/Aggregation]]. Aggregation is an important concept that lies at the heart of the PowerMatcher. Please read about the [[different Agents here|https://github.com/flexiblepower/powermatcher/wiki/Architecture-PowerMatcher#the-concentrator-agent]]!
 
-The Auctioneer is also **scheduled** to send Price Updates at regular time intervals. PriceUpdates trickle down the hierarchy to each end node. Similar to a bidUpdate, the Auctioneer calls session.updatePrice which in turn call updatePrice() at the AgentEndPoint.
+The Auctioneer does not send any bids further up the hierarchy, it is the last in command! It also [[aggregates Bids|https://github.com/flexiblepower/powermatcher/wiki/Aggregation]] and returns the Equilibrium price.  Determining the equilibrium price is **the** most important aspect of the PowerMatcher and is explained in more detailed in [[Equilibrium Price|Equilibrium]]. A Equilibrium PriceUpdate, or in short priceUpdate,  is currently also **scheduled**  at set time intervals. PriceUpdates trickle down the hierarchy to each end node. 
+
+Similar to the process of a bidUpdate, the [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]]: 
+
+* is running doPriceUpdates()
+* which calls session.updatePrice for each of his sessions. 
+* which in turn call updatePrice() at the AgentEndPoint to deliver the Price .
 
 In an earlier version of the PowerMatcher we learned that oscillative behaviour could occur; to solve this problem we introduced bidNumbers. So each bid has a unique ID and each Agent can lookup the correct bid when receiving a priceUpdate. For more detailed information please turn to the [[Oscillation|https://github.com/flexiblepower/powermatcher/wiki/Oscillation]] section. 
 
