@@ -1,6 +1,12 @@
 EXTENSIONS 
 -----------------------
 
+The PowerMatcher is distributed in nature.
+
+Because of the distributed nature of the PowerMatcher the concept is extremely scalable. You can implement it on household level and have an auctioneer optimize your house. It can also be implemented by an energy collective or aggregator to optimize over a large system.
+
+Agents communicate with each other over the internet. A logical setup would be a central PowerMatcher server hosted by for instance an Aggregator or Energy Collective. This central server is the endpoint connection for hundreds of households and houses the Auctioneer; each household hosts its own mix of device and concentrator agents on a local gateway and connects to the auctioneer on the central server.
+
 ### Package:net.powermatcher.extensions.websockets
 This package contains the main packages which enable the Powermatcher to communicate over websockets. Websockets is a flexible open communication mechanism which utilizes HTTP as a communication mechanism. The goal of this functionality to allow agents running in environments which are separated from the Auctioneer. This allows for a more scalable system (ie. more servers) or agents running in field stations or residential areas.
 
