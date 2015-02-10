@@ -1,3 +1,5 @@
 Equilibrium
 
 The PowerMatcher always optimizes the current state. The state of the system changes due to events. So as soon as the internal temperature of a refrigerator changes it sends out a new bid curve, or event. This event is then dealt with within the PowerMatcher market possibly causing a chain of events if the impact of the bid curve caused a significant change in the system.
+
+The auctioneer performs one extra action after aggregation to determine the optimal point of the system. Since the final aggregated bid curve represents the **net power demand** as a function of the price, the price where the net demand equals zero is the point where the systems supplies as much power as is demanded. This is the internal price where the system is in balance. Consequently this price is communicated down the hierarchy, each individual device will start consuming or producing energy as ‘promised’ by its bid curve.
