@@ -63,6 +63,7 @@ Resulting Sessions: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
 The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnection exists **AND** if the agentId is **unique** **AND**  if it is **whitelisted**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique and whitelisted, the connection will be established. 
 
 Agent Uniqueness is system to check that there are no Agents in the cluster with the same name; for more information please read the [[Agent Uniquness| https://github.com/flexiblepower/powermatcher/wiki/UniqueAgent]] section.
+
 The Whitelist is a method to validate which agents are allowed to connect to the cluster. For more information please read the [[Whitelist|https://github.com/flexiblepower/powermatcher/wiki/whitelist]] section.
 
 
@@ -82,9 +83,9 @@ At the moment Concentrators are scheduled to aggregate and forward a new aggrega
 
 The Auctioneer is also scheduled to send Price Updates at regular time intervals. Price Updates trickle down the hierarchy to each end node. Similar to a bidUpdate, the Auctioneer calls session.updatePrice which in turn call updatePrice() at the AgentEndPoint.
 
-In an earlier version of the PowerMatcher we learned that oscillative behaviour could occur; to solve this problem we introduced bidNumbers. So each bid has a unique ID and each Agent can lookup the correct bid when receiving a priceUpdate. For more detailed information please turn to [[Oscillation|https://github.com/flexiblepower/powermatcher/wiki/Oscillation]] section. 
+In an earlier version of the PowerMatcher we learned that oscillative behaviour could occur; to solve this problem we introduced bidNumbers. So each bid has a unique ID and each Agent can lookup the correct bid when receiving a priceUpdate. For more detailed information please turn to the [[Oscillation|https://github.com/flexiblepower/powermatcher/wiki/Oscillation]] section. 
 
-In the PowerMatcher we distinguish different data object, for instance a pointBid and arrayBid. The difference between the various data objects is covered in more detailed in the section [[Data Object|https://github.com/flexiblepower/powermatcher/wiki/DataObjects]]
+In the PowerMatcher we distinguish different data object; for instance the marketBasis, a pointBid or an arrayBid. The difference between the various data objects is covered in more detail in the [[Data Object|https://github.com/flexiblepower/powermatcher/wiki/DataObjects]] section. 
 
 ---------------------------------
 
@@ -94,10 +95,9 @@ In the PowerMatcher we distinguish different data object, for instance a pointBi
 
 **Figure 6 - Objective agent**
 
-PowerMatcher core contains a special agent called the ObjectiveAgent. Also PowerMatcher core contains an object ObjectiveAuctioneer. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
-The ObjectiveAuctioneer has the same purpose like the normal Auctioneer to receive Arraybids from device agents. Additional the ObjectiveAuctioneer receives a bid from the ObjectiveAgent. This special ObjectiveAuctioneer aggregates the device agent bids with the objective agent bid. After aggregation the price will be send to the device agents and the objective agent.
+The PowerMatcher core contains a special agent called the ObjectiveAgent. In addition the PowerMatcher core contains a class ObjectiveAuctioneer. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
 
-When the ObjectiveAgent is absent, the goal of the cluster is to balance itself, it strives for an equal supply and demand within the cluster. Depending on the specific application, the goal of the cluster might be different. If the cluster has to operate as a virtual power plant, for example, it needs to follow a certain externally provided set point schedule. Such an externally imposed objective can be realized by implementing an ObjectiveAgent. The ObjectiveAgent interfaces to the business logic behind the specific application.
+The ObjectiveAuctioneer has the same purpose as the normal Auctioneer: to receive and aggregate bids and determine the equilibrium prices. Additionaly the ObjectiveAuctioneer receives a bid from the ObjectiveAgent. This special ObjectiveAuctioneer aggregates the device agent bids with the objective agent bid. After aggregation the price will be send to the device agents and the objective agent.
 
 ![](seq_diagram_objective_agent.png)
 
