@@ -4,14 +4,14 @@ In the previous section [[Architecture|https://github.com/flexiblepower/powermat
 
 ***
 
-Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]], [[Concentrator|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java]], [[Device Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]], [[Objective Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/objectiveagent/BaseObjectiveAgent.java]], inherits from the base class [[BaseAgent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseAgent.java]]. The BaseAgent contains some ID-information like agentId, clusterId etc.
+Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]], [[Concentrator|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java]], [[Device Agent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]], [[Objective Agent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/objectiveagent/BaseObjectiveAgent.java]], inherits from the base class [[BaseAgent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseAgent.java]]. The BaseAgent contains some ID-information like agentId, clusterId etc.
 
 The connections between the agents are realized through AgentEndpoints and MatcherEndpoints (Interfaces).
 
-* An [[AgentEndPoint|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/AgentEndpoint.java]] can **receive Prices**.
-* A  [[MatcherEndPoint|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/MatcherEndpoint.java]] can **receive Bids** 
+* An [[AgentEndPoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.api/src/net/powermatcher/api/AgentEndpoint.java]] can **receive Prices**.
+* A  [[MatcherEndPoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.api/src/net/powermatcher/api/MatcherEndpoint.java]] can **receive Bids** 
 
-Both EndPoints extend the [[Agent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/Agent.java]] Interface which allows for getting some basic Agent information.
+Both EndPoints extend the [[Agent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.api/src/net/powermatcher/api/Agent.java]] Interface which allows for getting some basic Agent information.
 
 An Auctioneer will always implement a MatcherEndpoint, the Concentrator will implement an AgentEndpoint and a MatcherEndpoint. A DeviceAgent will implement an AgentEndpoint. As you may have noticed, the Concentrator has two Endpoints. This is made for the connection towards the Auctioneer and towards a DeviceAgent. Figure 2 represents the connections between the agents. 
 
@@ -23,20 +23,20 @@ An Auctioneer will always implement a MatcherEndpoint, the Concentrator will imp
 
 ### Sessions
 
-Agents don't connect directly, **they connect through** [["Sessions"|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/Session.java]]. Sessions are really handy because this concept helps a lot for setting up a distributed system with remote agents on physically seperated computers.
+Agents don't connect directly, **they connect through** [["Sessions"|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.api/src/net/powermatcher/api/Session.java]]. Sessions are really handy because this concept helps a lot for setting up a distributed system with remote agents on physically seperated computers.
 ***
 
 ![](sessionManager.png)
 
 **Figure 3 - Connection with Sessions**
 
-The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new session where it connects two Agents by calling connectToAgent() and connectToMatcher() and it tells both Agents to communicate over that session.
+The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new [[Session Object|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java]] where it connects two Agents by calling connectToAgent() and connectToMatcher() and it tells both Agents to communicate over that Session.
 
 Example: 
 * An Auctioneer with ID “Auctioneer” and a Concentrator with ID “Concentrator_A”. 
-* The sessionmanager will receive an update.
-* Powermatcher will create a new session with ID = "Concentrator_A:Auctioneer". 
-* The agentEndpoint and matcherEndpoint will be connected through a new session.
+* The sessionManager will receive an update.
+* Powermatcher will create a new Session with ID = "Concentrator_A:Auctioneer". 
+* The agentEndpoint and matcherEndpoint will be connected through a new [[Session|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java]].
 
 However, it should also be possible for an Agent to iniate a connection by itself. For instance a Device Agent wants to connect to a particular Concentrator. This is explained in the following section....
 
@@ -60,14 +60,14 @@ In Figure 4 you can see the ID’s of the agents.
 
 Resulting Sessions: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
 
-The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnection exists **AND** if the agentId is **unique** **AND**  if it is **whitelisted**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique and whitelisted, the connection will be established. 
+The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionManager validates if the desiredConnection exists **AND** if the agentId is **unique** **AND**  if it is **whitelisted**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique and whitelisted, the connection will be established. 
 
 Agent Uniqueness feature checks that there are no name collisions in the cluster; this could otherwise lead to strange behaviour of a single agent connecting to multiple parents. For more information please read the [[Agent Uniquness| https://github.com/flexiblepower/powermatcher/wiki/UniqueAgent]] section.
 
 The Whitelist feature validates which Agents are allowed to connect to the cluster. For more information please read the [[Whitelist|https://github.com/flexiblepower/powermatcher/wiki/whitelist]] section.
 
 
-### Update price and update bid
+### updatePrice & updateBid
 
 ***
 
@@ -77,7 +77,7 @@ The Whitelist feature validates which Agents are allowed to connect to the clust
 
 The PowerMatcher is an event driven system. 
 
-A Device Agent can choose to update his bid at any point in time. The Device Agent is running the function doBidUpdate(), this function calls session.updateBid() which in turn calls updateBid() at the MatcherEndPoint. The function session.updateBid() is hardcoded in the abstract class [[BaseDeviceAgent|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]] where it is part of the more general function publishBid(). This abstract outlines the basic functions needed for a Device Agent (see [[Create a Device Agent|https://github.com/flexiblepower/powermatcher/wiki/CreationOfDeviceAgent]] for a more in depth tutorial).  Bids from multiple device agents flow upward to the concentrators. 
+A Device Agent can choose to update his bid at any point in time. When the Device Agent is running the function [[doBidUpdate()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.examples/src/net/powermatcher/examples/Freezer.java]], this function calls [[session.updateBid()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java]] which in turn calls updateBid() at the MatcherEndPoint. The function session.updateBid() is hardcoded in the abstract class [[BaseDeviceAgent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]] where it is part of the more general function publishBid(). This abstract outlines the basic functions needed for a Device Agent (see [[Create a Device Agent|https://github.com/flexiblepower/powermatcher/wiki/CreationOfDeviceAgent]] for a more in depth tutorial).  Bids from multiple device agents flow upward to the concentrators. 
 
 At the moment Concentrators are **scheduled** to aggregate and forward a new aggregated bid at set time intervals. (NOTE: high priority for the backlog: implement a different filter)
 
