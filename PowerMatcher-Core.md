@@ -23,42 +23,44 @@ An Auctioneer will always implement a MatcherEndpoint, the Concentrator will imp
 
 ### Sessions
 
-Agents don't connect directly but through [["Sessions"|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/Session.java]].
+Agents don't connect directly but through [["Sessions"|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.api/src/net/powermatcher/api/Session.java]]. Sessions are really handy because this concept helps a lot for setting up a distributed system with remote agents on physically seperated computers.
 ***
 
 ![](sessionManager.png)
 
 **Figure 3 - Connection with Sessions**
 
-The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new session where it connects two Agents by calling connectToAgent() and connectToMatcher() and telling both Agents to communicate over that session.
+The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new session where it connects two Agents by calling connectToAgent() and connectToMatcher() and it tells both Agents to communicate over that session.
 
 Example: 
-* An Auctioneer with id “Auctioneer” and a Concentrator with id “Concentrator_A”. 
+* An Auctioneer with ID “Auctioneer” and a Concentrator with ID “Concentrator_A”. 
 * The sessionmanager will receive an update.
-* Powermatcher will create a new session with id = "Concentrator_A:Auctioneer". 
-* The agentEndpoint and matcherEndpoint will be connected through a new sesion.
+* Powermatcher will create a new session with ID = "Concentrator_A:Auctioneer". 
+* The agentEndpoint and matcherEndpoint will be connected through a new session.
 
-However, it should also be possible for an Agent to iniate a connection by itself. For instance a Device Agent wants to connect to a particular Concentrator. This is explained in Self-establishing connection....
+However, it should also be possible for an Agent to iniate a connection by itself. For instance a Device Agent wants to connect to a particular Concentrator. This is explained in the following section....
 
 ### Self-establishing connection
 ---------------------------------
 ![](sessionmanagerConnections.png)
 
-**Figure 4 - Automatic connection in sessionmanager**
+**Figure 4 - Automatic connection in sessionManager**
 
-An agent has two important ID’s. The agentId and the desiredParentId. 
+Instead of manually wiring each of the Agents it is desirable that an Agent can connect to the PowerMatcher cluster if it knows where to connect. The Agent informs the sessionManager (this could be from a remote location) that he wants to connect to a specific agent; how to this? Well...
+
+An agent has two important ID’s: The **agentId** and the **desiredParentId**. 
 The agentId is his own ID.
 The desiredParentId is the ID the Agent wants to connect with.
 
 In Figure 4 you can see the ID’s of the agents.
+
 DeviceAgent: 	agentId = DeviceAgent, desiredParentId = Concentrator.
 Concentrator:	agentId = Concentrator, desiredParentId = Auctioneer.
 Auctioneer:	agentId = Auctioneer, desiredParentId = NULL.
-DesiredConnection: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
 
-**Automatic connection to the cluster and the parent agent.**
+Resulting Sessions: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
 
-The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists **AND** if the agentId is **unique**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique, the connection will be established. 
+The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnection exists **AND** if the agentId is **unique**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique, the connection will be established. 
 
 
 ### Update price and update bid
