@@ -19,4 +19,4 @@ A PowerMatcher "auction" does _NOT!!_ work that way...
 In the PowerMatcher protocol **a Bid** describes the device's **entire demand or supply relationship**. The device agent lays out all his cards on the table on _every bidding occasion_ and updates his demand or supply relationship based on the state of machine (e.g. low battery wants to charge). As a result the Auctioneer has all the demand and supply information in the market and requires zero iterations to determine the market equilibrium.  
 
 -----------------------------------
-Please continue to the [[Architecture|https://github.com/flexiblepower/powermatcher/wiki/Architecture-PowerMatcher]] section.
+Caught your attention!? Please continue to the [[Architecture|https://github.com/flexiblepower/powermatcher/wiki/Architecture-PowerMatcher]] section.
