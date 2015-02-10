@@ -90,7 +90,7 @@ At the moment Concentrators are **scheduled** to aggregate and forward a new agg
  
  *  doBidUpdate() -> **getAggregatedBid** -> session.updateBid() -> updateBid. 
 
-The important difference that seperates the Concentrator from the Device Agent is the ability to aggregate bids and sum them to a single aggregatedBid. The following section goes deeper into [[Aggregation|https://github.com/flexiblepower/powermatcher/wiki/Aggregation]].
+The important difference that seperates the Concentrator from the Device Agent is the ability to aggregate bids and sum them to a single aggregatedBid. The following section goes deeper into [[Aggregation|https://github.com/flexiblepower/powermatcher/wiki/Aggregation]]. Aggregation is an important concept and lies at the heart of the PowerMatcher. Please read about the [[different Agents here|https://github.com/flexiblepower/powermatcher/wiki/Architecture-PowerMatcher#the-concentrator-agent]]!
 
 The Auctioneer is also **scheduled** to send Price Updates at regular time intervals. PriceUpdates trickle down the hierarchy to each end node. Similar to a bidUpdate, the Auctioneer calls session.updatePrice which in turn call updatePrice() at the AgentEndPoint.
 
