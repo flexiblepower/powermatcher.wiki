@@ -1,4 +1,4 @@
-EXTENSIONS powermatcher
+EXTENSIONS 
 -----------------------
 
 ### Package:net.powermatcher.extensions.websockets
