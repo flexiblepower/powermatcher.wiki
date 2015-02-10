@@ -1,4 +1,4 @@
-### Base structure PowerMatcher
+### PowerMatcher Core
 
 In the previous section [[Architecture|https://github.com/flexiblepower/powermatcher/wiki/Architecture-PowerMatcher]] you've learned about our different Agents. This section delves deeper in how the Agents were implemented technically.
 
@@ -33,10 +33,10 @@ Agents don't connect directly but through [["Sessions"|https://github.com/flexib
 The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new session where it connects two Agents by calling connectToAgent() and connectToMatcher() and telling both Agents to communicate over that session.
 
 Example: 
-* An Auctioneer with id “Auctioneer_A” and a Concentrator with id “Concentrator_A”. 
+* An Auctioneer with id “Auctioneer” and a Concentrator with id “Concentrator_A”. 
 * The sessionmanager will receive an update.
-* Powermatcher will create a new session with id = "Concentrator_A:Auctioneer_A". 
-* The agentEndpoint and matcherEndpoint will be connected.
+* Powermatcher will create a new session with id = "Concentrator_A:Auctioneer". 
+* The agentEndpoint and matcherEndpoint will be connected through a new sesion.
 
 However, it should also be possible for an Agent to iniate a connection by itself. For instance a Device Agent wants to connect to a particular Concentrator. This is explained in Self-establishing connection....
 
@@ -46,22 +46,20 @@ However, it should also be possible for an Agent to iniate a connection by itsel
 
 **Figure 4 - Automatic connection in sessionmanager**
 
-An agent has two important id’s. The agentId and the desiredParentId. 
-The agentId is his own id.
-The desiredParentId is the id the Agent wants to connect to.
-E.g. an agent called freezer normally could have the desiredParentId = concentrator. A concentrator normally should have a desiredParentId = auctioneer. Only the auctioneer has no desiredParentId.
+An agent has two important ID’s. The agentId and the desiredParentId. 
+The agentId is his own ID.
+The desiredParentId is the ID the Agent wants to connect with.
 
-In figure 4 you can see the Id’s of the agents.
-DeviceAgent: 	agentId = deviceAgent, desiredParentId = concentrator.
-Concentrator:	agentId = concentrator, desiredParentId = auctioneer.
-Auctioneer:	agentId = auctioneer, desiredParentId = NULL.
-DesiredConnection: "deviceAgent:concentrator"  or "concentrator:auctioneer"
+In Figure 4 you can see the ID’s of the agents.
+DeviceAgent: 	agentId = DeviceAgent, desiredParentId = Concentrator.
+Concentrator:	agentId = Concentrator, desiredParentId = Auctioneer.
+Auctioneer:	agentId = Auctioneer, desiredParentId = NULL.
+DesiredConnection: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
 
 **Automatic connection to the cluster and the parent agent.**
 
 The sessionmanager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnections exists **AND** if the agentId is **unique**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique, the connection will be established. 
 
-In figure 5 you can see that when a desiredConnection exists for that agentId, the session is made and connects the agent with his desiredParentId.
 
 ### Update price and update bid
 
