@@ -60,7 +60,10 @@ Auctioneer:	agentId = Auctioneer, desiredParentId = NULL.
 
 Resulting Sessions: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
 
-The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnection exists **AND** if the agentId is **unique**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique, the connection will be established. 
+The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionmanager validates if the desiredConnection exists **AND** if the agentId is **unique** **AND**  if it is **whitelisted**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique and whitelisted, the connection will be established. 
+
+Agent Uniqueness is system to check that there are no Agents in the cluster with the same name; for more information please read the [[Agent Uniquness| https://github.com/flexiblepower/powermatcher/wiki/UniqueAgent]] section.
+The Whitelist is a method to validate which agents are allowed to connect to the cluster. For more information please read the [[Whitelist|https://github.com/flexiblepower/powermatcher/wiki/whitelist]] section.
 
 
 ### Update price and update bid
