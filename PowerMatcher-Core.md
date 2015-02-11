@@ -134,4 +134,4 @@ The ObjectiveAuctioneer has the same purpose as the normal Auctioneer: to receiv
 ----------------------------------
 To get an overview of all the core components just explained and more...check out the next section: [[Core Components|https://github.com/flexiblepower/powermatcher/wiki/CoreComponents]]
 
-Or skip and continue reading about the[[PowerMatcher API|https://github.com/flexiblepower/powermatcher/wiki/PowerMatcher-API]]
+Or skip and continue reading about the [[PowerMatcher API|https://github.com/flexiblepower/powermatcher/wiki/PowerMatcher-API]]
