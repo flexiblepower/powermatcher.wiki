@@ -3,9 +3,6 @@ In the previous section [[PowerMatcher Core|https://github.com/flexiblepower/pow
 ### Package: [[net.powermatcher.api|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api]]
 -----------------------------------
 
-***
-
-
 **Agent:** defines the interface with the basic functionality needed to act as an agent in a Powermatcher cluster.
 
 **AgentEndpoint:** defines the interface for classes that can receive a PriceUpdate.. An AgentEndpoint can be linked with zero or one MatcherEndpoint instances. These are linked by a Session
