@@ -28,5 +28,3 @@ defines the interface with the basic functionality needed for a whitelist in a C
 **MatcherEndpointProxy:** defines the interface and contains all basic methods needed to enable remote communication between a MatcherEndpointProxy and a remote AgentEndpoint through an AgentEndpointProxy. The means of communication is up to the implementing class.
 
 ---------------------------------------------------
-
-The following section [[Data Object| https://github.com/flexiblepower/powermatcher/wiki/DataObjects]] explains in more detail the various Data Objects that can be passed from Agent to Agent...obviously there is the Price and the Bid...but there is different ways to break them down.
