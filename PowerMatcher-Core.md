@@ -132,4 +132,6 @@ The ObjectiveAuctioneer has the same purpose as the normal Auctioneer: to receiv
 * After aggregation of the Bid from the ObjectiveAgent and the Device Agents, the ObjectiveAuctioneer will again determine the equilibrium price and send a price update to the Device Agents (updatePrice(Price)) and will send a price update to the ObjectiveAgent (notifyPrice(Price)).
 
 ----------------------------------
-Please continue reading about [[PowerMatcher API|Apicomponents]]
+To get an overview of all the core components just explained and more...check out the next section: [[Core Components|https://github.com/flexiblepower/powermatcher/wiki/CoreComponents]]
+
+Or skip and continue reading about the[[PowerMatcher API|https://github.com/flexiblepower/powermatcher/wiki/PowerMatcher-API]]
