@@ -1,9 +1,10 @@
-API components PowerMatcher
+In the previous section [[PowerMatcher Core|https://github.com/flexiblepower/powermatcher/wiki/PowerMatcher-Core]] we put down the foundation of the Core components: the Agents. The following section elaborates on the Interfaces that were defined for communication...some you might already now from the previous section...some might be new.
+
+### Package: [[net.powermacther.api|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api]]
 -----------------------------------
 
 ***
 
-### Package: net.powermacther.api
 
 **Agent:** defines the interface with the basic functionality needed to act as an agent in a Powermatcher cluster.
 
