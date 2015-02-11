@@ -1,4 +1,4 @@
-### Package: net.powermacther.api.monitoring
+### Package: net.powermatcher.api.monitoring
 
 **ObservableAgent:** defines the interface with the basic functionality needed to be able to be observed by an AgentObserver.
 
@@ -6,7 +6,7 @@
 
 **Qualifier:** enum that contains the possible qualifiers of an AgentEvent.
 
-### Package: net.powermacther.api.monitoring.events
+### Package: net.powermatcher.api.monitoring.events
 
 **AgentEvent:** This immutable abstract data object defines the basis for an event. AgentEvent is an event worthy of notifying other object of. Classes that have implemented the ObservableAgent interface and can send an AgentEvent to every AgentObserver that observes this class.
 
