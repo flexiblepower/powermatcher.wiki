@@ -5,7 +5,7 @@
 - [[Coding Conventions|CodingConventions]]
 - [[Architecture PowerMatcher]]
     - [[PowerMatcher Core|PowerMatcher-Core]]
-    - [[PowerMatcher API|APIComponents]]
+    - [[PowerMatcher API|PowerMatcher-API]]
          - [[API components|Apicomponents]]
                - [[Data Objects|DataObjects]]
          - [[Core components|Corecomponents]]         
