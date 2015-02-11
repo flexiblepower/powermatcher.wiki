@@ -54,3 +54,7 @@ defines the interface with the basic functionality needed for a whitelist in a C
 **PeakShavingEvent:** : An PeakShavingEvent is sent when an PeakShavingConcentrator transforms an aggregated Bid by peakshaving the demandArray
 
 **WhitelistEvent:** A WhitelistEvent is sent when an MatcherEndpoint rejects a connection, because the AgentEndpoint was not on its whitelist.
+
+---------------------------------------------------
+
+The following section [[Data Object| https://github.com/flexiblepower/powermatcher/wiki/DataObjects]] explains in more detail the various Data Objects that can be passed from Agent to Agent...obviously there is the Price and the Bid...but there is different ways to break them down.
