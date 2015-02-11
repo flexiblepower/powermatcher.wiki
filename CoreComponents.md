@@ -1,35 +1,37 @@
-CORE powermatcher
+CORE PowerMatcher
+
+This section gives an overview and to the point explanation of all the core components. Some of them were discussed in the previous section: [[PowerMatcher Core|PowerMatcher-core]] because of their importance to the basic understanding of the PowerMatcher concept. In this section you will find some additional classes that make up the core and are as valuable for a proper working.
 -----------------
 
-### Package:net.powermatcher.core
+### Package: [[net.powermatcher.core|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core]]
 
 **BidCache:**
-The BidCache maintains an aggregated bid, where bids can be added and removed explicitly, or removed implicitly after a Bid has expired. The Bid cache is fully thread-safe and the calculation of the aggregated bid is optimized.
+The BidCache keeps track of all bids that make up an aggregated bid, bids can be added and removed explicitly, or removed implicitly after a Bid has expired. The contents of the BidCache are constantly changing with bids added and removed through time.The Bid cache is fully thread-safe and the calculation of the aggregated bid is optimized. 
 
 **BidCacheElement:**
 A BidCacheElement instance consists of a Bid object associated with a time stamp to record the age of the Bid object.
 
 **BidCacheSnapshot:**
-contains a map of id's of Bids and the id of the Agent it belongs to.
+Is a snapshot of the contents of the BidCache at a moment in time; it registers a map of ID's of Bids in relation to the ID of the Agent it belongs to. (so not an entire copy of the BidCache is stored)
 
 **BaseAgent:**
- Base implementation of an Agent. It provides basic functionality required in each Agent. Implements the ObservableAgent interface to make sure the instance van send AgentEvents to AgentObservers.
+Base implementation of an Agent. It provides basic functionality required in each Agent. Implements the ObservableAgent interface to make sure the instance can send AgentEvents to AgentObservers.
 
 **BaseDeviceAgent:** defines the basic functionality of any Device Agent.
 
-### Package:net.powermatcher.core.auctioneer
+### Package: [[net.powermatcher.core.auctioneer|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer]]
 
 **Auctioneer:**
-This class represents an Auctioneer component which will receive all Bid of other agents as a single Bid or as an aggregate Bid via one or more Concentrator.
+This class represents an Auctioneer component which will receive all Bids from other Agents and aggregates them into a single aggregated Bid.
 
-It is responsible for defining and sending the MarketBasis and calculating the equilibrium based on the Bid from the different agents in the topology. This equilibrium is communicated to the agents down the hierarchy in the form of price update messages.
+It is responsible for defining and sending the MarketBasis and calculating the equilibrium price based on the aggregated Bid. This equilibrium is communicated to the agents down the hierarchy in the form of priceUpdate messages.
 
 **ObjectiveAuctioneer:**
- This class represents an ObjectiveAuctioneer component which will receive all Bid of other agents as a single Bid or as an aggregate Bid via one or more Concentrator. If ObjectiveAgent are active, the ObjectiveAuctioneer will also receive a Bid from the ObjectiveAgent as a single Bid .
+This class represents an ObjectiveAuctioneer component which will receive all Bids from other Agents and aggregates them into a single aggregated Bid.. If ObjectiveAgent(s) is/are active, the ObjectiveAuctioneer will also receive a Bid from the ObjectiveAgent as a single Bid .
 
- It is responsible for defining and sending the MarketBasis and calculating the equilibrium based on the Bid from the different agents in the topology and the objective agent. This equilibrium is communicated to the agents down the hierarchy in the form of price update messages and to the objective agent.
+It is responsible for defining and sending the MarketBasis and calculating the equilibrium price based on the aggregated Bid. This equilibrium is communicated to the agents down the hierarchy in the form of priceUpdate messages.
  
- In order of aggregation the Bid from the device agents and objective agents, the ObjectiveAuctioneer will first aggregate the device agents bid and secondly aggregate the Bid from the objective agent. After the aggregation the ObjectiveAuctioneer will determine the price and sends it to the Concentrator device agents and the objective agent.
+See [[previous section|PowerMatcher-core]] for a detailed description of the bid aggregation process.
 
 ### Package:net.powermatcher.core.concentrator
 
