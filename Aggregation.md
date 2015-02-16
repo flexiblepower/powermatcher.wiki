@@ -8,7 +8,7 @@ Bids are send higher up the hierarchy where they are received by the parent agen
 
 A parent agent is always a Concentrator or Auctioneer agent.
 
-Bids that represent generation of energy, produce ‘negative power’ and are therefore negative. Consumption Bids are represented by positive Bids. 
+Bids that represent generation of energy, produce ‘negative power’ and are therefore negative. Consumption Bids are represented by positive Bids. Please read [[Data Objects| https://github.com/flexiblepower/powermatcher/wiki/API-DataObjects]] section to understand how Bids and Prices are defined technically.
 
 ![Consumption and Production Bids!](https://raw.githubusercontent.com/wiki/flexiblepower/powermatcher/BaseBid.png)
 
