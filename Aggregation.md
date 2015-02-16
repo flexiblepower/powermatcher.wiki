@@ -1,4 +1,6 @@
+
 Dear reader, this section might just be one of the most important concepts behind the PowerMatcher! It explains Bid Aggregation and allows the PowerMatcher to scale to a very large network of connected Devices.
+
 -------------------------
 Bids are send higher up the hierarchy where they are received by the parent agent. 
 
