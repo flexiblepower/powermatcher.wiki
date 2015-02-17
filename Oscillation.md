@@ -1,6 +1,9 @@
+We have implemented a feature that ties a bid(Number) to a returned Price. So a device agent knows when receiving a priceUpdate to which Bid(number) it belonged.
+
+-----------------------------------------------
 # Oscillative behaviour
 
-We have implemented a feature that ties a bid(Number) to a returned Price. So a device agent knows when receiving a priceUpdate to which Bid(number) it belonged. Without this feature the situation could happen that a device agent could act on the wrong price....and ultimately oscillative behaviour would occur. Let me explain with a small thought exercise:
+Without this feature the situation could happen that a device agent could act on the wrong price....and ultimately oscillative behaviour would occur. Let me explain with a small thought exercise:
 
 * Device Agent 1: For a price <= 10 it will consume 1 kW, for a price  > 10 it will consume nothing or 0 kW
 
