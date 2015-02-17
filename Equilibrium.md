@@ -1,4 +1,16 @@
-Make sure you have read the [[Aggregation|Aggregation]] section before you continue'. 
+Make sure you have read the [[Aggregation|Aggregation]] section before you continue. 
+
+Assume that we now have a very small cluster with only two Device Agents: the Freezer and the Battery, and the Auctioneer. See Figure 1:
+
+![Auctioneer Equilibrium](AuctioneerEquilibrium.png)
+
+**Figure 1: A very small PowerMatcher Cluster.**
+
+The Auctioneer receives an Aggregated Bid similar to the Bid in [[Aggregation|Aggregation]]:
+
+![AggregatedBid](AggregatedBid1.png)
+
+**Figure 2: The Aggregated Bid @ the Auctioneer.**
 
 -----------------------------------------------
 # Determining the Equilbrium Price
