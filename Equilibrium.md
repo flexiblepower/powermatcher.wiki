@@ -1,3 +1,4 @@
+
 Make sure you have read the [[Aggregation|Aggregation]] section before you continue'. 
 -----------------------------------------------
 # Determening the Equilbrium Price
