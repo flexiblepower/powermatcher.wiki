@@ -117,7 +117,7 @@ In the PowerMatcher we distinguish different data object; for instance the marke
 
 **Figure 6 - Objective agent**
 
-The PowerMatcher core contains a special agent called the ObjectiveAgent. In addition the PowerMatcher core contains a class ObjectiveAuctioneer. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
+The PowerMatcher core contains a special agent called the ObjectiveAgent. In addition the PowerMatcher core contains a class [[ObjectiveAuctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/ObjectiveAuctioneer.java]]. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
 
 The ObjectiveAuctioneer has the same purpose as the normal Auctioneer: to receive and aggregate Bids and determine the equilibrium prices. Additionaly the ObjectiveAuctioneer receives a Bid from the ObjectiveAgent, but before the ObjectiveAgent can determine its Bid it needs to receive the aggregatedBid from the ObjectiveAuctioneer unaffected. The special ObjectiveAuctioneer aggregates the Device Agent Bids with the ObjectiveAgent Bid after the ObjectiveAgent was able to determine what the objective Bid should be. After aggregation the price will be send to the Device Agents and the ObjectiveAgent.
 
