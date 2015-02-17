@@ -114,3 +114,6 @@ The base implementation of ScheduledExecutorService. It is used by all Powermatc
 
 **SystemTimeService:**
 The base implementation of the TimeService interface. The "current time" in this class is the current time, returned by the System class.
+------------------------------
+
+Continue to [[PowerMatcher API|PowerMatcher-API]].
