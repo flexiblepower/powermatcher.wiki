@@ -32,7 +32,7 @@ It is responsible for defining and sending the MarketBasis and calculating the e
  
 See [[previous section|PowerMatcher-core]] for a detailed description of the bid aggregation process.
 
-### Package:net.powermatcher.core.concentrator
+### [[Package:net.powermatcher.core.concentrator|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core/src/net/powermatcher/core/concentrator]]
 
 **Concentrator:**
 This class represents a Concentrator component where several instances can be created.
@@ -44,7 +44,7 @@ This class represents a PeakShavingConcentrator component where several instance
 
  The PeakShavingConcentrator receives Bid from the agents and forwards this in an aggregate Bid up in the hierarchy to a PeakShavingConcentrator or to the Auctioneer. It will re price updates from the Auctioneer and forward them to its connected agents.
 
-## Package:net.powermatcher.core.connectivity
+### [[Package:net.powermatcher.core.connectivity|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core/src/net/powermatcher/core/connectivity]]
 
 **BaseAgentEndpointProxy:**
 base implementation for remote agents. This is the "receiving end" of a remote communication pair.
@@ -52,7 +52,7 @@ base implementation for remote agents. This is the "receiving end" of a remote c
 **BaseAgentEndpointProxy:**
 base implementation for remote agents. This is the "sending end" of a remote communication pair.
 
-## Package:net.powermatcher.core.monitoring
+### [[Package:net.powermatcher.core.monitoring|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core/src/net/powermatcher/core/monitoring]]
 
 **LogRecord:**
 an abstract class that contains the basic information needed to log an AgentEvent.
@@ -84,12 +84,12 @@ an implementation of LogRecord that stores a PriceUpdateEvent.
 **WhitelistLogRecord:**
 an implementation of LogRecord that stores a WhitelistLogRecord.
 
-## package:net.powermatcher.core.objectiveagent
+### [[package:net.powermatcher.core.objectiveagent|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core/src/net/powermatcher/core/objectiveagent]]
 
 **BaseObjectiveAgent:**
 base implementation of an BaseObjectiveAgent. Each objective agent will require the interface of ObjectiveEndpoint with notifyPriceUpdate(Price) and handleAggregateBid(Bid).
 
-### Package:net.powermatcher.core.sessions
+### [[Package:net.powermatcher.core.sessions|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core/src/net/powermatcher/core/sessions]]
 
 **SessionImpl:**
 This class represents an implementation of the Session object.
@@ -101,7 +101,7 @@ This class represents a SessionManager component which will store the active ses
 
 It is responsible for connecting and disconnecting an Auctioneer, Concentrator and agents. In activeSessions the Session will be stored. The SessionManager will connect a MatcherEndpoint to an agent and an AgentEndpoint with a MatcherEndpoint.
 
-## Package:net.powermatcher.core.time
+### [[Package:net.powermatcher.core.time|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core/src/net/powermatcher/core/time]]
 
 **LoggingScheduler:**
 an implementation of ScheduledExecutorService. It is used by all Powermatcher instances that have to perform periodic tasks.
