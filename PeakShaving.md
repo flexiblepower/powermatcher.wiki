@@ -12,7 +12,7 @@ Let's assume our earlier Aggregated Bid as shown in [[Aggregation|Aggregation]]:
  
 This Bid is the current state of that Concentrator, but now it receives an Equilibrium price from the Auctioneer which is very high! This Equilibrium price would result in a net power flow that lies in the red "outside constraints" region. See Figure 2:
 
-![NoPeakShavingBid](NoPeakshavingBid.png)
+![NoPeakShavingBid](NoPeakshavingBid1.png)
 
 **Figure 2: Equilibrium Price results in Powerflow outside constraints  @ PeakShavingConcentrator**
 
