@@ -1,17 +1,19 @@
-The PeakShavingConcentrator extends the normal Concentrator and has some additional functionality: it can Peak Shave.
+The PeakShavingConcentrator extends the normal Concentrator and has some additional functionality: it can Peak Shave!
 
 # Peak Shaving Concentrator
 
-PeakShaving is done by setting a Ceiling and Floor bandwidth, which indicates the maximum Power flow that is allowed over that node. In real life a concentrator can represent a cable or transformer and can thus be alleviated of high stress by setting limits in the virtual world/
+PeakShaving is done by setting a Ceiling and Floor bandwidth, which indicates the maximum Power flow that is allowed over that node. In real life a concentrator can represent a cable or transformer and can thus be alleviated of high stress by setting limits in the virtual world.
 
 Let's assume our earlier Aggregated Bid as shown in [[Aggregation|Aggregation]]:
 
 ![AggregatedBid](AggregatedBid1.png)
+
 ** Figure 1: Aggregated Bid @ PeakShavingConcentrator**
  
 This Bid is the current state of that Concentrator, but now it receives an Equilibrium price from the Auctioneer which is very high! This Equilibrium price would result in a net power flow that lies in the red "outside constraints" region. See Figure 2:
 
 ![PeakShavingBid](PeakshavingBid.png)
+
 ** Figure 2: Peakshaved Bid @ PeakShavingConcentrator**
 
 Instead, the PeakShavingConcentrator takes the Equilibrium Price, finds the **New Price** that stays within constraints and forwards this manipulated price to its Device Agents: the Freezer and Battery.
