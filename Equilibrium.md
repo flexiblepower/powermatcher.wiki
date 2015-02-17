@@ -15,15 +15,15 @@ The Auctioneer receives an Aggregated Bid similar to the Bid in [[Aggregation|Ag
 -----------------------------------------------
 # Determining the Equilbrium Price
 
-The Auctioneer performs one extra action after aggregation: To determine the optimal point of the system. 
+The Auctioneer performs one extra action after aggregation: to determine the optimal point of the system. 
 
-Since the final aggregated bid curve represents the **net power demand** as a function of the price, the price where the **net demand equals zero** is the point where the systems supplies as much power as is demanded.
+Since the final aggregated Bid represents the **net power demand** as a function of the price, the price where the **net demand equals zero** is the point where the systems supplies as much power as is demanded.
 
-Figure 1 shows this in a visual representation of an Aggregated Bid that consists of only two bids; one consumption bid by a Freezer and a production bid by a Battery.
+Figure 3 shows this in a visual representation of an Aggregated Bid that consists of only two bids; one consumption bid by a Freezer and a production bid by a Battery.
 
 ![Equilibrium](Equilibrium1.png)
 
-**Figure 1: Determining the Equilibrium price!**
+**Figure 3: Determining the Equilibrium price!**
 
 The point where the aggregated bid passes through the X-axes/Price-axes: this is the internal price where the system is in balance. This is a method of the [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java#L211]] 
 
