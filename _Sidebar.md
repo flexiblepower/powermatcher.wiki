@@ -13,6 +13,8 @@
     - [[Features|Features]]
          - [[Aggregation|Aggregation]]
          - [[Equilibrium Price|Equilibrium]]
+         - [[Peak Shaving|PeakShaving]]
+         - [[Cluster Objectives|Objective]]
          - [[Oscillation|Oscillation]]
          - [[Whitelist|Whitelist]]
          - [[AgentId uniqueness|UniqueAgent]]
