@@ -18,7 +18,7 @@ In the following example two Device Agents, the Freezer and the Battery send out
 
 The Concentrator agent aggregates the received bid curves and composes a new single Bid. Aggregation simply means adding Bids, since a production Bid is 'negative' it is automatically subtracted.
 
-![Two Device Agents Bids!](https://raw.githubusercontent.com/wiki/flexiblepower/powermatcher/AggregatedBid.png)
+![Two Device Agents Bids!](https://raw.githubusercontent.com/wiki/flexiblepower/powermatcher/AggregatedBid1.png)
 
 Take a moment to fully understand this concept!  **An aggregated Bid represents the net demand of a sub cluster**.   It means that within the sub cluster of the House there are two devices that cancel each other out at a particular price level. E.g. The Freezer was willing to consume 500W at a price of 0,30 cents/kW and the battery was willing to discharge at 500W at a price of 0,30 cents/kW. 
 
