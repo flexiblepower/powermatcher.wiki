@@ -1,3 +1,9 @@
+The Objective Agent interfaces with the business logic of an external application. 
+
+For example, if you want the PowerMatcher cluster to serve as a Virtual Power Plant (VPP) and follow a quaterly (15 min) setpoint. It could be that you want your VPP NOT to balance itself but have it produce or consume a surplus amount of energy. This means you have to manipulate the price in the PowerMatcher market and not forward the Equilibrium price. This can be done using the Objective Agent.
+
+---------------------------------------------------------------
+
 ## Objective agent and the Objective auctioneer
 
 ![](objective_agent.png)
