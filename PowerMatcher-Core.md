@@ -6,6 +6,7 @@ In the previous section [[Architecture|https://github.com/flexiblepower/powermat
 Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]], [[Concentrator|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java]], [[Base Device Agent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]], [[Objective Agent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/objectiveagent/BaseObjectiveAgent.java]], inherits from the base class [[BaseAgent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseAgent.java]]. The BaseAgent contains some ID-information like agentId, clusterId etc.
 
 ![Inheritence](https://raw.githubusercontent.com/wiki/flexiblepower/powermatcher/Inheritence.png)
+**Figure 1 - Inheritence**
 
 The connections between the agents are realized through AgentEndpoints and MatcherEndpoints (Interfaces).
 
