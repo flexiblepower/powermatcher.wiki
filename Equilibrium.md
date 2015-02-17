@@ -9,7 +9,7 @@ Since the final aggregated bid curve represents the **net power demand** as a fu
 
 Figure 1 shows this in a visual representation of an Aggregated Bid that consists of only two bids; one consumption bid by a Freezer and a production bid by a Battery.
 
-![Equilibrium](Equilibrium.png)
+![Equilibrium](Equilibrium1.png)
 
 **Figure 1: Determining the Equilibrium price!**
 
