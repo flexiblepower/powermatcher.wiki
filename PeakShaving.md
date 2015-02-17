@@ -18,7 +18,7 @@ This Bid is the current state of that Concentrator, but now it receives an Equil
 
 Instead, the PeakShavingConcentrator takes the Equilibrium Price, finds the **New Price** that stays within constraints and forwards this manipulated price to its Device Agents: the Freezer and Battery. The sub cluster produces a net demand that is equal to the Floor limit. See Figure 3:
 
-![PeakShavingBid](PeakshavingBid.png)
+![PeakShavingBid](PeakshavingBid1.png)
 
 **Figure 3: Peakshaved Bid @ PeakShavingConcentrator**
 
