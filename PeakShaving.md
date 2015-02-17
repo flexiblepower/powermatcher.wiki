@@ -12,11 +12,15 @@ Let's assume our earlier Aggregated Bid as shown in [[Aggregation|Aggregation]]:
  
 This Bid is the current state of that Concentrator, but now it receives an Equilibrium price from the Auctioneer which is very high! This Equilibrium price would result in a net power flow that lies in the red "outside constraints" region. See Figure 2:
 
+![NoPeakShavingBid](NoPeakshavingBid.png)
+
+**Figure 2: Equilibrium Price results in Powerflow outside constraints  @ PeakShavingConcentrator**
+
+Instead, the PeakShavingConcentrator takes the Equilibrium Price, finds the **New Price** that stays within constraints and forwards this manipulated price to its Device Agents: the Freezer and Battery. The sub cluster produces a net demand that is equal to the Floor limit. See Figure 3:
+
 ![PeakShavingBid](PeakshavingBid.png)
 
-**Figure 2: Peakshaved Bid @ PeakShavingConcentrator**
-
-Instead, the PeakShavingConcentrator takes the Equilibrium Price, finds the **New Price** that stays within constraints and forwards this manipulated price to its Device Agents: the Freezer and Battery.
+**Figure 3: Peakshaved Bid @ PeakShavingConcentrator**
 
 # The Procedure
 
