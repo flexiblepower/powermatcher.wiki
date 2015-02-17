@@ -1,7 +1,7 @@
 Make sure you have read the [[Aggregation|Aggregation]] section before you continue'. 
 
 -----------------------------------------------
-# Determening the Equilbrium Price
+# Determining the Equilbrium Price
 
 The Auctioneer performs one extra action after aggregation: To determine the optimal point of the system. 
 
