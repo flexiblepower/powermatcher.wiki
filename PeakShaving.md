@@ -1,3 +1,5 @@
+The PeakShavingConcentrator extends the normal Concentrator and has some additional functionality: it can Peak Shave.
+
 * The PeakShavingConcentrator aggregates Bids and forwards a single Bid.
 * The PeakShavingConcentrator informs an external service of the Aggregated Bid so it can determine its required action.
 * The PeakShavingConcentrator will receive price updates from the Auctioneer
