@@ -3,7 +3,6 @@ This section gives an overview and to the point explanation of all the API compo
 ------------------------------
 
 ### Package: [[net.powermatcher.api|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api]]
------------------------------------
 
 **Agent:** defines the interface with the basic functionality needed to act as an agent in a Powermatcher cluster.
 
@@ -20,10 +19,12 @@ This section gives an overview and to the point explanation of all the API compo
 **WhitelistableMatcherEndpoint:**
 defines the interface with the basic functionality needed for a whitelist in a Concentrator. The Whitelist will be used to decide if a new AgentEndpoint is allowed to setup a Session with the MatcherEndpoint instance.
 
-### Package: net.powermacther.api.connectivity
+### [[Package: net.powermacther.api.connectivity|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/connectivity]]
 
 **AgentEndpointProxy:** defines the interface and contains all basic methods needed to enable remote communication between an AgentEndpoint and a remote MatcherEndpoint through a MatcherEndpointProxy. The means of communication is up to the implementing class.
 
 **MatcherEndpointProxy:** defines the interface and contains all basic methods needed to enable remote communication between a MatcherEndpointProxy and a remote AgentEndpoint through an AgentEndpointProxy. The means of communication is up to the implementing class.
 
 ---------------------------------------------------
+
+Please continue to
