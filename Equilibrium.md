@@ -1,5 +1,22 @@
-Equilibrium
+Make sure you have read the [[Aggregation|Aggregation]] section before you continue'. 
+-----------------------------------------------
+# Determening the Equilbrium Price
 
-The PowerMatcher always optimizes the current state. The state of the system changes due to events. So as soon as the internal temperature of a refrigerator changes it sends out a new bid curve, or event. This event is then dealt with within the PowerMatcher market possibly causing a chain of events if the impact of the bid curve caused a significant change in the system.
+The Auctioneer performs one extra action after aggregation: To determine the optimal point of the system. 
 
-The auctioneer performs one extra action after aggregation to determine the optimal point of the system. Since the final aggregated bid curve represents the **net power demand** as a function of the price, the price where the net demand equals zero is the point where the systems supplies as much power as is demanded. This is the internal price where the system is in balance. Consequently this price is communicated down the hierarchy, each individual device will start consuming or producing energy as ‘promised’ by its bid curve.
+Since the final aggregated bid curve represents the **net power demand** as a function of the price, the price where the **net demand equals zero** is the point where the systems supplies as much power as is demanded.
+
+Figure 1 shows this in a visual representation of an Aggregated Bid that consists of only two bids; one consumption bid by a Freezer and a production bid by a Battery.
+
+!(Equilibrium)[Equilibrium.png]
+
+The point where the aggregated bid passes through the X-axes/Price-axes: this is the internal price where the system is in balance. This is a method of the [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java#L211]] 
+
+After determining the Equilibrium price it is [[communicated down the PowerMatcher to each individual device|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java#L198]]. Each device will start consuming or producing energy as ‘promised’ by its Bid.
+
+
+# Other Demand Response Systems
+
+Important to understand is that The PowerMatcher always optimizes the current state based on the latest information. 
+
+Other Demand Response systems often work based on some central optimization algorithm that executes three steps: Forecasting, Scheduling and Real Time Coordination. In the PowerMatcher core we focus on Real Time Coordination, we believe that Forecasting and Scheduling can be performed locally by each individual agent; which results in much more complex dynamics.
