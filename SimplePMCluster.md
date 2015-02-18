@@ -55,7 +55,7 @@ A `PVPanel` instance are created in the same way as the `Concentrator` and the `
 
 ![Configuring the PVPanel](pvpanel_config.png)
 
-## interpreting the powermatcher log
+## Interpreting the PowerMatcher log
 
 In console view in eclipse, powermatcher and felix will log transactions.
 
