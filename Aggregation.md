@@ -33,7 +33,7 @@ After aggregation of all child agent bid curves a new aggregated bid curve is co
 
 Bids are stored in a [[Bidcache|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BidCache.java]], an object that lives with aside every Concentrator or Auctioneer.
 
-'''
+```
     public synchronized ArrayBid updateBid(final String agentId, final Bid newBid) {
         if (newBid == null) {
             throw new IllegalArgumentException();
