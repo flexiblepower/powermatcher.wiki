@@ -1,7 +1,7 @@
 # OSGi, Bndtools and the Felix Web Console
 ![](Osgi_framework.png)
 
-** Figure: where OSGi comes in compared to Java **
+**Figure: where OSGi comes in compared to Java**
 
 OSGi (Open Service Gateway initiative) is a specification for a service platform that enables a dynamic component model in Java. This means it is a layer on top of Java, that makes it possible to register and use bundles of modules and services. This makes separation of responsibilities easy and allows for separation of the API and it's implementation in compiled packages.
 
