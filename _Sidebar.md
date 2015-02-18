@@ -26,7 +26,7 @@
     - [[Simple PM cluster|SimplePMCluster]]
     - [[Advanced PM cluster|AdvancedPMCluster]]
     - [[Creation of a Device Agent|CreationOfDeviceAgent]]
-    - [[Using the visualizer|Visualizer]]
+    - [[Using the Visualizer|Visualizer]]
 - [[PM Monitoring|PowerMatcher-Monitoring]]
     - [[PM Logging|PMLogging]]
     - [[CSVLogger]]
