@@ -31,7 +31,7 @@ After aggregation of all child agent bid curves a new aggregated bid curve is co
 
 # Technical Implementation
 
-Bids are stored in a [[Bidcache|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BidCache.java]], an object that lives with aside every Concentrator or Auctioneer.
+Bids are stored in a [[Bidcache|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BidCache.java]], an object that lives aside every Concentrator or Auctioneer. The BidCache keeps track of all Bids that are currently known to the Agent.
 
 Once a newBid arrives, it is updated in the BidCache:
 
@@ -56,11 +56,11 @@ Once a newBid arrives, it is updated in the BidCache:
     }
 ```
 
-A BidCacheElement is a Bid with a timestamp. This block of code will subtract the old BidCacheElement from the BidCache and aggregate the newBid to the BidCache:
+A BidCacheElement is a Bid with a timestamp. This block of code will subtract the old BidCacheElement from the BidCache and aggregates the newBid to the BidCache:
 
-'this.aggregatedBid = this.aggregatedBid.aggregate(newBid);'
+`this.aggregatedBid = this.aggregatedBid.aggregate(newBid);`
 
-The 'aggregate' function is part of the DataObject [[ArrayBid|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.api/src/net/powermatcher/api/data/ArrayBid.java]]:
+The `aggregate` function is part of the DataObject [[ArrayBid|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.api/src/net/powermatcher/api/data/ArrayBid.java]]:
 
 ```
 
