@@ -29,6 +29,9 @@ The point where the aggregated bid passes through the X-axes/Price-axes: this is
 
 After determining the Equilibrium price it is [[communicated down the PowerMatcher to each individual device|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java#L198]]. Each device will start consuming or producing energy as ‘promised’ by its Bid.
 
+![NewSetPoint](NewSetPoint.png)
+
+**Figure 4: Device Agents determine their New Setpoints based on the received Equilibrium Price.**
 
 # Other Demand Response Systems
 
