@@ -33,6 +33,8 @@ After aggregation of all child agent bid curves a new aggregated bid curve is co
 
 Bids are stored in a [[Bidcache|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BidCache.java]], an object that lives with aside every Concentrator or Auctioneer.
 
+Once a newBid arrives, it is updated in the BidCache:
+
 ```
     public synchronized ArrayBid updateBid(final String agentId, final Bid newBid) {
         if (newBid == null) {
@@ -54,5 +56,27 @@ Bids are stored in a [[Bidcache|https://github.com/flexiblepower/powermatcher/bl
     }
 '''
 
+A BidCacheElement is a Bid with a timestamp. This block of code will subtract the old BidCacheElement from the BidCache and aggregate the newBid to the BidCache:
+
+'this.aggregatedBid = this.aggregatedBid.aggregate(newBid);'
+
+The 'aggregate' function is part of the DataObject [[ArrayBid|]]:
+
+```
+    @Override
+    public ArrayBid aggregate(Bid other) {
+        if (!other.marketBasis.equals(marketBasis)) {
+            throw new IllegalArgumentException("The marketbasis of the supplied bid does not equal this market basis");
+        }
+        ArrayBid otherBid = other.toArrayBid();
+
+        double[] aggregatedDemand = otherBid.getDemand();
+        for (int i = 0; i < aggregatedDemand.length; i++) {
+            aggregatedDemand[i] += demandArray[i];
+        }
+        return new ArrayBid(this.marketBasis, 0, aggregatedDemand);
+    }
+```
+ 
 ---------------------------------
 Now that you understand the concept of Bid Aggegation, determining the [[Equilibrium Price|Equilibrium]] is fairly easy!
