@@ -25,7 +25,7 @@
     - [[Setting up the IDE|SettingUpTheIDE]]
     - [[Simple PM cluster|SimplePMCluster]]
     - [[Advanced PM cluster|AdvancedPMCluster]]
-    - [[Creation of a device agent|CreationOfDeviceAgent]]
+    - [[Creation of a Device Agent|CreationOfDeviceAgent]]
     - [[Using the visualizer|Visualizer]]
 - [[PM Monitoring|PowerMatcher-Monitoring]]
     - [[PM Logging|PMLogging]]
