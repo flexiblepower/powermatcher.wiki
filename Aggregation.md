@@ -54,14 +54,13 @@ Once a newBid arrives, it is updated in the BidCache:
         }
         return oldBid;
     }
-
-'''
+```
 
 A BidCacheElement is a Bid with a timestamp. This block of code will subtract the old BidCacheElement from the BidCache and aggregate the newBid to the BidCache:
 
 'this.aggregatedBid = this.aggregatedBid.aggregate(newBid);'
 
-The 'aggregate' function is part of the DataObject [[ArrayBid|]]:
+The 'aggregate' function is part of the DataObject [[ArrayBid|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.api/src/net/powermatcher/api/data/ArrayBid.java]]:
 
 ```
 
