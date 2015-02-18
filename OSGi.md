@@ -1,7 +1,7 @@
 # OSGi, Bndtools and the Felix Web Console
 ![](Osgi_framework.png)
 
-**Figure: where OSGi comes in compared to Java**
+**Figure 1: where OSGi comes in compared to Java**
 
 OSGi (Open Service Gateway initiative) is a specification for a service platform that enables a dynamic component model in Java. This means it is a layer on top of Java, that makes it possible to register and use bundles of modules and services. This makes separation of responsibilities easy and allows for separation of the API and it's implementation in compiled packages.
 
@@ -14,7 +14,7 @@ If you followed the steps in [[Setting up your IDE|SettingUpYourIDE]], you shoul
 
 ![The Eclipse workspace](workspace.png)
 
-**Figure: Eclipse with the Bndtools perspective**
+**Figure 2: Eclipse with the Bndtools perspective**
 
 You will notice that there are several views (part of the user interface). You can reorganize these views as you like.
 
