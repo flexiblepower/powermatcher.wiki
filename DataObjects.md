@@ -1,3 +1,5 @@
+WORK IN PROGRESS
+
 # Bid   
 The upward message consists of a bid curve. A bid curve describes the relation between “Power” and “willingness to consume or produce power”. This willingness is expressed as a price/kW.  The downward message is the market price that balances the system.
 
