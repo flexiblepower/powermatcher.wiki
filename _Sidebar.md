@@ -18,7 +18,7 @@
          - [[Cluster Objectives|Objective]]
          - [[Oscillation|Oscillation]]
          - [[Whitelist|Whitelist]]
-         - [[AgentId uniqueness|UniqueAgent]]
+         - [[AgentId Uniqueness|UniqueAgent]]
 - [[Tests PowerMatcher|Tests]]
 - [[Working with OSGI|OSGi]]
 - [[PM tutorial|PMTutorial]]
