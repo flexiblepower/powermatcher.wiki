@@ -23,7 +23,7 @@ The Concentrator agent aggregates the received bid curves and composes a new sin
 
 ![Two Device Agents Bids!](https://raw.githubusercontent.com/wiki/flexiblepower/powermatcher/AggregatedBid1.png)
 
-Take a moment to fully understand this concept!  **An aggregated Bid represents the net demand of a sub cluster**.   It means that within the sub cluster of the House there are two devices that cancel each other out at a particular price level. E.g. The Freezer was willing to consume 500W at a price of 0,30 cents/kW and the battery was willing to discharge at 500W at a price of 0,30 cents/kW. 
+Take a moment to fully understand this concept!  **An aggregated Bid represents the net demand of a sub cluster**.   It means that within the sub cluster of the House there are two devices that cancel each other out at a particular price level. E.g. The Freezer was willing to consume 200W at a price of 0,30 cents/kW and the battery was willing to discharge at 200W at a price of 0,30 cents/kW. 
 
 After aggregation of all child agent bid curves a new aggregated bid curve is composed that resembles the full **net** demand **as a function of the price**. 
 
