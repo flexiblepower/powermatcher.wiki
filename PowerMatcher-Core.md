@@ -24,4 +24,4 @@ The section [[Peak Shaving|PeakShaving]] explains how the PowerMatcher can tackl
 
 The section [[Equilibrium Price|Equilibrium]] explains how the Auctioneer balances the market! 
 
-The section [[Objectives|Objectives]] explains how the PowerMatcher can coupled to external services!
+The section [[Cluster Objectives|Objective]] explains how the PowerMatcher can coupled to external services!
