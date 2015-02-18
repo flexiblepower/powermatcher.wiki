@@ -22,7 +22,7 @@ Instead, the PeakShavingConcentrator takes the Equilibrium Price, finds the **Ne
 
 **Figure 3: Peakshaved Bid @ PeakShavingConcentrator**
 
-# The Procedure
+# Technical Implementation
 
 * The PeakShavingConcentrator aggregates Bids and forwards a single Bid.
 * The PeakShavingConcentrator informs an external service of the Aggregated Bid so it can determine its required action (adjust Floor and Ceiling parameters).
