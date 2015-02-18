@@ -1,4 +1,4 @@
-This section gives an overview and to the point explanation of all the core components. Some of them were discussed in the previous section: [[PowerMatcher Core|PowerMatcher-core]] because of their importance to the basic understanding of the PowerMatcher concept. In this section you will find some additional classes that make up the core and are as valuable for a proper working.
+This section gives an overview and to the point explanation of all the Core components. Most of them were discussed in the previous sections. In this section you might find some additional classes that make up the core and are as valuable for a proper working.
 
 ----------------------------
 
