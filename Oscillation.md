@@ -31,7 +31,7 @@ The conclusion is that Device Agent 1 acted too soon, if he had known that the p
 
 Hence as a solution we have added a mechanism so that a Device Agent can receive a price with the bidNumber that has been processed by the Auctioneer. 
 
-# The solution mechanism
+# Technical Implementation
 
 In order to send specific bidNumbers to the correct Device Agents (Device Agent 1 could be running at bidNr 20 whilst Device Agent 2 could be running at bidNr 3403) the concentrator has to keep track of the latest bids belonging to each Device Agent.
 
