@@ -54,6 +54,7 @@ Once a newBid arrives, it is updated in the BidCache:
         }
         return oldBid;
     }
+
 '''
 
 A BidCacheElement is a Bid with a timestamp. This block of code will subtract the old BidCacheElement from the BidCache and aggregate the newBid to the BidCache:
@@ -63,6 +64,7 @@ A BidCacheElement is a Bid with a timestamp. This block of code will subtract th
 The 'aggregate' function is part of the DataObject [[ArrayBid|]]:
 
 ```
+
     @Override
     public ArrayBid aggregate(Bid other) {
         if (!other.marketBasis.equals(marketBasis)) {
@@ -76,6 +78,7 @@ The 'aggregate' function is part of the DataObject [[ArrayBid|]]:
         }
         return new ArrayBid(this.marketBasis, 0, aggregatedDemand);
     }
+
 ```
  
 ---------------------------------
