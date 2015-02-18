@@ -33,6 +33,10 @@ After determining the Equilibrium price it is [[communicated down the PowerMatch
 
 **Figure 4: Device Agents determine their New Setpoints based on the received Equilibrium Price.**
 
+# Technical Implementation
+
+WORK IN PROGRESS
+
 # Other Demand Response Systems
 
 Important to understand is that The PowerMatcher always optimizes the current state based on the latest information. 
