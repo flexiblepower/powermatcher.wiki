@@ -102,7 +102,7 @@ Now we get to the actual functionality of our `WindTurbine`: sending `bids`and r
 
 ### Sending bids
 
-To send bids, we will implements `doBidUpdate()`. The basic functionality of this method is to create a `Bid` and send that bid to a `MatcherEndpoint` through the `session`. For the purposes of this demo, we will be sending randomly generated bids. 
+To send bids, we will implements `doBidUpdate()`. The basic functionality of this method is to create a `Bid` and send that bid to a `MatcherEndpoint` through the `session`. For the purposes of this demo, we will be sending randomly generated bids. But in a real Device Agent; new Bids will often be the result due a change in the state of the Device...so if the Wind will start blowing harder it will want to offer more Power to the market: hence the maximumDemand will probably coupled to the Power Output of the Windmill in some way..... 
 
 1. use the generator to create a random demand, based on the `minimumDemand` and the  `maximumDemand`
 2. create 2 `PricePoints`, one based on the random demand and the other one on the `minimumDemand` to get a descending demand.
