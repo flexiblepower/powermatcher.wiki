@@ -1,4 +1,4 @@
-In the previous section [[Architecture|https://github.com/flexiblepower/powermatcher/wiki/Architecture-PowerMatcher]] you've learned about our different Agents. This section delves deeper in how the Agents were implemented technically.
+In the previous section [[Architecture|https://github.com/flexiblepower/powermatcher/wiki/Architecture-PowerMatcher]] you've learned about our different Agents. This chapter delves deeper in how the Agents were implemented technically.
 
 ### Package: [[net.powermatcher.core|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core]]
 ***
@@ -9,6 +9,5 @@ Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/mast
 **Figure 1 - Inheritence**
 
 ----------------------------------
-To get an overview of all the core components just explained and more...check out the next section: [[Core Components|https://github.com/flexiblepower/powermatcher/wiki/CoreComponents]]
 
-Or skip and continue reading about the [[PowerMatcher API|https://github.com/flexiblepower/powermatcher/wiki/PowerMatcher-API]]
+The next section [[Aggregation|Aggregation]] explains about the Bids and Bid Aggregation!! 
