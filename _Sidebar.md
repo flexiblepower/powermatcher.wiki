@@ -5,7 +5,7 @@
 - [[Coding Conventions|CodingConventions]]
 - [[Architecture PowerMatcher]]
     - [[PowerMatcher Core|PowerMatcher-Core]]
-         - [[Aggregation|Aggregation]]
+         - [[Bids & Aggregation|Aggregation]]
          - [[Peak Shaving|PeakShaving]]
          - [[Equilibrium Price|Equilibrium]]
          - [[Cluster Objectives|Objective]]
