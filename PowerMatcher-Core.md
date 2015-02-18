@@ -10,11 +10,13 @@ Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/mast
 
 * The BaseAgent abstract class contains some ID-information like agentId, clusterId etc.
 * The BaseDeviceAgent defines the basic functionality of any Device Agent.
+* The Freezer and PV Panel are two example Device Agents.
 * The Concentrator can aggregate Bids and forward a single Bid upwards as well as receive prices and send downwards.
 * The PeakShavingConcentrator extends the Concentrator but can also impose limits on the maximum amount of Power.
 * The Auctioneer defines the market, can aggregate Bids and determine the Equilibrium Price.
 * The ObjectiveAuctioneer extends the Auctioneer and can also receive Objectives from ObjectiveAgent.
 * The ObjectiveAgent can send Objectives.
+
 ----------------------------------
 
 The next section [[Aggregation|Aggregation]] explains about the Bids and Bid Aggregation!! 
