@@ -20,7 +20,6 @@
          - [[Whitelist|Whitelist]]
          - [[AgentId uniqueness|UniqueAgent]]
 - [[Tests PowerMatcher|Tests]]
-    - [[Code coverage|Coverage]]
 - [[Working with OSGI|OSGi]]
 - [[PM tutorial|PMTutorial]]
     - [[Setting up the IDE|SettingUpTheIDE]]
