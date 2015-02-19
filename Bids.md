@@ -12,4 +12,4 @@ The business logic receives flexibility information and translates that to new B
 
 ![](FreezerHeatUp.png)
 
-**Figure 2: Due to increased internal Temperature (4 - 8 Celcius) is willing to pay more*
+**Figure 2: Due to increased internal Temperature (4 - 8 Celcius) is willing to pay more**
