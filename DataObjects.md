@@ -1,18 +1,29 @@
-WORK IN PROGRESS
+The PowerMatcher protocol consists of few different Data Objects passed from one Agent to the other. Obviously there is the Bid and the Price, but these base objects can be defined in different ways. Remember that a Bid represents an entire bidcurve as shown in Figure 1:
+
+![](FreezerBid.png)
+
+**Figure 1: A Bid always describes the full demand-price relationship and is therefore a _bidcurve_ which can be non-continuous, but is always strictly descending**
+
+------------------------------------------
 
 # Bid   
-The upward message consists of a bid curve. A bid curve describes the relation between “Power” and “willingness to consume or produce power”. This willingness is expressed as a price/kW.  The downward message is the market price that balances the system.
 
-A small thought exercise, imagine a battery or cooler:
+Bid is an abstract class that defines the basic functions we want to perform on a Bid such a calculateIntersection(), getMaximumDemand(), etc.
 
-[plaatje]
+It does not yet define the coordinates of the bid curve! For this the abstract class can be implemented in two different ways: the ArrayBid and the PointBid.
 
-When his state of charge is almost full a battery is only willing to charge at low prices, vice versa an empty battery is willing to pay a higher price to recharge. Likewise a cooler is willing to cool at a higher price, only when it reaches critical inside temperature  and the tomatoes are about to go bad. A device agent generates new bid curves, or events, that represent his current state and willingness to pay for power and also the amount of power needed/produced.
+##ArrayBid
+This immutable data object
+
+`    private final double[] demandArray;`
+
+uses an array to store the Y coordinates of the bid curve where the X coordinates are assumed at a fixed interval (as defined by the MarketBasis). Figure 2 will help you understand:
+
+
+. This is used because it is easy to perform calculations with.
 
 A Bid is immutable.
 
-##ArrayBid
-This immutable data object represents a {@link Bid} with a <code>double</code> demand array to represent the bid curve. This is used because it is easy to perform calculations with.
 
 ##PointBid
 This immutable data object represents a {@link Bid} with a {@link PricePoint} array to represent the bid curve. This is used by {@link Agent}s that have to create a {@link Bid}, because it is easier to create.
