@@ -28,6 +28,8 @@ The disadvantage is that you will aways have a lot of 'datapoints' describing a 
 ##PointBid
 This immutable data object represents a with a array to represent the bid curve. This is used by {@link Agent}s that have to create a {@link Bid}, because it is easier to create.
 
+![](PointBid.png)
+
 #MarketBasis
 {@link MarketBasis} is an immutable data object specifying the settings for the market. This includes the price range, the commodity being exchanges, the currency being used and the number of price steps used in the demand arrays.
 
