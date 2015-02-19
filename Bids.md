@@ -34,6 +34,8 @@ Bids that represent generation of energy, produce ‘negative power’ and are t
 
 ![Consumption and Production Bids!](BaseBid.png)
 
+**Figure3: Consumption and Production of Bids
+
 Please read [[Data Objects| https://github.com/flexiblepower/powermatcher/wiki/API-DataObjects]] section to understand how Bids and Prices are defined technically.
 
 # Technical Implementation
