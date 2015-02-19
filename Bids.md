@@ -20,6 +20,8 @@ Vice versa the Device Agent receives prices from the market. See [[Equilibrium P
 
 **Important to understand** is that the Device Agent does **NOT overwrite the embedded control system** of the device itself. We surely are not trying to destroy device! The embedded control systems knows best what the safety limits are of the device...smart devices will have an API that lets you externally set some setpoints. With the Freezer this could be to set the desired inner temperature and possibly the ramp speed.
 
+# Bids
+
 So how do you determine the demand-price relationship of a Bid?!
 
 Well, simply put, you can start by determining the **marginal cost** of the device. Take for example a Fuel Cell (forget heat ouput for the moment):
@@ -27,3 +29,9 @@ Well, simply put, you can start by determining the **marginal cost** of the devi
 In order to produce a certain amount of electricity (Watt) it needs a certain amount of m3 gas. You know the price and energy content of gas. At a certain power level it is running at a effiiency that might also degrade over time. So you get something like this:
 
 `Euro(Watt) = gas.vol[m3] * gas.e[W/m3] * gas.price[euro/m3] * efficiency(Watt, Age)`
+
+Bids that represent generation of energy, produce ‘negative power’ and are therefore negative. Consumption Bids are represented by positive Bids. Please read [[Data Objects| https://github.com/flexiblepower/powermatcher/wiki/API-DataObjects]] section to understand how Bids and Prices are defined technically.
+
+![Consumption and Production Bids!](BaseBid.png)
+
+
