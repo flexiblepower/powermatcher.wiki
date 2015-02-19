@@ -44,11 +44,18 @@ The advantage of a PointBid is that it is very intuitive for a human being to de
 The disadvantage is that two PointBids are much harder to add or subtract from one another (this will require interpolation).
 
 #MarketBasis
-{@link MarketBasis} is an immutable data object specifying the settings for the market. This includes the price range, the commodity being exchanges, the currency being used and the number of price steps used in the demand arrays.
+The MarketBasis is an immutable data object that defines the market. Every Agent's Bid or Price is based on a Marktbasis.
+
+The MarktBasis casts:
+
+* the price range
+* the commodity
+* the currency
+* the number of price steps used in the demand arrays.
 
 #Price: 
 
-The returning message is the internal PowerMatcher price. This price is the set point that optimizes the entire cluster and was determined by the auctioneer (see Optimization techniques). The price message flows through every branch and to every endpoint, the device agent. The device agent maps this price to his prior published bid curve and determines its consumption or production set point, indeed that is the amount of power 
+The optimal  is the internal PowerMatcher price. This price is the set point that optimizes the entire cluster and was determined by the Auctioneer (see Optimization techniques). The price message flows through every branch and to every end node, the Device Agent. The device agent maps this price to his prior published bid curve (see [[Equilibrium Price|Equilibrium]]  and determines its consumption or production set point.
 
 This immutable data object represents a price in the powermatcher cluster.
 
