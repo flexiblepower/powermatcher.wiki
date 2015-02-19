@@ -18,7 +18,7 @@ Due to changed state of the sytem: the inner Temperature is too high; the device
 
 Vice versa the Device Agent receives prices from the market. See [[Equilibrium Price|Equilibrium]] for more information on how this price balances the market. For now understand that the price results in a new setpoint.
 
-**Important to understand ** is that the Device Agent does **NOT overwrite the embedded control system** of the Device itself. We surely are not trying to destroy device! The embedded control systems knows best what the safety limits are of the Device...smart Devices will have an API that lets you externally set some setpoints. With the Freezer this could be to set the desired inner temperature and possibly the ramp speed.
+**Important to understand** is that the Device Agent does **NOT overwrite the embedded control system** of the Device itself. We surely are not trying to destroy device! The embedded control systems knows best what the safety limits are of the Device...smart Devices will have an API that lets you externally set some setpoints. With the Freezer this could be to set the desired inner temperature and possibly the ramp speed.
 
 So how do you determine the demand-price relationship of a Bid?!
 
