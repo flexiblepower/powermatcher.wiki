@@ -13,21 +13,20 @@ Bid is an abstract class that defines the basic functions we want to perform on 
 It does not yet define the coordinates of the bid curve! For this the abstract class can be implemented in two different ways: the ArrayBid and the PointBid.
 
 ##ArrayBid
-This immutable data object
+The ArrayBid extends "Bid" and is an immutable data object:
 
 `    private final double[] demandArray;`
 
-uses an array to store the Y coordinates of the bid curve where the X coordinates are assumed at a fixed interval (as defined by the MarketBasis). Figure 2 will help you understand:
-
-
-. This is used because it is easy to perform calculations with.
-
-A Bid is immutable.
+it uses an array to store the Y coordinates of the bid curve where the X coordinates are implicitly defined by a fixed interval (as defined by the MarketBasis). Figure 2 will help you understand:
 
 ![](ArrayBid.png)
 
+The advantage of defining a bidcurve as a demandArray is that it is very easy to add or subtract other bidcurve that are mapped to the same X-coordinates. This is also the reason that an AggregatedBid (after leaving concentrator) is always of the type ArrayBid.
+
+The disadvantage is that you will aways have a lot of 'datapoints' describing a bidcurve.
+
 ##PointBid
-This immutable data object represents a {@link Bid} with a {@link PricePoint} array to represent the bid curve. This is used by {@link Agent}s that have to create a {@link Bid}, because it is easier to create.
+This immutable data object represents a with a array to represent the bid curve. This is used by {@link Agent}s that have to create a {@link Bid}, because it is easier to create.
 
 #MarketBasis
 {@link MarketBasis} is an immutable data object specifying the settings for the market. This includes the price range, the commodity being exchanges, the currency being used and the number of price steps used in the demand arrays.
