@@ -22,6 +22,7 @@
          - [[Whitelist|Whitelist]]
          - [[AgentId Uniqueness|UniqueAgent]]
 - [[Tests PowerMatcher|Tests]]
+- [[FPAI & PM integration|FPAI_PM]]
 - [[Working with OSGI|OSGi]]
 - [[PM tutorial|PMTutorial]]
     - [[Setting up the IDE|SettingUpTheIDE]]
