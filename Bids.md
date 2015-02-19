@@ -30,9 +30,11 @@ In order to produce a certain amount of electricity (Watt) it needs a certain am
 
 `Euro(Watt) = gas.vol[m3] * gas.e[W/m3] * gas.price[euro/m3] * efficiency(Watt, Age)`
 
-Bids that represent generation of energy, produce ‘negative power’ and are therefore negative. Consumption Bids are represented by positive Bids. Please read [[Data Objects| https://github.com/flexiblepower/powermatcher/wiki/API-DataObjects]] section to understand how Bids and Prices are defined technically.
+Bids that represent generation of energy, produce ‘negative power’ and are therefore negative. Consumption Bids are represented by positive Bids. 
 
 ![Consumption and Production Bids!](BaseBid.png)
+
+Please read [[Data Objects| https://github.com/flexiblepower/powermatcher/wiki/API-DataObjects]] section to understand how Bids and Prices are defined technically.
 
 # Technical Implementation
 
