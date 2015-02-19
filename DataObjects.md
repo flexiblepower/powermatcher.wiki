@@ -53,6 +53,15 @@ The MarktBasis casts:
 * the currency
 * the number of price steps used in the demand arrays.
 
+```
+    private final String commodity;
+    private final String currency;
+    private final int priceSteps;
+    private final double minimumPrice;
+    private final double maximumPrice;
+
+```
+
 #Price: 
 
 The optimal  is the internal PowerMatcher price. This price is the set point that optimizes the entire cluster and was determined by the Auctioneer (see Optimization techniques). The price message flows through every branch and to every end node, the Device Agent. The device agent maps this price to his prior published bid curve (see [[Equilibrium Price|Equilibrium]]  and determines its consumption or production set point.
