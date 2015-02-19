@@ -9,19 +9,22 @@ Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/mast
 **Figure 1 - Inheritence**
 
 * The BaseAgent abstract class contains some ID-information like agentId, clusterId etc.
-* The BaseDeviceAgent defines the basic functionality of any Device Agent.
+* The BaseDeviceAgent defines the **basic functionality** of any Device Agent.
 * The Concentrator can **aggregate Bids** and forward a single Bid upwards as well as receive prices and send downwards.
+* The PeakShavingConcentrator extends the Concentrator but can also **impose limits** on the maximum amount of Power.
 * The Auctioneer defines the market, can **aggregate Bids** and determine the **Equilibrium Price**.
+* The ObjectiveAuctioneer extends the Auctioneer and can also receive **Objectives** from the ObjectiveAgent.
 * The ObjectiveAgent can send **Objectives**.
 
-* The PeakShavingConcentrator extends the Concentrator but can also **impose limits** on the maximum amount of Power.
-* The ObjectiveAuctioneer extends the Auctioneer and can also receive **Objectives** from the ObjectiveAgent.
 ----------------------------------
 
+The section [[Device Agent Bids|Bids]] explains the basic functionality of a Device Agent.
+
 The section [[Aggregation|Aggregation]] explains about the Bids and Bid Aggregation!!
+
+The section [[Peak Shaving|PeakShaving]] explains how the PowerMatcher can tackle grid congestion!
 
 The section [[Equilibrium Price|Equilibrium]] explains how the Auctioneer balances the market! 
 
 The section [[Cluster Objectives|Objective]] explains how the PowerMatcher can receive Objectives!
 
-The section [[Peak Shaving|PeakShaving]] explains how the PowerMatcher can tackle grid congestion!
