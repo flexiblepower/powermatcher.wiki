@@ -26,7 +26,7 @@ So how do you determine the demand-price relationship of a Bid?!
 
 Well, simply put, you can start by determining the **marginal cost** of the device. Take for example a Fuel Cell (forget heat ouput for the moment):
 
-In order to produce a certain amount of electricity (Watt) it needs a certain amount of m3 gas. You know the price and energy content of gas. At a certain power level it is running at a effiiency that might also degrade over time. So you get something like this:
+In order to produce a certain amount of electricity (Watt) it needs a certain amount of m3 gas. You know the price and energy content of gas. At a certain power level it is running at an efficiency that might also degrade over time. So you get something like this:
 
 `Euro(Watt) = gas.vol[m3] * gas.e[W/m3] * gas.price[euro/m3] * efficiency(Watt, Age)`
 
