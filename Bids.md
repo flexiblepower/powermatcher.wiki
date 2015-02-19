@@ -8,8 +8,22 @@ The device agent sends bids and receives prices from the PowerMatcher, by acting
 
 # Business Logic
 
-The business logic receives flexibility information and translates that to new Bids. Take for example a Bid of a Freezer:
+The business logic receives flexibility information from the smart Device and translates that to new Bids. Take for example a Bid of a Freezer that has heated up from 4 degrees Celcius to 8 degrees Celcius:
 
 ![](FreezerHeatUp.png)
 
-**Figure 2: Due to increased internal Temperature (4 - 8 Celcius) is willing to pay more**
+**Figure 2: Due to increased internal Temperature (4 -> 8 Celcius) is willing to pay more**
+
+Due to changed state of the sytem: the inner Temperature is too high; the device Agent is willing to pay more. When determining the desired Bid it can also take into account User Preferences; for instance "I never want the Freezer to get above >10 degrees Celcius"
+
+Vice versa the Device Agent receives prices from the market. See [[Equilibrium Price|Equilibrium]] for more information on how this price balances the market. For now understand that the price results in a new setpoint.
+
+**Important to understand ** is that the Device Agent does **NOT overwrite the embedded control system** of the Device itself. We surely are not trying to destroy device! The embedded control systems knows best what the safety limits are of the Device...smart Devices will have an API that lets you externally set some setpoints. With the Freezer this could be to set the desired inner temperature and possibly the ramp speed.
+
+So how do you determine the demand-price relationship of a Bid?!
+
+Well, simply put, you can start by determining the marginal cost of the Device. Take for example a Fuel Cell (forget heat ouput for the moment):
+
+In order to produce a certain amount of electricity (Watt) it needs a certain amount of m3 gas. You know the price of gas. At a certain power level it is running at a effiiency that might also degrade over time. So you get something like this:
+
+Euro(Watt) = gas.m3 * gas.euro * efficiency(Watt, Age)
