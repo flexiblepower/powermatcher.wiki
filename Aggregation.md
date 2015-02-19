@@ -3,7 +3,7 @@ Dear reader, this section might just be one of the most important concepts behin
 
 -------------------------
 
-# Bid Aggregation Concept
+# Bid Aggregation
 
 Bids are send higher up the hierarchy where they are received by the parent agent. 
 
