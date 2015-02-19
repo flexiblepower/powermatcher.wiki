@@ -37,12 +37,14 @@ After determining the Equilibrium price it is [[communicated down the PowerMatch
 
 Aggregation happens the same as discussed in the previous section.
 
-The Auctioneer calls `determinePrice()`"
+The Auctioneer calls `determinePrice()`
 
 ```
     protected Price determinePrice(Bid aggregatedBid) {
         return aggregatedBid.calculateIntersection(0);
-    }```
+    }
+
+```
 
 This again calls `calculateIntersection(0)`, this function resides in the object ArrayBid.
 
@@ -71,7 +73,9 @@ This again calls `calculateIntersection(0)`, this function resides in the object
         }
 
         return new PriceStep(marketBasis, priceStep).toPrice();
-    }```
+    }
+
+```
 
 The Price is then published to each connected Agent/Session:
 
@@ -91,7 +95,9 @@ The Price is then published to each connected Agent/Session:
                 LOGGER.debug("New price: {}, session {}", sessionPriceUpdate, session.getSessionId());
             }
         }
-    }```
+    }
+
+```
 
 # Other Demand Response Systems
 
