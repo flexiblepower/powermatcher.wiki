@@ -13,6 +13,7 @@ Bid is an abstract class that defines the basic functions we want to perform on 
 It does not yet define the coordinates of the bid curve! For this the abstract class can be implemented in two different ways: the ArrayBid and the PointBid.
 
 ##ArrayBid
+
 The ArrayBid extends "Bid" and is an immutable data object:
 
 `    private final double[] demandArray;`
@@ -44,6 +45,7 @@ The advantage of a PointBid is that it is very intuitive for a human being to de
 The disadvantage is that two PointBids are much harder to add or subtract from one another (this will require interpolation).
 
 #MarketBasis
+
 The MarketBasis is an immutable data object that defines the market. Every Agent's Bid or Price is based on the MarketBasis.
 
 The MarktBasis registers:
@@ -66,14 +68,19 @@ The MarktBasis registers:
 
 The Auctioneer determines the Equilibrium Price. This price is the set point that optimizes the entire cluster. The price message flows through every branch and down to every end node, the Device Agent. The device agent maps this price to his prior published bid curve (see [[Equilibrium Price|Equilibrium]]  and determines its consumption or production set point.
 
-Price is an immutable Data Object:
+Price is an immutable dataobject:
+
+`    private final double priceValue;`
 
 
 ##PricePoint
-PricePoint represents a Price and the demand that goes with it.
+
+A PricePoint represents the X,Y coordinate, a cornerpoint, on a bidcurve. See Figure 3, the PointBid. A PricePoint holds a demandvalue and pricevalue.
 
 ##PriceStep
-This immutable data object represents a priceStep and its {@link MarketBasis}. A priceStep is the index in the demand array. This is an integer and can be any value between 0 and marketbasis.priceSteps. The value 0 corresponds to the minimal price and marketbasis.priceStep - 1 corresponds to the the maximal price.
+
+This immutable data object represents a priceStep and its. A priceStep is the index in the demand array. This is an integer and can be any value between 0 and marketbasis.priceSteps. The value 0 corresponds to the minimal price and marketbasis.priceStep - 1 corresponds to the the maximal price.
 
 ##PriceUpdate
-This immutable data object links a {@link PriceUpdate} with a {@link Bid}, through its bidNumber. PriceUpdate are send between Agents and make sure a Price stays linked with a {@link Bid}
+
+This immutable data object links a  with a , through its bidNumber. PriceUpdate are send between Agents and make sure a Price stays linked with a 
