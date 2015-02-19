@@ -14,7 +14,7 @@ The business logic receives flexibility information from the smart Device and tr
 
 **Figure 2: Due to increased internal Temperature (4 -> 8 Celcius) is willing to pay more**
 
-Due to changed state of the sytem: the inner Temperature is too high; the device Agent is willing to pay more. When determining the desired Bid it can also take into account User Preferences; for instance "I never want the Freezer to get above >10 degrees Celcius"
+Due to changed state of the sytem: the inner temperature is too high; the device Agent is willing to pay more. When determining the desired Bid it can also take into account user preferences; for instance "I never want the Freezer to get above >10 degrees Celcius"
 
 Vice versa the Device Agent receives prices from the market. See [[Equilibrium Price|Equilibrium]] for more information on how this price balances the market. For now understand that the price results in a new setpoint.
 
@@ -34,7 +34,7 @@ Bids that represent generation of energy, produce ‘negative power’ and are t
 
 ![Consumption and Production Bids!](BaseBid.png)
 
-**Figure3: Consumption and Production Bids**
+**Figure 3: Consumption and Production Bids**
 
 Please read [[Data Objects| https://github.com/flexiblepower/powermatcher/wiki/API-DataObjects]] section to understand how Bids and Prices are defined technically.
 
