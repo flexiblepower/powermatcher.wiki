@@ -35,7 +35,63 @@ After determining the Equilibrium price it is [[communicated down the PowerMatch
 
 # Technical Implementation
 
-WORK IN PROGRESS
+Aggregation happens the same as discussed in the previous section.
+
+The Auctioneer calls `determinePrice()`"
+
+```
+    protected Price determinePrice(Bid aggregatedBid) {
+        return aggregatedBid.calculateIntersection(0);
+    }```
+
+This again calls `calculateIntersection(0)`, this function resides in the object ArrayBid.
+
+```
+    @Override
+    public Price calculateIntersection(final double targetDemand) {
+        int leftBound = 0;
+        int rightBound = demandArray.length - 1;
+        int middle = rightBound / 2;
+        while (leftBound < middle) {
+            if (demandArray[middle] > targetDemand) {
+                leftBound = middle;
+            } else {
+                rightBound = middle;
+            }
+            middle = (leftBound + rightBound) / 2;
+        }
+
+        rightBound = determineDropoff(targetDemand, rightBound);
+
+        int priceStep;
+        if (leftBound > 0 && rightBound < demandArray.length) {
+            priceStep = interpolate(targetDemand, leftBound, rightBound);
+        } else {
+            priceStep = determineCurve(targetDemand, leftBound, rightBound);
+        }
+
+        return new PriceStep(marketBasis, priceStep).toPrice();
+    }```
+
+The Price is then published to each connected Agent/Session:
+
+```
+    protected synchronized void publishNewPrice() {
+        Bid aggregatedBid = this.aggregatedBids.getAggregatedBid(this.marketBasis, false);
+        Price newPrice = determinePrice(aggregatedBid);
+
+        for (Session session : this.sessions) {
+            ArrayBid lastBid = this.aggregatedBids.getLastBid(session.getAgentId());
+            if (lastBid != null) {
+                Integer bidNumber = lastBid.getBidNumber();
+                PriceUpdate sessionPriceUpdate = new PriceUpdate(newPrice, bidNumber);
+                this.publishEvent(new OutgoingPriceUpdateEvent(session.getClusterId(), getAgentId(), session
+                        .getSessionId(), timeService.currentDate(), sessionPriceUpdate, Qualifier.MATCHER));
+                session.updatePrice(sessionPriceUpdate);
+                LOGGER.debug("New price: {}, session {}", sessionPriceUpdate, session.getSessionId());
+            }
+        }
+    }```
 
 # Other Demand Response Systems
 
