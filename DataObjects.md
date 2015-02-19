@@ -24,6 +24,7 @@ uses an array to store the Y coordinates of the bid curve where the X coordinate
 
 A Bid is immutable.
 
+![](ArrayBid.png)
 
 ##PointBid
 This immutable data object represents a {@link Bid} with a {@link PricePoint} array to represent the bid curve. This is used by {@link Agent}s that have to create a {@link Bid}, because it is easier to create.
