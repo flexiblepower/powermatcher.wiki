@@ -18,12 +18,12 @@ Due to changed state of the sytem: the inner Temperature is too high; the device
 
 Vice versa the Device Agent receives prices from the market. See [[Equilibrium Price|Equilibrium]] for more information on how this price balances the market. For now understand that the price results in a new setpoint.
 
-**Important to understand** is that the Device Agent does **NOT overwrite the embedded control system** of the Device itself. We surely are not trying to destroy device! The embedded control systems knows best what the safety limits are of the Device...smart Devices will have an API that lets you externally set some setpoints. With the Freezer this could be to set the desired inner temperature and possibly the ramp speed.
+**Important to understand** is that the Device Agent does **NOT overwrite the embedded control system** of the device itself. We surely are not trying to destroy device! The embedded control systems knows best what the safety limits are of the device...smart devices will have an API that lets you externally set some setpoints. With the Freezer this could be to set the desired inner temperature and possibly the ramp speed.
 
 So how do you determine the demand-price relationship of a Bid?!
 
-Well, simply put, you can start by determining the marginal cost of the Device. Take for example a Fuel Cell (forget heat ouput for the moment):
+Well, simply put, you can start by determining the marginal cost of the device. Take for example a Fuel Cell (forget heat ouput for the moment):
 
 In order to produce a certain amount of electricity (Watt) it needs a certain amount of m3 gas. You know the price of gas. At a certain power level it is running at a effiiency that might also degrade over time. So you get something like this:
 
-Euro(Watt) = gas.m3 * gas.euro * efficiency(Watt, Age)
+`Euro(Watt) = gas.m3 * gas.euro * efficiency(Watt, Age)`
