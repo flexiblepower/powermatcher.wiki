@@ -1,3 +1,3 @@
 WORK IN PROGRESS
 
-![](DeviceAgentControl)
+![](DeviceAgentControl.png)
