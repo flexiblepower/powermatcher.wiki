@@ -1,10 +1,12 @@
+In [[Device Agent Bids|Bids]] you've learned that new Bids often originate due to a change in the state of the Device. Bids in essence are events that ripple through the system. 
+
 # Events
 
 ***
 
 ![](publishPrice.png)
 
-**Figure 5 - Publish PriceUpdates and update Bids**
+**Figure 1 - Publish PriceUpdates and update Bids**
 
 The PowerMatcher is an event driven system. Lets look at how each agent generates events:
 
@@ -41,3 +43,5 @@ In an earlier version of the PowerMatcher we learned that oscillative behaviour 
 In the PowerMatcher we distinguish different data object; for instance the marketBasis, a pointBid or an arrayBid. The difference between the various data objects is covered in more detail in the [[Data Object|https://github.com/flexiblepower/powermatcher/wiki/DataObjects]] section. 
 
 ---------------------------------
+
+Please continue to [[Data Objects|DataObjects]] to learn how Bids and Prices are defined in the protocol.
