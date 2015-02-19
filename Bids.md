@@ -34,4 +34,11 @@ Bids that represent generation of energy, produce ‘negative power’ and are t
 
 ![Consumption and Production Bids!](BaseBid.png)
 
+# Technical Implementation
 
+For a detailed explanation and walkthrough on the technical implementation of a Device Agent the reader is referred to th tutorial section:
+[[Creation of a Device Agent|CreationOfDeviceAgent]]
+
+-------------------------
+
+Now that you know about the origin of Bids, learn how they are aggregated in [[Aggregation|Aggregation]]
