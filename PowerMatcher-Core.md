@@ -20,7 +20,7 @@ Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/mast
 
 The section [[Device Agent Bids|Bids]] explains the basic functionality of a Device Agent.
 
-The section [[Aggregation|Aggregation]] explains about the Bids and Bid Aggregation!!
+The section [[Aggregation|Aggregation]] explains about Bid Aggregation!!
 
 The section [[Peak Shaving|PeakShaving]] explains how the PowerMatcher can tackle grid congestion!
 
