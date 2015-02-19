@@ -48,7 +48,7 @@ The disadvantage is that two PointBids are much harder to add or subtract from o
 
 The MarketBasis is an immutable data object that defines the market. Every Agent's Bid or Price is based on the MarketBasis.
 
-The MarktBasis registers:
+The MarketBasis registers:
 
 * the price range
 * the commodity
@@ -66,7 +66,7 @@ The MarktBasis registers:
 
 #Price: 
 
-The Auctioneer determines the Equilibrium Price. This price is the set point that optimizes the entire cluster. The price message flows through every branch and down to every end node, the Device Agent. The device agent maps this price to his prior published bid curve (see [[Equilibrium Price|Equilibrium]]  and determines its consumption or production set point.
+The Auctioneer determines the Equilibrium Price. This price is the set point that optimizes the entire cluster. The price message flows through every branch and down to every end node, the Device Agent. The device agent maps this price to his prior published bid curve (see [[Equilibrium Price|Equilibrium]]) and determines its consumption or production set point.
 
 Price is an immutable dataobject:
 
@@ -79,8 +79,10 @@ A PricePoint represents the X,Y coordinate, a cornerpoint, on a bidcurve. See Fi
 
 ##PriceStep
 
-This immutable data object represents a priceStep and its. A priceStep is the index in the demand array. This is an integer and can be any value between 0 and marketbasis.priceSteps. The value 0 corresponds to the minimal price and marketbasis.priceStep - 1 corresponds to the the maximal price.
+A priceStep is the index of a `demandArray`. This is an integer and can be any value between 0 and marketbasis.priceSteps. The value 0 corresponds to the minimum price and marketbasis.priceStep - 1 corresponds to the the maximum price.
 
+A priceStep is an immutable data object.
+ 
 ##PriceUpdate
 
 This immutable data object links a  with a , through its bidNumber. PriceUpdate are send between Agents and make sure a Price stays linked with a 
