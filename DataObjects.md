@@ -21,14 +21,27 @@ it uses an array to store the Y coordinates of the bid curve where the X coordin
 
 ![](ArrayBid.png)
 
+**Figure 2: An ArrayBid**
+
 The advantage of defining a bidcurve as a demandArray is that it is very easy to add or subtract other bidcurve that are mapped to the same X-coordinates. This is also the reason that an AggregatedBid (after leaving concentrator) is always of the type ArrayBid.
 
 The disadvantage is that you will aways have a lot of 'datapoints' describing a bidcurve.
 
 ##PointBid
-This immutable data object represents a with a array to represent the bid curve. This is used by {@link Agent}s that have to create a {@link Bid}, because it is easier to create.
+
+The PointBid extends "Bid" and is an immutable data object:
+
+`        private final SortedSet<PricePoint> pricePoints;`
+
+it stores a set of pricePoints (see further on in this section) instead of a demandArray. Each pricePoint is a X-Y coordinate pair and describes a cornerpoint of the bidcurve. There is no need to define the cornerpoint that lies on X = 0 and X = endofMarktBasis; PowerMatcher will draw implicit horizontal lines that connect the first and the last pricePoint to the extremes of the MarketBasis.
 
 ![](PointBid.png)
+
+**Figure 3: A PointBid**
+
+The advantage of a PointBid is that it is very intuitive for a human being to describe a bidcurve in comparison to a demandArray (where you might have to enter 1000 datapoints). Therefore it is most likely that Device Agents will generate Bids in the form of PointBids where the cornerpoints are the result of the Business Logic that was implemented by a human.  
+
+The disadvantage is that two PointBids are much harder to add or subtract from one another (this will require interpolation).
 
 #MarketBasis
 {@link MarketBasis} is an immutable data object specifying the settings for the market. This includes the price range, the commodity being exchanges, the currency being used and the number of price steps used in the demand arrays.
