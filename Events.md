@@ -4,11 +4,11 @@ In [[Device Agent Bids|Bids]] you've learned that new Bids often originate due t
 
 ***
 
+The PowerMatcher is an event driven system. Lets look at how each agent generates events:
+
 ![](publishPrice.png)
 
 **Figure 1 - Publish PriceUpdates and update Bids**
-
-The PowerMatcher is an event driven system. Lets look at how each agent generates events:
 
 ## The Device Agent
 A Device Agent can choose to update his bid at any point in time depending on the state of the device. For example if the Freezer just heated up because somebody opened it; it will send out a new bid asking for more energy. To get a new bid from a Device Agent to the receiving Agent we have to go through several call functions (since we are passing through multiple abstractions):
