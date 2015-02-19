@@ -22,7 +22,7 @@ Vice versa the Device Agent receives prices from the market. See [[Equilibrium P
 
 So how do you determine the demand-price relationship of a Bid?!
 
-Well, simply put, you can start by determining the marginal cost of the device. Take for example a Fuel Cell (forget heat ouput for the moment):
+Well, simply put, you can start by determining the **marginal cost** of the device. Take for example a Fuel Cell (forget heat ouput for the moment):
 
 In order to produce a certain amount of electricity (Watt) it needs a certain amount of m3 gas. You know the price of gas. At a certain power level it is running at a effiiency that might also degrade over time. So you get something like this:
 
