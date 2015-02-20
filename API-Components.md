@@ -19,15 +19,22 @@ This section gives an overview and to the point explanation of all the API compo
 **WhitelistableMatcherEndpoint:**
 defines the interface with the basic functionality needed for a whitelist in a Concentrator. The Whitelist will be used to decide if a new AgentEndpoint is allowed to setup a Session with the MatcherEndpoint instance.
 
+--------------------------
+
 ### [[Package: net.powermacther.api.connectivity|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/connectivity]]
 
 **AgentEndpointProxy:** defines the interface and contains all basic methods needed to enable remote communication between an AgentEndpoint and a remote MatcherEndpoint through a MatcherEndpointProxy. The means of communication is up to the implementing class.
 
 **MatcherEndpointProxy:** defines the interface and contains all basic methods needed to enable remote communication between a MatcherEndpointProxy and a remote AgentEndpoint through an AgentEndpointProxy. The means of communication is up to the implementing class.
 
----------------------------------------------------
+--------------------------------
 
-### Package: net.powermatcher.api.monitoring
+### [[Package: net.powermatcher.api.data|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/data]]
+
+
+-------------------
+
+### [[Package: net.powermatcher.api.monitoring|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/monitoring]]
 
 **ObservableAgent:** defines the interface with the basic functionality needed to be able to be observed by an AgentObserver.
 
@@ -35,7 +42,7 @@ defines the interface with the basic functionality needed for a whitelist in a C
 
 **Qualifier:** enum that contains the possible qualifiers of an AgentEvent.
 
-### Package: net.powermatcher.api.monitoring.events
+#### Package: net.powermatcher.api.monitoring.events
 
 **AgentEvent:** This immutable abstract data object defines the basis for an event. AgentEvent is an event worthy of notifying other object of. Classes that have implemented the ObservableAgent interface and can send an AgentEvent to every AgentObserver that observes this class.
 
