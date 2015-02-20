@@ -17,5 +17,5 @@ An Auctioneer will always implement a MatcherEndpoint, the Concentrator will imp
 
 ----------------------------
 
-Agents don't communicate directly but through [[Sessions|Session]]
+Agents don't communicate directly but through [[Sessions|Session]].
 
