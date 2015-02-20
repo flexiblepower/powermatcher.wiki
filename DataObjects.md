@@ -85,7 +85,7 @@ PriceUpdates are the Objects or messages send between Agents and make sure a Pri
 
 #PricePoint
 
-A PricePoint represents the X,Y coordinate, a cornerpoint, on a bidcurve. See Figure 3, the PointBid. A PricePoint holds a demandvalue and pricevalue.
+A PricePoint represents the X,Y coordinate, a cornerpoint, on a bidcurve. See Figure 3, the PointBid. A PricePoint holds a demandvalue and  a Price Object.
 
 ```
     private final Price price;
