@@ -1,3 +1,5 @@
+This repo will house all extension bundles to the PowerMatcher Core. In other words, the Core can also function without the extensions.
+
 EXTENSIONS 
 -----------------------
 
