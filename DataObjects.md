@@ -72,17 +72,43 @@ Price is an immutable dataobject:
 
 `    private final double priceValue;`
 
+##PriceUpdate
 
-##PricePoint
+PriceUpdate is an immutable data object that stores a Price coupled with its bidNumber.
+
+```
+    private final Price price;
+    private final int bidNumber;
+```
+
+PriceUpdates are the Objects or messages send between Agents and make sure a Price stays linked with a bidNumber. A Price and bidNumber are coupled to solve oscillation behaviour of a cluster, read more in [[Oscillation|Oscillation]] to uderstand the workings.
+
+#PricePoint
 
 A PricePoint represents the X,Y coordinate, a cornerpoint, on a bidcurve. See Figure 3, the PointBid. A PricePoint holds a demandvalue and pricevalue.
 
-##PriceStep
+```
+    private final Price price;
+    private final double demand;
 
-A priceStep is the index of a `demandArray`. This is an integer and can be any value between 0 and marketbasis.priceSteps. The value 0 corresponds to the minimum price and marketbasis.priceStep - 1 corresponds to the the maximum price.
+```
+
+#PriceStep
+
+A priceStep is the index of a `demandArray`. This is an integer and can be any value between 0 and marketbasis.priceSteps.
 
 A priceStep is an immutable data object.
- 
-##PriceUpdate
 
-This immutable data object links a  with a , through its bidNumber. PriceUpdate are send between Agents and make sure a Price stays linked with a 
+`    private final int priceStep;`
+
+The value 0 corresponds to the minimum price and marketbasis.priceStep - 1 corresponds to the the maximum price.
+The function toPrice() returns the Price that the PriceStep belongs to:
+
+```  
+
+    public Price toPrice() {
+        return new Price(marketBasis, marketBasis.getMinimumPrice() + priceStep * marketBasis.getPriceIncrement());
+    }
+
+```
+ 
