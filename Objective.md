@@ -10,7 +10,7 @@ This is just one example for using the Objective Agent.
 
 ![](objective_agent.png)
 
-**Figure 6 - Objective agent**
+**Figure 1 - Objective agent**
 
 The PowerMatcher core contains a special agent called the ObjectiveAgent. In addition the PowerMatcher core contains a class [[ObjectiveAuctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/ObjectiveAuctioneer.java]]. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
 
@@ -26,4 +26,4 @@ The ObjectiveAuctioneer has the same purpose as the normal Auctioneer: to receiv
 
 ![](seq_diagram_objective_agent.png)
 
-**Figure 1 - Sequence diagram for the Objective agent**
+**Figure 2 - Sequence diagram for the Objective agent**
