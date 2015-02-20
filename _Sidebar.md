@@ -17,6 +17,7 @@
          - [[Data Objects|DataObjects]] 
          - [[API Components Overview|API-Components]]    
     - [[Extension Components|ExtensionComponents]]
+         - [[Websockets|Websockets]]
     - [[Extra Features|Features]]
          - [[Oscillation|Oscillation]]
          - [[Whitelist|Whitelist]]
