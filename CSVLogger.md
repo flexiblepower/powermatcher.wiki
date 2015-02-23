@@ -1,6 +1,6 @@
 #Overview
 
-The `CSVLogger` is an `AgentEventLogger` that logs to a comma seperated file. A CSV Logger will log a specified `AgentEvent` for one or more `ObservableAgents`. At a set interval, the data will be writter to a csv file.
+The `CSVLogger` is an `AgentEventLogger` that logs to a comma seperated file. A CSV Logger will log a specified `AgentEvent` for one or more `ObservableAgents`. At a set interval, the data will be written to a CSV file.
 
 This section will explain how to start the CSV logger and how you can configure and use it. 
 
@@ -16,7 +16,7 @@ Create a concentrator with `freezer` in its whitelist. This means only agents wi
 
 ## Creating a new CSV Logger
 
-We will create a CSVLogger that will log all WhiteList Events in the cluster. The file will be places in `C:/powermatcher/logs` and the filename will be `whiteList_log_*today*.csv`
+We will create a CSVLogger that will log all WhiteList Events in the cluster. The file will be placed in `C:/powermatcher/logs` and the filename will be `whiteList_log_*today*.csv`
 
 Click on the + button at the end of the `CSVLogger config` line to create a new `CSVLogger` and add the following values.
 
