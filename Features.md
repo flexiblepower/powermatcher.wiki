@@ -6,5 +6,5 @@ Continue reading about [[Oscillation|Oscillation]]
 
 Or [[Whitelisting|Whitelist]]
 
-Or [[Agent Uniqueness|UniqueAgent]
+Or [[Agent Uniqueness|UniqueAgent]]
 
