@@ -13,6 +13,7 @@ This package contains the main packages which enable the Powermatcher to communi
 The following diagram provides a overview of a possible use case.
 
 ![websockets.jpg](websockets.jpg)
+**Figure 1: Remote communication using websockets**
 
 Remote communication is hidden for normal agents like a Concentrator, because the MatcherEndpointProxy and AgentEndpointProxy behave like a normal Agent. They have an AgentId and a DesiredParentId (in case of a MatcherEndpoint). The proxy agents add additional logic to handle the remote communication.
 
