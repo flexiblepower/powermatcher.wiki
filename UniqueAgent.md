@@ -5,6 +5,7 @@ In a PowerMatcher cluster, it is not allowed to add an agent with an agentId whi
 # AgentId Uniqueness
 
 ![UniqueAgentId](UniquenessAgents.png)
+**Figure 1: Agent Uniqueness**
 
 When an agent wants to connect to the cluster, the sessionManager will check the uniqueness of the agentId.
 If there is no agentId connected to the cluster with the same agentId, the connection will be made successfully. 
