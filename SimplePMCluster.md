@@ -33,7 +33,7 @@ In this example, we will be using the `Auctioneer`, `Concentrator`, `PVPanel` an
 
 ## Configuring powermatcher
 
-In the menu, select OSGi -> configuration to open the configuration manager. Here, we will create an `Auctioneer`, a `Concentrator` and a `PVPanel` instance. The SessionManager will link them all together for us. This is explained in the [PM Overview](../PMOverview#sessions) section.
+In the menu, select OSGi -> configuration to open the configuration manager. Here, we will create an `Auctioneer`, a `Concentrator` and a `PVPanel` instance. The SessionManager will link them all together for us. This is explained in the [Sessions](Session) section.
 
 ![Felix configuration manager](felix_config_mgr.png)
 
