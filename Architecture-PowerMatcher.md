@@ -32,7 +32,7 @@ This agent is different since it also connects to the Auctioneer:
 
 ## The Auctioneer Agent
 
-The Auctioneer always stands on top of the hierarchy and aggregates all bids received from "child" Agents. The Auctioneer **determines the equilibrium** of the cluster and returns the price to each Agent....this market price will be the incentive for devices to start producing or consuming....more...or...less! The price will balance the system so this is different for every device.
+The Auctioneer always stands on top of the hierarchy and aggregates all bids received from "child" Agents. The Auctioneer **determines the equilibrium** of the cluster and returns the price to each Agent....this market price will be the incentive for devices to start producing or consuming....more...or...less! The price will balance the system so the consumption or production level will be different for every device.
 
 ## The Concentrator Agent
 
