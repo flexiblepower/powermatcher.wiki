@@ -28,7 +28,7 @@ Well, simply put, you can start by determining the **marginal cost** of the devi
 
 In order to produce a certain amount of electricity (Watt) it needs a certain amount of m3 gas. You know the price and energy content of gas. At a certain power level it is running at an efficiency that might also degrade over time. So you get something like this:
 
-`Marginal Cost (Watt)[Euro/kWh] = gas.vol[m3] * gas.price[euro/m3] / gas.e[MJ/m3] * 3.6 [MJ/kWh] * efficiency(Watt, Age)`
+`Marginal Cost (Watt)[Euro/kWh] = (gas.vol[m3] * gas.price[euro/m3] / gas.e[MJ/m3]) * 3.6 [MJ/kWh] * efficiency(Watt, Age)`
 
 () = function off
 
