@@ -2,7 +2,7 @@ This section describes some extra features that were implemented in the Code tha
 
 ----------------------
 
-Continue reading about the [[Visualizer|Visualizer]]
+Continue reading about the [[Visualizer|ClusterVisualizer]]
 
 Or [[Oscillation|Oscillation]]
 
