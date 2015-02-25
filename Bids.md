@@ -31,6 +31,7 @@ In order to produce a certain amount of electricity (Watt) it needs a certain am
 `Marginal Cost (Watt)[Euro/kWh] = gas.vol[m3] * gas.price[euro/m3] / gas.e[MJ/m3] * 3.6 [MJ/kWh] * efficiency(Watt, Age)`
 
 () = function off
+
 [] = units
 
 Bids that represent generation of energy, produce ‘negative power’ and are therefore negative. Consumption Bids are represented by positive Bids. 
