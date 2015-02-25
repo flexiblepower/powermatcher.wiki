@@ -19,7 +19,7 @@
     - [[Extension Components|ExtensionComponents]]
          - [[Websockets|Websockets]]
     - [[Extra Features|Features]]
-         - [[Visualize Cluster|Visualizer]]
+         - [[Visualize Cluster|ClusterVisualizer]]
          - [[Oscillation|Oscillation]]
          - [[Whitelist|Whitelist]]
          - [[AgentId Uniqueness|UniqueAgent]]
