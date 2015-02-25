@@ -1,6 +1,6 @@
 ##Overview
 
-In the [Simple PM Cluster](../SimplePMCluster) section, we created a cluster using the Felix Configuration Admin. There was hardly any visual feedback, apart from the eclipse console output that told us the Agents were activated and that sessions had started. 
+In the previous PowerMatcher implementation there was hardly any visual feedback, apart from the eclipse console output that told us the Agents were activated and that sessions had started. 
 The Visualizer is a graphical shell on top of the Configuration Admin, with the addition of session visualization. You can use the visualizer and the Configuration Admin at the same time. Agents added in the Configuration Admin will be shown in the visualizer after a page refresh and visa versa. 
 
 ![visualisation_cluster_highlight_endpoint.png](visualisation_cluster_highlight_endpoint.png)
