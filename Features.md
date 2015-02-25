@@ -2,7 +2,9 @@ This section describes some extra features that were implemented in the Code tha
 
 ----------------------
 
-Continue reading about [[Oscillation|Oscillation]]
+Continue reading about the [[Visualizer|Visualizer]]
+
+Or [[Oscillation|Oscillation]]
 
 Or [[Whitelisting|Whitelist]]
 
