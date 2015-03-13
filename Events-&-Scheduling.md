@@ -38,7 +38,7 @@ The [[Freezer example|https://github.com/flexiblepower/powermatcher/blob/master/
         }
 ```
 
-This will call the function `publishBid()` in the BaseAgentEndpoint:
+This will call the function `publishBid()` in the [[BaseAgentEndpoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseAgentEndpoint.java]]:
 
 ```
     protected final BidUpdate publishBid(Bid newBid) {
@@ -65,7 +65,7 @@ This will call the function `publishBid()` in the BaseAgentEndpoint:
     }
 ```
 
-This BidUpdate will be received at the BaseMatcherEndpoint; and this is where it start to get **important**:
+This BidUpdate will be received at the BaseMatcherEndpoint in `handleBidUpdate()`; and this is where it start to get **important**:
 
 ```
     @Override
@@ -106,9 +106,12 @@ This BidUpdate will be received at the BaseMatcherEndpoint; and this is where it
     }
 ```
 
-You can see that the function `handleBidUpdate()` creates a new runnable `bidUpdateCommand', this bidUpdateCommand is executed immediately IF the receiving agent is no longer in its **CoolDown** period. When a new bidUpdate arrives while being in the cooldown period it will **schedule** a new Event for when the cooldown period finishes; this is exactly equal to the waittime `context.schedule(bidUpdateCommand, Measure.valueOf(waitTime, SI.MILLI(SI.SECOND)));`
+You can see that the function `handleBidUpdate()` creates a new runnable `bidUpdateCommand`, this bidUpdateCommand is executed immediately IF the receiving agent is no longer in its **CoolDown** period. When a new bidUpdate arrives while being in the cooldown period it will **schedule** a new Event for when the cooldown period finishes; this is exactly equal to the waittime: 
 
-The bidUpdateCommand kicks of a `perfomUpdate()` which can vary depending on the type of Agent. For a Concentrator it will mean that it will aggregate its Bids and it will publish a new BidUpdate; the Auctioneer, however, will aggregate its Bids and publish a new PriceUpdate
+`context.schedule(bidUpdateCommand, Measure.valueOf(waitTime, SI.MILLI(SI.SECOND)));`
+
+The bidUpdateCommand kicks of a `perfomUpdate()` which can vary depending on the type of Agent. For a Concentrator it will mean that it will aggregate its Bids and it will publish a new BidUpdate; the Auctioneer, however, will aggregate its Bids and publish a new PriceUpdate:
+
 ```
     private final Runnable bidUpdateCommand = new Runnable() {
         @Override
