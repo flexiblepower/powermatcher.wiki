@@ -14,14 +14,6 @@ This section gives an overview and to the point explanation of all the API compo
 
 **Session:** Defines the interface for a link between an AgentEndpoint with a MatcherEndpoint in a Powermatcher cluster.
 
---------------------------
-
-### [[Package: net.powermacther.api.connectivity|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/connectivity]]
-
-**AgentEndpointProxy:** Defines the interface and contains all basic methods needed to enable remote communication between an AgentEndpoint and a remote MatcherEndpoint through a MatcherEndpointProxy. The means of communication is up to the implementing class.
-
-**MatcherEndpointProxy:** Defines the interface and contains all basic methods needed to enable remote communication between a MatcherEndpointProxy and a remote AgentEndpoint through an AgentEndpointProxy. The means of communication is up to the implementing class.
-
 --------------------------------
 
 ### [[Package: net.powermatcher.api.data|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/data]]
