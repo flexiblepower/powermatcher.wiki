@@ -46,7 +46,7 @@ When an Event is scheduled by the Runnable and executes `performUpdate()` (see b
         };
     };
 ```
-By comparing the Measured Power Demand at the actual real world Transformer with the Power Demanded by the Concentrator's Device Agents we first determine the difference: `getUncontrolledFlow()` returns the difference between this measured Power at the Transformer and the supposed Power Demand in the virtual world. This difference with the real world measurement is added to the bid in `bid.transpose()`. Consequently, in `clip()' the Bid is clipped according to `floor` and `ceiling` values.  
+By comparing the Measured Power Demand at the actual real world Transformer with the Power Demanded by the Concentrator's Device Agents we first determine the difference: `getUncontrolledFlow()` returns the difference between this measured Power at the Transformer and the supposed Power Demand in the virtual world. This difference with the real world measurement is added to the bid in `bid.transpose()`. Consequently, in `clip()` the Bid is clipped according to `floor` and `ceiling` values.  
 
 ```
     @Override
