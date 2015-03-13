@@ -34,7 +34,7 @@ In the Config Admin you can set the static `floor` and `ceiling` of the PeakShav
     protected double ceiling = Double.MAX_VALUE;
 ```
 
-When an Event is scheduled by the Runnable and executes `performUpdate()` (see below), it wil first call `transformBid()` before sending the BidUpdate. 
+When an Event is scheduled by the Runnable and executes `performUpdate()` (see below), it wil first call `transformBid()` before publishing the BidUpdate. 
 
 ```
     private final BaseMatcherEndpoint matcherPart = new BaseMatcherEndpoint() {
