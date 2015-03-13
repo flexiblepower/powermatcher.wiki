@@ -46,7 +46,7 @@ When an Event is scheduled by the Runnable and executes `performUpdate()` (see b
         };
     };
 ```
-In `transformBid()` the Bid is `clipped()' at the `floor` and `ceiling`.
+In `transformBid()` the Bid is `clipped()` at the `floor` and `ceiling`.
 
 ```
     @Override
