@@ -24,12 +24,44 @@ Instead, the PeakShavingConcentrator takes the Equilibrium Price, finds the **Ne
 
 # Technical Implementation
 
-In the Config Admin you can set the static floor and ceiling of the [[PeakShaving Concentrator|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.peakshaving/src/net/powermatcher/peakshaving/PeakShavingConcentrator.java:
+In the Config Admin you can set the static `floor` and `ceiling` of the [[PeakShaving Concentrator|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.peakshaving/src/net/powermatcher/peakshaving/PeakShavingConcentrator.java]]:
 
 ```
     protected double floor = -Double.MAX_VALUE;
 
     protected double ceiling = Double.MAX_VALUE;
+```
+
+When an Event is scheduled by the Runnable and executes `performUpdate()` (see below), it wil first call `transformBid()` before sending the BidUpdate. 
+
+```
+    private final BaseMatcherEndpoint matcherPart = new BaseMatcherEndpoint() {
+        @Override
+        protected void performUpdate(AggregatedBid aggregatedBid) {
+            Bid bid = transformBid(aggregatedBid);
+            BidUpdate bidUpdate = publishBid(bid);
+            saveBid(aggregatedBid, bidUpdate);
+        };
+    };
+```
+In `transformBid()` the Bid is `clipped()' at the `floor` and `ceiling`.
+
+```
+    @Override
+    protected Bid transformBid(Bid aggregatedBid) {
+        ArrayBid bid = aggregatedBid.toArrayBid();
+        double uncontrolledFlow = getUncontrolledFlow();
+
+        if (!Double.isNaN(uncontrolledFlow)) {
+            bid = bid.transpose(uncontrolledFlow);
+        }
+        bid = clip(bid);
+        if (!Double.isNaN(uncontrolledFlow)) {
+            bid = bid.transpose(-uncontrolledFlow);
+        }
+
+        return bid;
+    }
 ```
 * The PeakShavingConcentrator informs an external service of the Aggregated Bid so it can determine its required action (adjust Floor and Ceiling parameters).
 * The PeakShavingConcentrator will receive price updates from the Auctioneer
