@@ -2,7 +2,7 @@ Prices and Bids are clean Objects; however when they are sent to another Agent t
 
 ##PriceUpdate
 
-[[PriceUpdate|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.api/src/net/powermatcher/api/messages/PriceUpdate.java]] is an immutable data object that stores a Price coupled with its bidNumber.
+[[PriceUpdate|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.api/src/net/powermatcher/api/messages/PriceUpdate.java]] is an immutable data object that stores a Price coupled with its bidNumber. See [[Oscillation|Oscillation]] for more information on how this works.
 
 ```
     private final Price price;
