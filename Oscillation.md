@@ -47,3 +47,4 @@ Device Agent 1 has send out his last bid with bidNr 8. Device Agent 2's latest b
 
 The Device Agents have now received valuable new information. It is up to the designer of the Device Agent to implement the right logic. A simple implementation would "ignore" the price that has not processed its latest bid and wait for a new priceupdate. If not it could mean that your device turns on but, is turned off again two minutes later; this is probably undesired behaviour.
 
+IMPORTANT: It is still possible that a Device Agent will never receive a priceUpdate in time for his new bidUpdate. This happens when the updateInterval of the Device AGent is much faster than the **Cooldown period** of (multiple) Concentrator(s). That is why we advice the developer of a deviceAgent to adopt a bidUpdate interval which is at least >> 5*cooldown time! 
