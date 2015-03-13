@@ -40,7 +40,7 @@ public class BidCache {
 ```
 Where the Map keeps track of the latest BidUpdates and always represents the latest State. AggregatedBid is the latest reflection of all BidUpdates aggregated into a single aggregated bid that was sent up the hierarchy.
 
-Once a newBid arrives, it is updated in the BidCache Map:
+Once a BidUpdate arrives, it is updated in the BidCache Map:
 
 ```
     public void updateAgentBid(String agentId, BidUpdate bid) {
