@@ -1,6 +1,6 @@
 In [[Device Agent Bids|Bids]] you've learned that new Bids often originate due to a change in the state of the Device. Bids in essence are events that ripple through the system. 
 
-# A hybrid system
+# A hybrid System
 
 ***
 
