@@ -14,11 +14,6 @@ This section gives an overview and to the point explanation of all the API compo
 
 **Session:** Defines the interface for a link between an AgentEndpoint with a MatcherEndpoint in a Powermatcher cluster.
 
-**TimeService:** Defines the interface with the basic functionality needed to obtain the current time. The current time could be the actual time, or it could be the simulated time that is advancing at different a rate or stepwise.
-
-**WhitelistableMatcherEndpoint:**
-Defines the interface with the basic functionality needed for a whitelist in a Concentrator. The Whitelist will be used to decide if a new AgentEndpoint is allowed to setup a Session with the MatcherEndpoint instance.
-
 --------------------------
 
 ### [[Package: net.powermacther.api.connectivity|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/connectivity]]
