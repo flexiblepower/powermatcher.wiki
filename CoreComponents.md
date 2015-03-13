@@ -4,19 +4,14 @@ This section gives an overview and to the point explanation of all the Core comp
 
 ### Package: [[net.powermatcher.core|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core]]
 
-**BidCache:**
-The BidCache keeps track of all bids that make up an aggregated bid, bids can be added and removed explicitly, or removed implicitly after a Bid has expired. The contents of the BidCache are constantly changing with bids added and removed through time.The Bid cache is fully thread-safe and the calculation of the aggregated bid is optimized. 
 
-**BidCacheElement:**
-A BidCacheElement instance consists of a Bid object associated with a time stamp to record the age of the Bid object.
-
-**BidCacheSnapshot:**
-Is a snapshot of the contents of the BidCache at a moment in time; it registers a map of ID's of Bids in relation to the ID of the Agent it belongs to. (so not an entire copy of the BidCache is stored)
 
 **BaseAgent:**
 Base implementation of an Agent. It provides basic functionality required in each Agent. Implements the ObservableAgent interface to make sure the instance can send AgentEvents to AgentObservers.
 
-**BaseDeviceAgent:** defines the basic functionality of any Device Agent.
+**BaseAgentEndpoint:** generic functionality of any Agent that implements a MatcherEndpoint interface to handle BidUpdate and PriceUpdate messages.
+
+**BaseMatcherEndpoint:** generic functionality of any Agent that implements a MatcherEndpoint interface to handle incoming BidUpdates and outgoing PriceUpdate messages.
 
 --------------------------
 
@@ -40,6 +35,16 @@ The ObjectiveAuctioneer extends the normal Auctioneer and can now receive bids f
 See [[previous section|PowerMatcher-core]] for a detailed description of the bid aggregation process.
 
 ---------------------------
+
+### Package: [[net.powermatcher.core.bidcache|https://github.com/flexiblepower/powermatcher/tree/development/net.powermatcher.core/src/net/powermatcher/core/bidcache]]
+
+**BidCache:**
+The BidCache keeps track of all bids that make up an aggregated bid, bids can be added and removed explicitly. The contents of the BidCache are constantly changing with bids added and removed through time.The Bid cache is fully thread-safe. 
+
+**AggregatedBid:**
+The AggregatedBid is the latest reflection of all BidUpdates aggregated into a single aggregated bid. The AggregatedBid extends the DataObject ArrayBid, see [[Data Objects|DataObjects]]. The extension of ArrayBid means that an aggregatedBid also keeps a list of Bids that were included in that aggregatedBid. 
+
+----------------------------
 
 ### [[Package:net.powermatcher.core.concentrator|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.core/src/net/powermatcher/core/concentrator]]
 
