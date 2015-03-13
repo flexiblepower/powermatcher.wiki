@@ -20,9 +20,9 @@ In order to make the functionality of the Auctioneer and Concentrator as clean a
 The class that handles all messages that go through the MatcherEndpoint we have called the [[BaseMatcherEndpoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseMatcherEndpoint.java]]
 
 * This class handles connection and disconnection of a [[Session|Session]] 
-* This class makes sure that when an Agent calls publishPrice() it is distributed to every child agent
-* This class makes sure that when a new BidUpdate arrives in handleBidUpdate()  it is updated in the BidCache
-* This class makes sure that a new BidUpdate results in a new aggregatedBid unless the Agent is still in the cooldown period: see [[Event Based vs. Scheduling|EventBased]]
+* This class makes sure that when an Agent calls `publishPrice()` it is distributed to every child agent
+* This class makes sure that when a new BidUpdate arrives in `handleBidUpdate()` it is updated in the `BidCache`
+* This class makes sure that a new BidUpdate results in a new AggregatedBid unless the Agent is still in the cooldown period: see [[Events & Scheduling|Events & Scheduling]]
  
 The class that handles all messages that go through the AgentEndpoint we have called the [[BaseAgentEndpoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseAgentEndpoint.java]]
 
