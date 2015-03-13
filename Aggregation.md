@@ -55,7 +55,7 @@ Once a BidUpdate arrives, it is updated in the BidCache Map:
     }
 ```
 
-At some point in time, due to a new event or scheduling( see [[Event Based vs Scheduling|EventBased]]), an Agent is activated to a aggregate it's latest Bids in the Bidcache. This `bidCache.aggregate' is activated in the [[BaseMatcherEndpoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseMatcherEndpoint.java]].
+At some point in time, due to a new event or scheduling( see [[Event Based vs Scheduling|EventBased]]), an Agent is activated to a aggregate it's latest Bids in the Bidcache. This `bidCache.aggregate()` is activated in the [[BaseMatcherEndpoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseMatcherEndpoint.java]].
 
 ```
    private final Runnable bidUpdateCommand = new Runnable() {
@@ -66,7 +66,7 @@ At some point in time, due to a new event or scheduling( see [[Event Based vs Sc
                     performUpdate(bidCache.aggregate());
 ```
 
-The `aggregate` function in bidCache looks as follows;  
+The `aggregate()` function in bidCache looks as follows;  
 
 
 ```
