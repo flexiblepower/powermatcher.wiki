@@ -24,6 +24,8 @@ Instead, the PeakShavingConcentrator takes the Equilibrium Price, finds the **Ne
 
 # Technical Implementation
 
+The PeakShaving Concentrator extends Concentrator.
+
 In the Config Admin you can set the static `floor` and `ceiling` of the [[PeakShaving Concentrator|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.peakshaving/src/net/powermatcher/peakshaving/PeakShavingConcentrator.java]]:
 
 ```
