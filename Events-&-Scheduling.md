@@ -12,6 +12,8 @@ The other extreme, a full scheduling system is a system where agents dont react 
 
 That's why we have created a hybrid system; a system that is normally a event driven system, but when a particular agent starts to get really busy it will naturally start to schedule by itself. 
 
+----------------------
+
 Lets look at how each agent generates events:
 
 ![](publishPrice.png)
@@ -21,29 +23,110 @@ Lets look at how each agent generates events:
 ## The Device Agent
 A Device Agent can choose to update his bid at any point in time depending on the state of the device. For example if the Freezer just heated up because somebody opened it; it will send out a new bid asking for more energy. To get a new bid from a Device Agent to the receiving Agent we have to go through several call functions (since we are passing through multiple abstractions):
 
-* The Device Agent will call the function [[doBidUpdate()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.examples/src/net/powermatcher/examples/Freezer.java#L91]] (hyperlink opens an example Device Agent: the Freezer) because the state of the system changed..."The Freezer is too warm" , 
-* this function calls the more general function [[publishBid()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java#L58]] in the abstract class [[BaseDeviceAgent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]]. This abstract outlines the basic functions needed for a Device Agent (see [[Create a Device Agent|https://github.com/flexiblepower/powermatcher/wiki/CreationOfDeviceAgent]] for a more in depth tutorial). 
-* The abstract function publishBid() in turn calls the Session: [[session.updateBid()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java#L125]] 
-* which in turn calls [[updateBid()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java#L216]] at the MatcherEndPoint that delivers the new Bid to the Concentrator. 
+The [[Freezer example|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.examples/src/net/powermatcher/examples/Freezer.java]]  will initiate a `doBidUpdate()`:
 
-Concurrently Bids from multiple Device Agents flow upward to the concentrators as seperate events. 
+```
+    void doBidUpdate() {
+        if (isInitialized()) {
+            double demand = minimumDemand + (maximumDemand - minimumDemand)
+                            * generator.nextDouble();
 
-## The Concentrator
-At the moment [[Concentrators|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java]] are **scheduled** to aggregate and forward a new aggregated bid at set time intervals. Sending the bid upward in the hierarchy follows an almost similar process as described above:
- 
- *  doBidUpdate() -> **[[getAggregatedBid|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java#L287]]** -> session.updateBid() -> updateBid(). 
+            publishBid(new PointBid.Builder(getMarketBasis()).add(getMarketBasis().getMinimumPrice(), demand)
+                                                             .add(getMarketBasis().getMaximumPrice(), minimumDemand)
+                                                             .build());
+        }
+```
 
+This will call the function `publishBid()` in the BaseAgentEndpoint:
 
-The important difference that seperates the Concentrator from the Device Agent is the ability to aggregate bids and sum them to a single aggregatedBid. The following section goes deeper into [[Aggregation|https://github.com/flexiblepower/powermatcher/wiki/Aggregation]]. Aggregation is an important concept that lies at the heart of the PowerMatcher. 
+```
+    protected final BidUpdate publishBid(Bid newBid) {
+        Session session = getSession();
 
-## The Auctioneer
-The Auctioneer does not send any bids further up the hierarchy, it is the last in command! It also [[Aggregates Bids|https://github.com/flexiblepower/powermatcher/wiki/Aggregation]] and returns the **Equilibrium price**.  Determining the equilibrium price is **the most important** aspect of the PowerMatcher and is explained in more detail in [[Equilibrium Price|Equilibrium]]. An Equilibrium priceUpdate, or in short priceUpdate,  is currently also **scheduled**  at set time intervals. priceUpdates trickle down the hierarchy to each end node. 
+        if (isInitialized()) {
+            if (lastBidUpdate != null && newBid.equals(lastBidUpdate.getBid())) {
+                // This bid is equal to the previous bid, we should not send an update
+                return lastBidUpdate;
+            }
+            BidUpdate update = new BidUpdate(newBid, bidNumberGenerator.incrementAndGet());
+            lastBidUpdate = update;
+            publishEvent(new OutgoingBidEvent(getClusterId(),
+                                              getAgentId(),
+                                              session.getSessionId(),
+                                              now(),
+                                              update));
+            LOGGER.debug("Sending bid [{}] to {}", update, session.getAgentId());
+            session.updateBid(update);
+            return update;
+        } else {
+            return null;
+        }
+    }
+```
 
-Similar to the process of a bidUpdate, the [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]]: 
+This BidUpdate will be received at the BaseMatcherEndpoint; and this is where it start to get **important**:
 
-* is running [[publishNewPrice()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java#L194]]
-* which calls [[session.updatePrice|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java#L120]] for each of his sessions. 
-* which in turn call [[updatePrice()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java#L244]] at the AgentEndPoint to deliver the Price .
+```
+    @Override
+    public void handleBidUpdate(Session session, BidUpdate bidUpdate) {
+        if (session == null || !sessions.containsKey(session.getAgentId())) {
+            throw new IllegalStateException("No session found");
+        }
+
+        if (bidUpdate == null || !bidUpdate.getBid().getMarketBasis().equals(getMarketBasis())) {
+            throw new InvalidParameterException("Marketbasis new bid differs from marketbasis auctioneer");
+        }
+
+        // Update agent in aggregatedBids
+        bidCache.updateAgentBid(session.getAgentId(), bidUpdate);
+
+        LOGGER.debug("Received from session [{}] bid update [{}] ", session.getSessionId(), bidUpdate);
+
+        publishEvent(new IncomingBidEvent(session.getClusterId(),
+                                          getAgentId(),
+                                          session.getSessionId(),
+                                          context.currentTime(),
+                                          session.getAgentId(),
+                                          bidUpdate));
+
+        synchronized (bidUpdateCommand) {
+            if (!bidUpdateScheduled) {
+                long waitTime = coolDownEnds - context.currentTimeMillis();
+                if (waitTime > 0) {
+                    // We're in the cooldown period
+                    context.schedule(bidUpdateCommand, Measure.valueOf(waitTime, SI.MILLI(SI.SECOND)));
+                } else {
+                    // Not in a cooldown period, do it right away!
+                    context.submit(bidUpdateCommand);
+                }
+                bidUpdateScheduled = true;
+            }
+        }
+    }
+```
+
+You can see that the function `handleBidUpdate()` creates a new runnable `bidUpdateCommand', this bidUpdateCommand is executed immediately IF the receiving agent is no longer in its **CoolDown** period. When a new bidUpdate arrives while being in the cooldown period it will **schedule** a new Event for when the cooldown period finishes; this is exactly equal to the waittime `context.schedule(bidUpdateCommand, Measure.valueOf(waitTime, SI.MILLI(SI.SECOND)));`
+
+The bidUpdateCommand kicks of a `perfomUpdate()` which can vary depending on the type of Agent. For a Concentrator it will mean that it will aggregate its Bids and it will publish a new BidUpdate; the Auctioneer, however, will aggregate its Bids and publish a new PriceUpdate
+```
+    private final Runnable bidUpdateCommand = new Runnable() {
+        @Override
+        public void run() {
+            try {
+                if (isInitialized()) {
+                    performUpdate(bidCache.aggregate());
+                }
+
+                synchronized (this) {
+                    bidUpdateScheduled = false;
+                    coolDownEnds = context.currentTimeMillis() + minTimeBetweenUpdates;
+                }
+            } catch (RuntimeException e) {
+                LOGGER.error("doBidUpate failed for matcher " + getAgentId(), e);
+            }
+        }
+    };
+```
 
 IMPORTANT: It is still possible that a Device Agent will never receive a priceUpdate in time for his new bidUpdate. This happens when the updateInterval is much faster than the cooldown period of a Concentrator. That is why we advice the developer of a deviceAgent to adopt a bidUpdate interval which is at least >> 5*cooldown time 
 
