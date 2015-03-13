@@ -40,9 +40,14 @@ This section gives an overview and to the point explanation of all the API compo
 
 **PriceStep:** The index of a demandArray.
 
+-------------------
+### [[Package: net.powermatcher.api.messages|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/messages]]
+
 **PriceUpdate:** The Object that ties a Price to a bidNumber.
 
--------------------
+**BidUpdate:** The Object that ties a Bid to a bidNumber. 
+
+------------------
 
 ### [[Package: net.powermatcher.api.monitoring|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/monitoring]]
 
@@ -70,6 +75,4 @@ This section gives an overview and to the point explanation of all the API compo
 
 **OutgoingPriceUpdateEvent:** An OutgoingPriceUpdateEvent is sent when an Agent sends a PriceUpdate.
 
-**PeakShavingEvent:** : An PeakShavingEvent is sent when an PeakShavingConcentrator transforms an aggregated Bid by peakshaving the demandArray
 
-**WhitelistEvent:** A WhitelistEvent is sent when an MatcherEndpoint rejects a connection, because the AgentEndpoint was not on its whitelist.
