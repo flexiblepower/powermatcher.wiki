@@ -14,11 +14,13 @@ That's why we have created a hybrid system; a system that is normally an event d
 
 ----------------------
 
-Lets look at how each an event ripples through the system:
+Lets look at when a BidUpdate reaches a concentrator:
 
-![](publishPrice.png)
+![](cooldown.png)
 
-**Figure 1 - Publish PriceUpdates and update Bids**
+**Figure 1 - CoolDown Period**
+
+We have implemented a **CoolDown** period after an Agent has sent an AggregatedBid. So what effectively happens is that when an Agent (Concentrator/Auctioneer) is not very busy it will immediately process the bid and generate an event on its own; when things start to get really busy it will wait for some other messages to arrive and take those into account before generating its own event. Cooldown periods don't have to be long; think in the order of one second. 
 
 ## The Technical Implementation
 
