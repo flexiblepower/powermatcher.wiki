@@ -7,13 +7,90 @@ Agents don't connect directly, **they connect through** [["Sessions"|https://git
 
 **Figure 1 - Connection with Sessions**
 
-The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new [[Session Object|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionImpl.java]] where it connects two Agents by calling `connectToAgent()` and `connectToMatcher()` and it tells both Agents to communicate over that Session.
+The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new [[Session Object|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionImpl.java]] where it connects two Agents by calling `connectToAgent()` and `connectToMatcher()` and it tells both Agents to communicate over that Session. But for it can reach the definitive state first a [[Potential Session|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/PotentialSession.java]] is called into life.
 
-Example: 
-* An Auctioneer with ID “Auctioneer” and a Concentrator with ID “Concentrator_A”. 
-* The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]] will receive an update.
-* The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]]  will [[create a new Session|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java#L140]] with ID = "Concentrator_A:Auctioneer" and set the session's variables this.AgentEndpoint and this.MatcherEndpoint. 
-* The agentEndpoint and matcherEndpoint will be connected through a new [[Session|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java]] by [[setting connectToMatcher(Session) and connectToAgent(Session)|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java#L141]].
+The SessionManager has two important functions that can be called from the OSGI config admin or from a remote Agent: `addAgentEndpoint` and `addMatcherEndpoint`. One of the functions is depicted below:
+
+```
+    @Reference(dynamic = true, multiple = true, optional = true)
+    public void addAgentEndpoint(AgentEndpoint agentEndpoint) {
+        String agentId = agentEndpoint.getAgentId();
+        String matcherId = agentEndpoint.getDesiredParentId();
+        synchronized (this) {
+            if (!potentialSessions.containsKey(matcherId)) {
+                potentialSessions.put(matcherId, new ArrayList<PotentialSession>());
+            }
+            // Check if it already exists
+            for (PotentialSession ps : potentialSessions.get(matcherId)) {
+                if (agentId.equals(ps.getAgentId())) {
+                    LOGGER.warn("AgentEndpoint added with agentId " + agentId
+                                + ", but it already exists. Ignoring the new one...");
+                    return;
+                }
+            }
+
+            PotentialSession ps = new PotentialSession(agentEndpoint);
+            ps.setMatcherEndpoint(matcherEndpoints.get(matcherId));
+            potentialSessions.get(matcherId).add(ps);
+        }
+        tryConnect();
+    }
+
+```
+When something has changed it will run through all its known Potential Sessions to see if any match up.  If so `PotentialSession.tryConnect()` will check if Potential Session is valid and convert is to an actual Session:
+
+```    public boolean tryConnect() {
+        if (session == null && matcherEndpoint != null) {
+            SessionImpl newSession = new SessionImpl(agentEndpoint, matcherEndpoint, this);
+            if (matcherEndpoint.connectToAgent(newSession)) {
+                // Success!
+                session = newSession;
+                agentEndpoint.connectToMatcher(newSession);
+                LOGGER.debug("Connected MatcherEndpoint '{}' with AgentEndpoint '{}' with Session {}",
+                             matcherEndpoint.getAgentId(),
+                             agentEndpoint.getAgentId(),
+                             newSession.getSessionId());
+                return true;
+            }
+        }
+        return false;
+    }
+```
+When constructing a new [[SessionImpl|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionImpl.java]] it will set the AgentEndpoint and MatcherEndpoint:
+
+```
+   public SessionImpl(AgentEndpoint agentEndpoint, MatcherEndpoint matcherEndpoint, PotentialSession potentialSession) {
+        sessionId = UUID.randomUUID().toString();
+        this.agentEndpoint = agentEndpoint;
+        this.matcherEndpoint = matcherEndpoint;
+        this.potentialSession = potentialSession;
+        clusterId = matcherEndpoint.getClusterId();
+    }
+```
+
+But it will also call the functions `connectToMatcher()` and `connectToAgent()` at each of the Agent's interfaces to connect both Agents through that Session:
+
+`    private volatile Session session;
+`
+
+
+```
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public synchronized void connectToMatcher(Session session) {
+        if (this.session != null) {
+            throw new IllegalStateException("Already connected to agent " + session.getMatcherId());
+        }
+
+        configure(session.getMarketBasis(), session.getClusterId());
+        bidNumberGenerator.set(0);
+        this.session = session;
+    }
+
+```
 
 However, it should also be possible for an Agent to iniate a connection by itself. For instance a Device Agent wants to connect to a particular Concentrator. This is explained in the following section....
 
