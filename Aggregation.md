@@ -91,7 +91,7 @@ The `aggregate` function in bidCache looks as follows;
 
 As you can see it calls of the Builder pattern in the "AggregatedBid" Object. As we mentioned earlier:"AggregatedBid is the latest reflection of all BidUpdates aggregated into a single aggregated bid that was sent up the hierarchy." The Builder pattern is executed in the AggregatedBid object where it completely rebuilds a new aggregatedBid from the ground up with all the latest Bids that are present in the Map `agentBids'
 
-The Builder Patternin [[AggregatedBid|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/bidcache/AggregatedBid.java]]:
+The Builder Pattern in [[AggregatedBid|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/bidcache/AggregatedBid.java]]:
 
 ```
         public Builder addAgentBid(String agentId, BidUpdate bidUpdate) {
