@@ -46,7 +46,7 @@ When an Event is scheduled by the Runnable and executes `performUpdate()` (see b
         };
     };
 ```
-In `transformBid()` the Bid is `clipped()` at the `floor` and `ceiling`, see Figure 3.
+By comparing the Measured Power Demand at the actual real world Transformer with the Power Demanded by the Concentrator's Device Agents we first determine the difference: `getUncontrolledFlow()` returns the difference between this measured Power at the Transformer and the supposed Power Demand in the virtual world. This difference with the real world measurement is added to the bid in `bid.transpose()`. Consequently, in `clip()' the Bid is clipped according to `floor` and `ceiling` values.  
 
 ```
     @Override
@@ -65,6 +65,36 @@ In `transformBid()` the Bid is `clipped()` at the `floor` and `ceiling`, see Fig
         return bid;
     }
 ```
-* The PeakShavingConcentrator informs an external service of the Aggregated Bid so it can determine its required action (adjust Floor and Ceiling parameters).
-* The PeakShavingConcentrator will receive price updates from the Auctioneer
-* The PeakShavingConcentrator will manipulate and forward the price based on t Floor and Deiling constraints received from the external service.
+
+Likewise when a priceUpdate is received, the Price, is first manipulated in `transformPrice()`, see Figure 3, before it is published to its child Agents:
+
+```
+    @Override
+    protected Price transformPrice(Price price, SentBidInformation info) {
+        // Find the transformedBid that has the same bidnumber as the bid
+        Bid originalBid = info.getOriginalBid();
+        Bid transformedBid = info.getSentBid();
+
+        PriceStep priceStep = price.toPriceStep();
+        double transformedDemand = transformedBid.getDemandAt(priceStep);
+        double realDemand = originalBid.getDemandAt(priceStep);
+
+        if (transformedDemand < realDemand) {
+            // Increase the price step until this is no longer true
+            while (transformedDemand < realDemand && !priceStep.isMaximum()) {
+                priceStep = priceStep.increment();
+                realDemand = originalBid.getDemandAt(priceStep);
+            }
+        } else if (transformedDemand > realDemand) {
+            // Decrease the price step until this is no longer true
+            while (transformedDemand > realDemand && !priceStep.isMinimum()) {
+                priceStep = priceStep.decrement();
+                realDemand = originalBid.getDemandAt(priceStep);
+            }
+        }
+
+        allocatedFlow = originalBid.getDemandAt(priceStep);
+
+        return priceStep.toPrice();
+    }
+```
