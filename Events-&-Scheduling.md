@@ -131,14 +131,12 @@ The bidUpdateCommand kicks of a `perfomUpdate()` which can vary depending on the
         }
     };
 ```
-
-IMPORTANT: It is still possible that a Device Agent will never receive a priceUpdate in time for his new bidUpdate. This happens when the updateInterval is much faster than the cooldown period of a Concentrator. That is why we advice the developer of a deviceAgent to adopt a bidUpdate interval which is at least >> 5*cooldown time 
-
+So what effectively happens is that when an Agent (Concentrator/Auctioneer) is not very busy it will immediately process the bid and generate an event on its own; when things start to get really busy it will wait for some other messages to arrive and take those into account before generating its own event. Cooldown periods don't have to be long; think in the order of one second.
 
 ----------------------------------
 In an earlier version of the PowerMatcher we learned that oscillative behaviour could occur; to solve this problem we introduced bidNumbers. So each bid has a unique ID and each Agent can lookup the correct bid when receiving a priceUpdate. For more detailed information please turn to the [[Oscillation|https://github.com/flexiblepower/powermatcher/wiki/Oscillation]] section. 
 
-In the PowerMatcher we distinguish different data object; for instance the marketBasis, a pointBid or an arrayBid. The difference between the various data objects is covered in more detail in the [[Data Object|https://github.com/flexiblepower/powermatcher/wiki/DataObjects]] section. 
+In the PowerMatcher we distinguish different data object; for instance the mMrketBasis, a PointBid or an ArrayBid. The difference between the various data objects is covered in more detail in the [[Data Object|https://github.com/flexiblepower/powermatcher/wiki/DataObjects]] section. 
 
 ---------------------------------
 
