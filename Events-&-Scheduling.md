@@ -14,13 +14,14 @@ That's why we have created a hybrid system; a system that is normally a event dr
 
 ----------------------
 
-Lets look at how each agent generates events:
+Lets look at how each an event ripples through the system:
 
 ![](publishPrice.png)
 
 **Figure 1 - Publish PriceUpdates and update Bids**
 
-## The Device Agent
+## The Technical Implementation
+
 A Device Agent can choose to update his bid at any point in time depending on the state of the device. For example if the Freezer just heated up because somebody opened it; it will send out a new bid asking for more energy. To get a new bid from a Device Agent to the receiving Agent we have to go through several call functions (since we are passing through multiple abstractions):
 
 The [[Freezer example|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.examples/src/net/powermatcher/examples/Freezer.java]]  will initiate a `doBidUpdate()`:
