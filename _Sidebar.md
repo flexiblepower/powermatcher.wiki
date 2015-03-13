@@ -21,6 +21,7 @@
          - [[Oscillation|Oscillation]]
          - [[AgentId Uniqueness|UniqueAgent]]
 - [[PowerMatcher Runtime|Runtime]]
+    - [Sessions|Session]]
 - [[PM Monitoring|PowerMatcher-Monitoring]]
     - [[PM Logging|PMLogging]]
     - [[CSVLogger]]
