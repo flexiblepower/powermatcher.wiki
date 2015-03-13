@@ -120,8 +120,6 @@ The sessionManager holds a list with desiredConnections. When an agent connects 
 ---------------------------------
 Agent Uniqueness feature checks that there are no name collisions in the cluster; this could otherwise lead to strange behaviour of a single agent connecting to multiple parents. For more information please read the [[Agent Uniquness| https://github.com/flexiblepower/powermatcher/wiki/UniqueAgent]] section.
 
-The Whitelist feature validates which Agents are allowed to connect to the cluster. For more information please read the [[Whitelist|https://github.com/flexiblepower/powermatcher/wiki/whitelist]] section.
-
 ------------------------------
 
 Learn how events are generated and bring the PowerMatcher market to life in [[Events|Events]]
