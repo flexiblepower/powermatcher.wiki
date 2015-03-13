@@ -24,7 +24,13 @@ Instead, the PeakShavingConcentrator takes the Equilibrium Price, finds the **Ne
 
 # Technical Implementation
 
-* The PeakShavingConcentrator aggregates Bids and forwards a single Bid.
+In the Config Admin you can set the static floor and ceiling of the [[PeakShaving Concentrator|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.peakshaving/src/net/powermatcher/peakshaving/PeakShavingConcentrator.java:
+
+```
+    protected double floor = -Double.MAX_VALUE;
+
+    protected double ceiling = Double.MAX_VALUE;
+```
 * The PeakShavingConcentrator informs an external service of the Aggregated Bid so it can determine its required action (adjust Floor and Ceiling parameters).
 * The PeakShavingConcentrator will receive price updates from the Auctioneer
 * The PeakShavingConcentrator will manipulate and forward the price based on t Floor and Deiling constraints received from the external service.
