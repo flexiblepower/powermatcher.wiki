@@ -12,7 +12,7 @@
          - [[Core Components Overview|Corecomponents]] 
     - [[PowerMatcher API|PowerMatcher-API]]
          - [[Sessions|Session]]
-         - [[Events|Events]]
+         - [[Events & Scheduling|Events & Scheduling]]
          - [[Data Objects|DataObjects]]
          - [[Messages|Messages]] 
          - [[API Components Overview|API-Components]]
