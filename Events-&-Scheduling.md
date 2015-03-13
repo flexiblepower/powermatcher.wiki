@@ -4,7 +4,7 @@ In [[Device Agent Bids|Bids]] you've learned that new Bids often originate due t
 
 ***
 
-The PowerMatcher is an event driven system but it can also turn into a scheduling system. 
+The PowerMatcher is an **event driven system** but it can also turn into a **scheduling system**. 
 
 A full event driven system is a system where a BidUpdate towards another Agent would automatically activate that Agent to do something with it immediately and generate a new event/ or update immediately. The advantage of such a system is that the whole system will respond to even a minor change; so if a Device Agent updates his status it will receive a priceUpdate that has processed his latest bidUpdate, relatively fast. The downside of a full event driven system; especially with a lot of agents, is that each individual event will kickstart the system and cause a shockwave.
 
