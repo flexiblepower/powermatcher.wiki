@@ -128,3 +128,7 @@ The Price is then published to each connected Agent/Session which is handled in 
 Important to understand is that The PowerMatcher always optimizes the current state based on the latest information. 
 
 Other Demand Response systems often work based on some central optimization algorithm that executes three steps: Forecasting, Scheduling and Real Time Coordination. In the PowerMatcher core we focus on Real Time Coordination, we believe that Forecasting and Scheduling can be performed locally by each individual agent; which results in much more complex dynamics.
+
+------------------------
+
+Please continue reading on how we can give a cluster an [[Objective|Objective]] and potentially turn it into a Virtual Power Plant...
