@@ -10,7 +10,7 @@ A full event driven system is a system where a BidUpdate towards another Agent w
 
 The other extreme, a full scheduling system is a system where agents dont react immediately on every new event but wait a while possibly receiving more events in the mean time and send a new update at a scheduled time. A sort of filter system. The advantage is that we don't create an oversensitive system viable to shockwaves. However the downside is that device agents could potentially have to wait for quite a long time before receiving a price update that has processed their bidUpdate.
 
-That's why we have created a hybrid system; a system that is normally a event driven system, but when a particular agent starts to get really busy it will naturally start to schedule by itself. 
+That's why we have created a hybrid system; a system that is normally an event driven system, but when a particular agent starts to get really busy it will naturally start to schedule by itself. 
 
 ----------------------
 
