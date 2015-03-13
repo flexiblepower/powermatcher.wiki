@@ -7,7 +7,7 @@ Agents don't connect directly, **they connect through** [["Sessions"|https://git
 
 **Figure 1 - Connection with Sessions**
 
-The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new [[Session Object|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java]] where it connects two Agents by calling connectToAgent() and connectToMatcher() and it tells both Agents to communicate over that Session.
+The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new [[Session Object|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java]] where it connects two Agents by calling connectToAgent() and connectToMatcher() and it tells both Agents to communicate over that Session.
 
 Example: 
 * An Auctioneer with ID “Auctioneer” and a Concentrator with ID “Concentrator_A”. 
