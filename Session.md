@@ -101,7 +101,7 @@ However, it should also be possible for an Agent to iniate a connection by itsel
 
 **Figure 2 - Automatic connection in sessionManager**
 
-Instead of manually wiring each of the Agents it is desirable that an Agent can connect to the PowerMatcher cluster if it knows where to connect. The Agent informs the sessionManager (this could be from a remote location) that he wants to connect to a specific agent; how to do this? Easy Peasy...
+Instead of manually wiring each of the Agents it is desirable that an Agent can connect to the PowerMatcher cluster if it knows where to connect. The Agent informs the sessionManager (this could be from a remote location) that he wants to connect to a specific agent; how to do this? Well..
 
 * An agent has two important ID’s: The **agentId** and the **desiredParentId**. 
 * The agentId is his own ID.
@@ -115,7 +115,7 @@ In Figure 2 you can see the ID’s of the agents.
 
 Resulting Sessions: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
 
-The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionManager validates if the desiredConnection exists **AND** if the agentId is **unique** **AND**  if it is **whitelisted**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique and whitelisted, the connection will be established. 
+The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionManager validates if the desiredConnection exists **AND** if the agentId is **unique**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique, the connection will be established. 
 
 ---------------------------------
 Agent Uniqueness feature checks that there are no name collisions in the cluster; this could otherwise lead to strange behaviour of a single agent connecting to multiple parents. For more information please read the [[Agent Uniquness| https://github.com/flexiblepower/powermatcher/wiki/UniqueAgent]] section.
