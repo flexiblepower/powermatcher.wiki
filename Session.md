@@ -9,7 +9,7 @@ Agents don't connect directly, **they connect through** [["Sessions"|https://git
 
 The [[sessionManager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new [[Session Object|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionImpl.java]] where it connects two Agents by calling `connectToAgent()` and `connectToMatcher()` and it tells both Agents to communicate over that Session. But for it can reach the definitive state first a [[Potential Session|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/PotentialSession.java]] is called into life.
 
-The SessionManager has two important functions that can be called from the OSGI config admin or from a remote Agent: `addAgentEndpoint` and `addMatcherEndpoint`. One of the functions is depicted below:
+The SessionManager has two important functions that can be called from the OSGI config admin or from a remote Agent: `addAgentEndpoint()` and `addMatcherEndpoint()`. One of the functions is described below:
 
 ```
     @Reference(dynamic = true, multiple = true, optional = true)
