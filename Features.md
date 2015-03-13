@@ -1,12 +1,10 @@
-This section describes some extra features that were implemented in the Code that are not necesarrily part of the Core or API, or affect both.
+This section describes some extra features that were implemented for proper working of the PowerMatcher.
 
 ----------------------
 
-Continue reading about the [[Visualizer|ClusterVisualizer]]
+Continue reading about:
 
-Or [[Oscillation|Oscillation]]
+* [[Oscillation|Oscillation]]
 
-Or [[Whitelisting|Whitelist]]
-
-Or [[Agent Uniqueness|UniqueAgent]]
+* [[Agent Uniqueness|UniqueAgent]]
 
