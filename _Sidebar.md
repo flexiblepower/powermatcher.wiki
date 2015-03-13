@@ -17,7 +17,6 @@
          - [[Messages|Messages]] 
          - [[API Components Overview|API-Components]]
     - [[Extra Features|Features]]
-         - [[Eventbased vs Scheduling|EventBased]]
          - [[Oscillation|Oscillation]]
          - [[AgentId Uniqueness|UniqueAgent]]
 - [[PowerMatcher Runtime|Runtime]]
