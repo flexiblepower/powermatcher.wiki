@@ -48,7 +48,7 @@ The Auctioneer's performUpdate is activated and calls `calculateIntersection()`
 
 ```
 
-The function `.calculateIntersection()` resides in the object ArrayBid. aggregatedBid extends ArrayBid and is explained in more detail [[Data Objects|DataObjects]].
+The function `.calculateIntersection()` resides in the object ArrayBid. `AggregatedBid` extends ArrayBid but also stores all references to the Bids that have contributed to that `AggregatedBid`. An ArrayBidis explained in more detail in [[Data Objects|DataObjects]].
 
 ```
     @Override
