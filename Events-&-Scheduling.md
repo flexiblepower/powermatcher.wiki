@@ -65,7 +65,7 @@ This will call the function `publishBid()` in the [[BaseAgentEndpoint|https://gi
     }
 ```
 
-This BidUpdate will be received at the BaseMatcherEndpoint in `handleBidUpdate()`; and this is where it start to get **important**:
+This BidUpdate will be received at the [[BaseMatcherEndpoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseMatcherEndpoint.java]] in `handleBidUpdate()`; and this is where it start to get **important**:
 
 ```
     @Override
