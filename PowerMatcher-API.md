@@ -26,7 +26,7 @@ The class that handles all messages that go through the MatcherEndpoint we have 
  
 The class that handles all messages that go through the AgentEndpoint we have called the [[BaseAgentEndpoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseAgentEndpoint.java]]
 
-* This class makes sure that when an Agent generates a new Bid , the BaseAgentPoint turns the bid into a message BidUpdate and makes sure the BidUpdate has a unique bidNumber (see Oscillation|OscillativeBeahviour).
+* This class makes sure that when an Agent generates a new Bid , the BaseAgentPoint turns the bid into a message BidUpdate and makes sure the BidUpdate has a unique bidNumber (see Oscillation|Oscillation).
 * This class will handle a priceUpdate
 ----------------------------
 
