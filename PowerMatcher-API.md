@@ -15,7 +15,7 @@ An Auctioneer will always implement the interface: a MatcherEndpoint, the Concen
 
 **Figure 1 - Connection of Agents**
 
-In order to make the functionality of the Auctioneer and Concentrator as clean as possible we have put generic handling of messages: Bid and Price Updates in a seperate class. 
+In order to make the functionality of the Auctioneer and Concentrator as clean as possible we have put generic handling of messages, Bid and Price Updates, in seperate classes: The `BaseMatcherEndpoint` and the `BaseAgentEndpoint`.
 
 The class that handles all messages that go through the MatcherEndpoint we have called the [[BaseMatcherEndpoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseMatcherEndpoint.java]]
 
