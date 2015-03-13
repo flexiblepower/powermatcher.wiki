@@ -136,7 +136,7 @@ So what effectively happens is that when an Agent (Concentrator/Auctioneer) is n
 ----------------------------------
 In an earlier version of the PowerMatcher we learned that oscillative behaviour could occur; to solve this problem we introduced bidNumbers. So each bid has a unique ID and each Agent can lookup the correct bid when receiving a priceUpdate. For more detailed information please turn to the [[Oscillation|https://github.com/flexiblepower/powermatcher/wiki/Oscillation]] section. 
 
-In the PowerMatcher we distinguish different data object; for instance the mMrketBasis, a PointBid or an ArrayBid. The difference between the various data objects is covered in more detail in the [[Data Object|https://github.com/flexiblepower/powermatcher/wiki/DataObjects]] section. 
+In the PowerMatcher we distinguish different data object; for instance the MarketBasis, a PointBid or an ArrayBid. The difference between the various data objects is covered in more detail in the [[Data Object|https://github.com/flexiblepower/powermatcher/wiki/DataObjects]] section. 
 
 ---------------------------------
 
