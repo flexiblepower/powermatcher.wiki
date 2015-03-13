@@ -46,3 +46,11 @@ Since the CusterId and MarketBasis are only known when the local MatcherEndpoint
 
 ### Package:net.powermatcher.extensions.websockets.json
 This packages contains helper classes to encode / decode the DTO objects to JSON. The Google GSON bundle is used as JSON implementation.
+
+--------------------------
+
+### [[Package: net.powermacther.api.connectivity|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/connectivity]]
+
+**AgentEndpointProxy:** Defines the interface and contains all basic methods needed to enable remote communication between an AgentEndpoint and a remote MatcherEndpoint through a MatcherEndpointProxy. The means of communication is up to the implementing class.
+
+**MatcherEndpointProxy:** Defines the interface and contains all basic methods needed to enable remote communication between a MatcherEndpointProxy and a remote AgentEndpoint through an AgentEndpointProxy. The means of communication is up to the implementing class.
