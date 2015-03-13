@@ -29,51 +29,79 @@ After aggregation of all child agent bid curves a new aggregated bid curve is co
 
 Bids are stored in a [[Bidcache|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BidCache.java]], an object that lives aside every Concentrator or Auctioneer. The BidCache keeps track of all Bids that are currently known to the Agent.
 
-Once a newBid arrives, it is updated in the BidCache:
+```
+public class BidCache {
+    private final MarketBasis marketBasis;
+
+    private final Map<String, BidUpdate> agentBids;
+
+    private volatile boolean bidChanged;
+    private transient AggregatedBid lastBid;
+```
+Where the Map keeps track of the latest BidUpdates and always represents the latest State. AggregatedBid is the latest reflection of all BidUpdates aggregated into a single aggregated bid that was sent up the hierarchy.
+
+Once a newBid arrives, it is updated in the BidCache Map:
 
 ```
-    public synchronized ArrayBid updateBid(final String agentId, final Bid newBid) {
-        if (newBid == null) {
-            throw new IllegalArgumentException();
+    public void updateAgentBid(String agentId, BidUpdate bid) {
+        if (bid == null) {
+            agentBids.remove(agentId);
+        } else if (!bid.getBid().getMarketBasis().equals(marketBasis)) {
+            throw new IllegalArgumentException("The marketBasis of the bid does not match the marketBasis of this BidCache");
+        } else {
+            bidChanged = true;
+            agentBids.put(agentId, bid);
         }
-        TimeService timeSource = this.timeService;
-        long currentTime = (timeSource == null) ? 0 : timeSource.currentTimeMillis();
-        BidCacheElement element = new BidCacheElement(newBid, currentTime);
-        BidCacheElement oldElement = this.bidCache.put(agentId, element);
-        ArrayBid oldBid = null;
-        if (this.aggregatedBid != null) {
-            if (oldElement != null) {
-                oldBid = oldElement.getBid();
-                this.aggregatedBid = this.aggregatedBid.subtract(oldBid);
+    }
+```
+
+At some point in time, due to a new event or scheduling( see [[Event Based vs Scheduling|EventBased]]), an Agent is activated to a aggregate it's latest Bids in the Bidcache. This `bidCache.aggregate' is activated in the [[BaseMatcherEndpoint|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseMatcherEndpoint.java]].
+
+```
+   private final Runnable bidUpdateCommand = new Runnable() {
+        @Override
+        public void run() {
+            try {
+                if (isInitialized()) {
+                    performUpdate(bidCache.aggregate());
+```
+
+The `aggregate` function in bidCache looks as follows;  
+
+
+```
+    public AggregatedBid aggregate() {
+        if (!bidChanged && lastBid != null) {
+            return lastBid;
+        }
+
+        AggregatedBid.Builder builder = new AggregatedBid.Builder(marketBasis);
+        for (Entry<String, BidUpdate> entry : agentBids.entrySet()) {
+            builder.addAgentBid(entry.getKey(), entry.getValue());
+        }
+
+        synchronized (this) {
+            lastBid = builder.build();
+            bidChanged = false;
+
+            return lastBid;
+        }
+    }
+```
+
+As you can see it calls of the Builder pattern in the "AggregatedBid" Object. As we mentioned earlier:"AggregatedBid is the latest reflection of all BidUpdates aggregated into a single aggregated bid that was sent up the hierarchy." The Builder pattern is executed in the AggregatedBid object where it completely rebuilds a new aggregatedBid from the ground up with all the latest Bids that are present in the Map `agentBids'
+
+The Builder Patternin [[AggregatedBid|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/bidcache/AggregatedBid.java]]:
+
+```
+        public Builder addAgentBid(String agentId, BidUpdate bidUpdate) {
+            if (!agentBidReferences.containsKey(agentId) && bidUpdate.getBid().getMarketBasis().equals(marketBasis)) {
+                agentBidReferences.put(agentId, bidUpdate.getBidNumber());
+                addBid(bidUpdate.getBid());
             }
-            this.aggregatedBid = this.aggregatedBid.aggregate(newBid);
+
+            return this;
         }
-        return oldBid;
-    }
-```
-
-A BidCacheElement is a Bid with a timestamp. This block of code will subtract the old BidCacheElement from the BidCache and aggregates the newBid to the BidCache:
-
-`this.aggregatedBid = this.aggregatedBid.aggregate(newBid);`
-
-The `aggregate` function is part of the DataObject [[ArrayBid|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.api/src/net/powermatcher/api/data/ArrayBid.java]]:
-
-```
-
-    @Override
-    public ArrayBid aggregate(Bid other) {
-        if (!other.marketBasis.equals(marketBasis)) {
-            throw new IllegalArgumentException("The marketbasis of the supplied bid does not equal this market basis");
-        }
-        ArrayBid otherBid = other.toArrayBid();
-
-        double[] aggregatedDemand = otherBid.getDemand();
-        for (int i = 0; i < aggregatedDemand.length; i++) {
-            aggregatedDemand[i] += demandArray[i];
-        }
-        return new ArrayBid(this.marketBasis, 0, aggregatedDemand);
-    }
-
 ```
  
 ---------------------------------
