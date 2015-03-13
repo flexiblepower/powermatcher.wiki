@@ -28,7 +28,7 @@
 - [[Peak Shaving|PeakShaving]]    
 - [[Remote Communication|RemoteCommunication]]
     - [[Websockets|Websockets]]
-    - [[Visualize Cluster|ClusterVisualizer]]
+- [[Visualisation|ClusterVisualizer]]
 - [[Tests PowerMatcher|Tests]]
 - [[FPAI & PM integration|FPAI_PM]]
 - [[Working with OSGI|OSGi]]
