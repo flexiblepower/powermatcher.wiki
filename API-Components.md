@@ -55,8 +55,6 @@ This section gives an overview and to the point explanation of all the API compo
 
 **AgentObserver:** defines the interface with the basic functionality needed to observe an ObservableAgent and receive AgentEvents
 
-**Qualifier:** enum that contains the possible qualifiers of an AgentEvent.
-
 ---------------------------
 
 #### [[Package: net.powermatcher.api.monitoring.events|https://github.com/flexiblepower/powermatcher/tree/master/net.powermatcher.api/src/net/powermatcher/api/monitoring/events]]
