@@ -99,7 +99,7 @@ This again calls `.calculateIntersection()`, this function resides in the object
 
 ```
 
-The Price is then published to each connected Agent/Session which is handled in the [[BaseMatcherEndpoint|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseMatcherEndpoint.java]] of the Auctioneer:
+The Price is then published to each connected Agent/Session which is handled in the [[BaseMatcherEndpoint|https://github.com/flexiblepower/powermatcher/blob/development/net.powermatcher.core/src/net/powermatcher/core/BaseMatcherEndpoint.java]] of the Auctioneer, see [[PowerMatcher API|PowerMatcher-API]] for more information:
 
 ```
     public void publishPrice(Price price, AggregatedBid aggregatedBid) {
