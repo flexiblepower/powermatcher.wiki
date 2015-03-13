@@ -11,7 +11,7 @@ Both EndPoints extend the [[Agent|https://github.com/flexiblepower/powermatcher/
 
 An Auctioneer will always implement the interface: a MatcherEndpoint, the Concentrator will implement an AgentEndpoint and a MatcherEndpoint. A DeviceAgent will implement an AgentEndpoint. As you may have noticed, the Concentrator has two Endpoints. If you like; the Concentrator is both female and male :). Figure 1 shows the connections between the agents. 
 
-![](agentendpoints2.png)
+![](agentendpoints3.png)
 
 **Figure 1 - Connection of Agents**
 
