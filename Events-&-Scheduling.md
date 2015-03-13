@@ -1,6 +1,6 @@
 In [[Device Agent Bids|Bids]] you've learned that new Bids often originate due to a change in the state of the Device. Bids in essence are events that ripple through the system. 
 
-# Events
+# A hybrid system
 
 ***
 
@@ -44,6 +44,9 @@ Similar to the process of a bidUpdate, the [[Auctioneer|https://github.com/flexi
 * is running [[publishNewPrice()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java#L194]]
 * which calls [[session.updatePrice|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/sessions/SessionImpl.java#L120]] for each of his sessions. 
 * which in turn call [[updatePrice()|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java#L244]] at the AgentEndPoint to deliver the Price .
+
+IMPORTANT: It is still possible that a Device Agent will never receive a priceUpdate in time for his new bidUpdate. This happens when the updateInterval is much faster than the cooldown period of a Concentrator. That is why we advice the developer of a deviceAgent to adopt a bidUpdate interval which is at least >> 5*cooldown time 
+
 
 ----------------------------------
 In an earlier version of the PowerMatcher we learned that oscillative behaviour could occur; to solve this problem we introduced bidNumbers. So each bid has a unique ID and each Agent can lookup the correct bid when receiving a priceUpdate. For more detailed information please turn to the [[Oscillation|https://github.com/flexiblepower/powermatcher/wiki/Oscillation]] section. 
