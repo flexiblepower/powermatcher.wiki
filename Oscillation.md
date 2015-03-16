@@ -11,7 +11,7 @@ Without this feature the situation could happen that a Device Agent could act on
 
 * Device Agent 3 (PV panel): The PV panel will produce 1 kW, and offer it for every price.
 
-This will results in a market price of 20: Device Agent 1 consumes 0 kW (20>10), Device Agent 2 consumes 1 kW (20<30) and the PV panel produces 1 kW: the market is in balance.
+This will results in a market price of 20: Device Agent 1 consumes 0 kW (20>10), Device Agent 2 consumes 1 kW (20<30) and the PV panel produces 1 kW: the market is in balance!
 
 See Figure 1:
 
@@ -35,13 +35,14 @@ However, if Device Agent 1 would have waited for the new market price it would k
 
 The conclusion is that Device Agent 1 acted too soon, if he had known that the price known to him belonged to his old bidcurve he would not have acted and waited for the new market price that has processed his bid.
 
-# The solution
+# The Solution
 
 Hence as a solution we have added a mechanism so that a Device Agent can receive a price with the bidNumber that has been processed by the Auctioneer. 
 
-The following diagram should make this more clear:
+Figure 2 should make this more clear:
 
 ![](oscillatie2.png)
+**Figure 2: The solution mechanism to solve oscillation**
 
 Device Agent 1 has sent out his last bid with bidNr 8. Device Agent 2's latest bid is nr 11. However the Concentrator's latest Did was nr 4. When the Concentrator sent out bid nr 4 the bidNumbers known to him were nr 7 and 10. The Auctioneer also keeps a records of latest received bids and sees that the new price belongs to bid nr 4 for that particular Concentrator. The Concentrator receives a price update for bid nr 4, it then looks up the relevant bidNumbers for his children and finds that this was nr 7 and 10 (NOT 8 and 11). He forwards the new market price but attaches the specific bidNumbers for the respective Device Agents.
 
