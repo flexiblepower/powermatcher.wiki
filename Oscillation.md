@@ -31,6 +31,14 @@ The conclusion is that Device Agent 1 acted too soon, if he had known that the p
 
 Hence as a solution we have added a mechanism so that a Device Agent can receive a price with the bidNumber that has been processed by the Auctioneer. 
 
+The following diagram should make this more clear:
+
+![](oscillatie2.png)
+
+Device Agent 1 has sent out his last bid with bidNr 8. Device Agent 2's latest bid is nr 11. However the Concentrator's latest Did was nr 4. When the Concentrator sent out bid nr 4 the bidNumbers known to him were nr 7 and 10. The Auctioneer also keeps a records of latest received bids and sees that the new price belongs to bid nr 4 for that particular Concentrator. The Concentrator receives a price update for bid nr 4, it then looks up the relevant bidNumbers for his children and finds that this was nr 7 and 10 (NOT 8 and 11). He forwards the new market price but attaches the specific bidNumbers for the respective Device Agents.
+
+The Device Agents have now received valuable new information. It is up to the designer of the Device Agent to implement the right logic. A simple implementation would "ignore" the price that has not processed its latest bid and wait for a new priceUpdate. If not it could mean that your device turns on but, is turned off again two minutes later; this is probably undesired behaviour.
+
 # Technical Implementation
 
 In order to send specific bidNumbers to the correct Device Agents (Device Agent 1 could be running at bidNr 20 whilst Device Agent 2 could be running at bidNr 3403) the Concentrator has to keep track of the latest bids belonging to each Device Agent.
@@ -116,13 +124,6 @@ Now when a Concentrator receives a returned priceUpdate it will retrieve the Sen
     }
 ```
 
-The following diagram should make this more clear:
-
-![](oscillatie2.png)
-
-Device Agent 1 has send out his last bid with bidNr 8. Device Agent 2's latest bid has nr 11. However the concentrator's latest bid was nr 4. When the concentrator send out bid nr 4 the bidnumbers known to him were nr 7 and 10. The Auctioneer also keeps a records of latest received bids and sees that the new price belongs to bid nr 4 for that particular concentrator. The concentrator receives a price update for bid nr 4, it then looks up the relevant bid numbers for his children and finds that this was nr 7 and 10 (NOT 8 and 11). He forwards the new market price but attaches the specific bidnumbers for the respective device agents.
-
-The Device Agents have now received valuable new information. It is up to the designer of the Device Agent to implement the right logic. A simple implementation would "ignore" the price that has not processed its latest bid and wait for a new priceupdate. If not it could mean that your device turns on but, is turned off again two minutes later; this is probably undesired behaviour.
 
 --------------------------------------------------
 
