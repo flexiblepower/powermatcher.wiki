@@ -53,7 +53,7 @@ Where:
     private final Deque<SentBidInformation> sentBids = new LinkedList<SentBidInformation>();
 ```
 
-And `saveBid()`, the elements in SentBids are new objects called `SentBidInformation`. This object stores an AggregatedBid and the bidNumber of the BidUpdate. 
+In `saveBid()`, the elements that are stored in `SentBids` are new objects called `SentBidInformation`. This object stores an `AggregatedBid` (the original Bids from the Children including their bidNumbers) and the `BidUpdate` (the message that leaves Concentrator with its own bidNumber_. 
 
 ```
     void saveBid(final AggregatedBid aggregatedBid, final BidUpdate sentBidUpdate) {
@@ -71,9 +71,50 @@ And `saveBid()`, the elements in SentBids are new objects called `SentBidInforma
         }
     }
 ```
+Now when a Concentrator receives a returned priceUpdate it will retrieve the SentBidInformation with `retrieveAggregatedBid`, look up the original bidNumbers from the Bids that were received from the children, and consequently publish the price to each child with its corresponding bidNumber.
 
+```
+    @Override
+    public void handlePriceUpdate(PriceUpdate priceUpdate) {
+        super.handlePriceUpdate(priceUpdate);
 
-So when a concentrator receives a returned priceupdate it will look up the correct snapshot and message each device agent registered in that snapshot the new price with its specific bidNr.
+        try {
+            SentBidInformation info = retrieveAggregatedBid(priceUpdate.getBidNumber());
+            Price price = transformPrice(priceUpdate.getPrice(), info);
+            matcherPart.publishPrice(price, info.getOriginalBid());
+        } catch (IllegalArgumentException ex) {
+            LOGGER.warn("Received a price update for a bid that I never sent, id: {}", priceUpdate.getBidNumber());
+        }
+    }
+```
+ The function `retrieveAggregatedBid()` is important because it also removes SentBidInformation object that reside in the past and will not be used anymore:
+
+```
+    private SentBidInformation retrieveAggregatedBid(int bidNumberReference) {
+        synchronized (sentBids) {
+            // First check if we have actually sent a bid with that number
+            boolean found = false;
+            for (SentBidInformation info : sentBids) {
+                if (info.getBidNumber() == bidNumberReference) {
+                    found = true;
+                }
+            }
+
+            // If we haven't, then throw an exception
+            if (!found) {
+                throw new IllegalArgumentException("No bid with bidNumber " + bidNumberReference + " is available");
+            }
+
+            // If we have, drop all older bids and return the found info
+            SentBidInformation info = sentBids.peek();
+            while (info.getBidNumber() != bidNumberReference) {
+                sentBids.removeFirst();
+                info = sentBids.peek();
+            }
+            return info;
+        }
+    }
+```
 
 The following diagram should make this more clear:
 
