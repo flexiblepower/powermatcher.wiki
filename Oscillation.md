@@ -3,7 +3,7 @@ We have implemented a feature that ties a bid(Number) to a returned Price. Why?,
 -----------------------------------------------
 # Oscillative behaviour
 
-Without this feature the situation could happen that a device agent could act on the wrong price....and ultimately oscillative behaviour would occur. Let me explain with a small thought exercise:
+Without this feature the situation could happen that a Device Agent could act on the wrong price....and ultimately oscillative behaviour would occur. Let me explain with a small thought exercise:
 
 * Device Agent 1: For a price <= 10 it will consume 1 kW, for a price  > 10 it will consume nothing or 0 kW
 
@@ -13,7 +13,7 @@ Without this feature the situation could happen that a device agent could act on
 
 This will results in a market price of 20: Device Agent 1 consumes 0 kW (20>10), Device Agent 2 consumes 1 kW (20<30) and the PV panel produces 1 kW: the market is in balance.
 
-Now an event occurs that Device Agent 1 is willing to pay a little extra (For instance the deadline of the Electric Vehicle was reset earlier in time). Now the new situation becomes:
+Now an event occurs that Device Agent 1 is willing to pay a little extra (for instance the deadline of the Electric Vehicle was reset earlier in time). Now the new situation becomes:
 
 * Device Agent 1: For a price <= 20 it will consume 1 kW, for a price  > 10 it will consume nothing or 0 kW
 
