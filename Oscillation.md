@@ -55,13 +55,13 @@ More specifically, every time that a Concentrator aggregates a Bid and sends a n
         };
     };
 ```
-Where:
+Where `sentBids` is a LinkedList:
 
 ```
     private final Deque<SentBidInformation> sentBids = new LinkedList<SentBidInformation>();
 ```
 
-In `saveBid()`, the elements that are stored in `SentBids` are new objects called `SentBidInformation`. This object stores an `AggregatedBid` (the original Bids from the Children including their bidNumbers) and the `BidUpdate` (the message that leaves Concentrator with its own bidNumber_. 
+The elements that are stored in `SentBids` are new objects called `SentBidInformation`. The `SentBidInformation` stores an `AggregatedBid` (the original incoming Bids, including their bidNumbers) and pairs it with the `BidUpdate` (the outgoing message, with its own bidNumber). 
 
 ```
     void saveBid(final AggregatedBid aggregatedBid, final BidUpdate sentBidUpdate) {
@@ -79,7 +79,7 @@ In `saveBid()`, the elements that are stored in `SentBids` are new objects calle
         }
     }
 ```
-Now when a Concentrator receives a returned priceUpdate it will retrieve the SentBidInformation with `retrieveAggregatedBid`, look up the original bidNumbers from the Bids that were received from the children, and consequently publish the price to each child with its corresponding bidNumber.
+Now when a Concentrator receives a returned priceUpdate it will retrieve the `SentBidInformation` with `retrieveAggregatedBid`, look up the original bidNumbers from the Bids that were received from the children, and consequently publish the price to each child with its corresponding bidNumber.
 
 ```
     @Override
@@ -95,7 +95,7 @@ Now when a Concentrator receives a returned priceUpdate it will retrieve the Sen
         }
     }
 ```
- The function `retrieveAggregatedBid()` is important because it also removes SentBidInformation object that reside in the past and will not be used anymore:
+ The function `retrieveAggregatedBid()` is important because it also removes SentBidInformation-objects that reside in the past and will not be used anymore:
 
 ```
     private SentBidInformation retrieveAggregatedBid(int bidNumberReference) {
@@ -127,4 +127,4 @@ Now when a Concentrator receives a returned priceUpdate it will retrieve the Sen
 
 --------------------------------------------------
 
-IMPORTANT: It is still possible that a Device Agent will never receive a priceUpdate in time for his new bidUpdate. This happens when the updateInterval of the Device AGent is much faster than the **Cooldown period** of (multiple) Concentrator(s). That is why we advice the developer of a DeviceAgent to adopt a minimum bidUpdate interval which is at least >> 5*cooldown time! 
+IMPORTANT: It is still possible that a Device Agent will never receive a priceUpdate in time for his new bidUpdate. This happens when the updateInterval of the Device AGent is much faster than the **Cooldown Period** of (multiple) Concentrator(s), see [[Events & Scheduling|Events & Scheduling]]. That is why we advice the developer of a DeviceAgent to adopt a minimum bidUpdate interval which is at least >> 5*cooldown time! 
