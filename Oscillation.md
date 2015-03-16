@@ -33,9 +33,45 @@ Hence as a solution we have added a mechanism so that a Device Agent can receive
 
 # Technical Implementation
 
-In order to send specific bidNumbers to the correct Device Agents (Device Agent 1 could be running at bidNr 20 whilst Device Agent 2 could be running at bidNr 3403) the concentrator has to keep track of the latest bids belonging to each Device Agent.
+In order to send specific bidNumbers to the correct Device Agents (Device Agent 1 could be running at bidNr 20 whilst Device Agent 2 could be running at bidNr 3403) the Concentrator has to keep track of the latest bids belonging to each Device Agent.
 
-More specifically, every time that a concentrator aggregates a bid and sends a new bid up the hierarchy it makes a snapshot of its children and its last received bid(Nr). 
+More specifically, every time that a Concentrator aggregates a Bid and sends a new bid up the hierarchy, it stores the Bid with `saveBid()` in a register called `SentBids`:
+
+```
+    private final BaseMatcherEndpoint matcherPart = new BaseMatcherEndpoint() {
+        @Override
+        protected void performUpdate(AggregatedBid aggregatedBid) {
+            Bid bid = transformBid(aggregatedBid);
+            BidUpdate bidUpdate = publishBid(bid);
+            saveBid(aggregatedBid, bidUpdate);
+        };
+    };
+```
+Where:
+
+```
+    private final Deque<SentBidInformation> sentBids = new LinkedList<SentBidInformation>();
+```
+
+And `saveBid()`, the elements in SentBids are new objects called `SentBidInformation`. This object stores an AggregatedBid and the bidNumber of the BidUpdate. 
+
+```
+    void saveBid(final AggregatedBid aggregatedBid, final BidUpdate sentBidUpdate) {
+        SentBidInformation info = new SentBidInformation(aggregatedBid, sentBidUpdate);
+
+        synchronized (sentBids) {
+            sentBids.add(info);
+
+            if (sentBids.size() > MAX_BIDS) {
+                LOGGER.warn("The number of generated bids is becoming very big, possible memory leak?");
+                while (sentBids.size() > MAX_BIDS) {
+                    sentBids.removeFirst();
+                }
+            }
+        }
+    }
+```
+
 
 So when a concentrator receives a returned priceupdate it will look up the correct snapshot and message each device agent registered in that snapshot the new price with its specific bidNr.
 
