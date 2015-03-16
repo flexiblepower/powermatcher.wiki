@@ -5,11 +5,13 @@ In the previous section [[Architecture|https://github.com/flexiblepower/powermat
 # Agents
 Each Agent: [[Auctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/Auctioneer.java]], [[Concentrator|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/concentrator/Concentrator.java]], [[Base Device Agent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseDeviceAgent.java]], [[Objective Agent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/objectiveagent/BaseObjectiveAgent.java]], inherits from the base class [[BaseAgent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/BaseAgent.java]]. 
 
-![Inheritence](https://raw.githubusercontent.com/wiki/flexiblepower/powermatcher/Inheritence1.png)
+![Inheritence](Inheritence2.png)
 **Figure 1 - Inheritence**
 
 * The BaseAgent abstract class contains some ID-information like agentId, clusterId etc.
-* The BaseDeviceAgent defines the **basic functionality** of any Device Agent.
+* The BaseAgentEndpoint extends the BaseAgent and contains some generic handling for sending BidUpdates and receiving PriceUpdates.
+* The BaseMatcherEndpoint extends the BaseAgent and contains some generic handling for receiving BidUpdates and sending PriceUpdates.
+* The Example Device agents is an example implemtation of an Agent that can send BidUpdates and receive PriceUpdates.
 * The Concentrator can **aggregate Bids** and forward a single Bid upwards as well as receive prices and send downwards.
 * The PeakShavingConcentrator extends the Concentrator but can also **impose limits** on the maximum amount of Power.
 * The Auctioneer defines the market, can **aggregate Bids** and determine the **Equilibrium Price**.
