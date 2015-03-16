@@ -29,6 +29,8 @@ However, if Device Agent 1 would have waited for the new market price it would k
 
 The conclusion is that Device Agent 1 acted too soon, if he had known that the price known to him belonged to his old bidcurve he would not have acted and waited for the new market price that has processed his bid.
 
+# The solution
+
 Hence as a solution we have added a mechanism so that a Device Agent can receive a price with the bidNumber that has been processed by the Auctioneer. 
 
 The following diagram should make this more clear:
@@ -127,4 +129,4 @@ Now when a Concentrator receives a returned priceUpdate it will retrieve the `Se
 
 --------------------------------------------------
 
-IMPORTANT: It is still possible that a Device Agent will never receive a priceUpdate in time for his new bidUpdate. This happens when the updateInterval of the Device AGent is much faster than the **Cooldown Period** of (multiple) Concentrator(s), see [[Events & Scheduling|Events & Scheduling]]. That is why we advice the developer of a DeviceAgent to adopt a minimum bidUpdate interval which is at least >> 5*cooldown time! 
+IMPORTANT: It is still possible that a Device Agent will never receive a priceUpdate in time for his new bidUpdate. This happens when the update interval of the Device Agent is much faster than the **Cooldown Period** of (multiple) Concentrator(s), see [[Events & Scheduling|Events & Scheduling]]. That is why we advice the developer of a Device Agent to adopt a minimum bidUpdate interval which is at least >> 5 * Cooldown period! 
