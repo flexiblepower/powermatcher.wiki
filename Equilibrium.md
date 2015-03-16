@@ -37,7 +37,7 @@ After determining the Equilibrium price it is [[communicated down the PowerMatch
 
 Aggregation happens the same as discussed in the previous section.
 
-The Auctioneer's performUpdate is activated and calls `calculateIntersection()`
+The Auctioneer's `performUpdate()` is activated and calls `calculateIntersection()`
 
 ```
     @Override
