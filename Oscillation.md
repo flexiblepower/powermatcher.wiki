@@ -79,7 +79,7 @@ The elements that are stored in `SentBids` are new objects called `SentBidInform
         }
     }
 ```
-Now when a Concentrator receives a returned priceUpdate it will retrieve the `SentBidInformation` with `retrieveAggregatedBid`, look up the original bidNumbers from the Bids that were received from the children, and consequently publish the price to each child with its corresponding bidNumber.
+Now when a Concentrator receives a returned priceUpdate it will retrieve the `SentBidInformation` with `retrieveAggregatedBid`, look up the original bidNumbers from the Bids that were received from the children, and consequently publish the price to each child with its corresponding bidNumber: `getOriginalBid()`.
 
 ```
     @Override
