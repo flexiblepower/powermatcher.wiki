@@ -37,7 +37,7 @@ The SessionManager has two important functions that can be called from the OSGI 
     }
 
 ```
-When something has changed it will run through all its known Potential Sessions to see if any match up.  If so `PotentialSession.tryConnect()` will check if Potential Session is valid and convert is to an actual Session:
+When something has changed it will run through all its known Potential Sessions to see if any match up.  If so `PotentialSession.tryConnect()` will check if Potential Session is valid and convert is to an actual Session; a `SessionImpl`:
 
 ```    
 public boolean tryConnect() {
