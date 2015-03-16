@@ -1,4 +1,4 @@
-We have implemented a feature that ties a bid(Number) to a returned Price. So a device agent knows when receiving a priceUpdate to which Bid(number) it belonged.
+We have implemented a feature that ties a bid(Number) to a returned Price. Why?,so a Device Agent knows when receices a priceUpdate to which original bid(Number) it belonged.
 
 -----------------------------------------------
 # Oscillative behaviour
