@@ -15,7 +15,7 @@ This will results in a market price of 20: Device Agent 1 consumes 0 kW (20>10),
 
 See Figure 1:
 
-![](oscillation_example.png)
+![](oscillation_example2.png)
 
 **Figure 1: Oscillation occurs!**
 
