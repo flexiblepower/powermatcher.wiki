@@ -33,7 +33,7 @@ When a MatcherEndPoint is added, it checks of it already exists:
             }
 ```
 
-And when an AgentEndPoint is added, it checks whether the AgentId already exists in the subsystem of the desired Parent, or MatcherId:
+And when an AgentEndPoint is added, it checks whether the AgentId already exists in the subsystem of the desired Parent (MatcherId):
 
 ```
             // Check if it already exists
