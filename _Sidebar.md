@@ -20,6 +20,7 @@
          - [[Oscillation|Oscillation]]
          - [[AgentId Uniqueness|UniqueAgent]]
 - [[PowerMatcher Runtime|Runtime]]
+    - [[Lifecycle|Lifecycle]]
     - [[Context|Context]]
     - [[Sessions|Session]]
 - [[PM Monitoring|PowerMatcher-Monitoring]]
