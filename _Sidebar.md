@@ -21,7 +21,7 @@
          - [[AgentId Uniqueness|UniqueAgent]]
 - [[PowerMatcher Runtime|Runtime]]
     - [[Lifecycle|Lifecycle]]
-    - [[Context|Context]]
+    - [[Context|FlexiblePowerContext]]
     - [[Sessions|Session]]
 - [[PM Monitoring|PowerMatcher-Monitoring]]
     - [[PM Logging|PMLogging]]
