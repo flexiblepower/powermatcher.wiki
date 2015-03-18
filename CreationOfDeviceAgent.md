@@ -197,11 +197,12 @@ Similar to the `activate` method, this method will be annotated with `@Deactivat
         LOGGER.info("Agent [{}], deactivated", getAgentId());
     }
 ```
+
+#Final class
+
 That's it! You just created a simple Device Agent. You can now fire up OSGI like we did in the [SimplePMCluster](Simple PM cluster) section and add a `WindTurbine` to the mix. 
 
 If the `WindTurbine `does not show up in your config admin, you will probably have to rebuild the project with the bundle file of the net.powermatcher.examples project.
-
-#Final class
 
 ```
 todo
