@@ -6,14 +6,14 @@ In this part of the tutorial, you will learn how to create your own device agent
 
 # Creating the basic class
 
-In eclipse, right click on the `net.powermatcher.examples` package in the `net.powermatcher.examples` project. Select new -> Class. Enter `WindTurbine` in the Name field and click on Finish.
+In eclipse, right click on the `net.powermatcher.examples` package in the `net.powermatcher.examples` project. Select new -> Class. Enter `WindTurbineAgent` in the Name field and click on Finish.
 
 ## Inheritance
 
 Powermatcher has a `BaseAgentEndpoint` that does generic handling of sending BidUpdates and receiving PriceUpdates, so we'll extend from it. A device agent also has to implement the `AgentEndpoint` interface. Next, hover your mouse over WindTurbine and select `Add unimplemented methods`. Eclipse will provide all the methods that need to be implemented.
 
 ```
-public class WindmillAgent extends BaseAgentEndpoint implements AgentEndpoint {
+public class WindTurbineAgent extends BaseAgentEndpoint implements AgentEndpoint {
 
     @Override
     public String getAgentId() {
