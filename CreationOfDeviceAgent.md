@@ -93,23 +93,22 @@ Now we get to the actual functionality of our `WindTurbine`: sending `bids`and r
 
 To send bids, we will implements `doBidUpdate()`. The basic functionality of this method is to create a `Bid` and send that bid to a `MatcherEndpoint` through the `session`. For the purposes of this demo, we will be sending randomly generated bids. But in a real Device Agent; new Bids will often be the result due a change in the state of the Device...so if the Wind will start blowing harder it will want to offer more Power to the market: hence the maximumDemand will probably coupled to the Power Output of the Windmill in some way..... 
 
-1. use the generator to create a random demand, based on the `minimumDemand` and the  `maximumDemand`
-2. create 2 `PricePoints`, one based on the random demand and the other one on the `minimumDemand` to get a descending demand.
-3. call the `createBid` super method to create a `PointBid`.
-4. use the LOGGER to log this new bid
-5. finally, call `BaseDeviceAgent`'s `publishBid` method. `publishBid` sends an `OutgoingBidUpdateEvent` to all `Observers` of this `WindTurbine` instance, and send the Bid to its `MatcherEndpoint` through the session. 
+1. Use the generator to create a random demand, based on the `minimumDemand` and the  `maximumDemand`
+2. Create a random demand.
+3. Create a PointBid using the `Builder` pattern to construct the `Bid` out of two `PricePoints` (Price, Demand) (see [[Data Objects|Data Objects]]
+4. Publish the Bid. `publishBid()` is defined in BaseAgentEndpoint and makes sure that the Bid gets a unique bidNumber, it sends an `OutgoingBidUpdateEvent` to all `Observers` of this `WindTurbine` instance, and send the Bid to its `MatcherEndpoint` through the `Session`. 
 
 ```
-@Override
-protected void doBidUpdate() {
-    if (getMarketBasis() != null) {
-        double demand = minimumDemand + (maximumDemand - minimumDemand) * generator.nextDouble();
-         PricePoint pricePoint1 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMinimumPrice()),
-                    demand);
-        PricePoint pricePoint2 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMaximumPrice()),
-                    minimumDemand);
+    void doBidUpdate() {
+        if (isInitialized()) {
+            double demand = minimumDemand + (maximumDemand - minimumDemand)
+                            * generator.nextDouble();
 
-
+            publishBid(new PointBid.Builder(getMarketBasis()).add(getMarketBasis().getMinimumPrice(), demand)
+                                                             .add(getMarketBasis().getMaximumPrice(), minimumDemand)
+                                                             .build());
+        }
+    }
 ```
 
 ### Receiving prices
