@@ -64,7 +64,7 @@ todo
 
 ## The actual Business Logic
 
-Now we get to the actual functionality of our `WindTurbine`: sending `bids`and receiving `prices`.
+Now we get to the actual functionality of our `WindTurbine`: sending `Bids`and receiving `Prices`.
 
 ### Sending bids
 
@@ -89,16 +89,18 @@ To send Bids, we will implements `doBidUpdate()`. The basic functionality of thi
 
 ### Receiving prices
 
-A price is updated by a MatcherRole calling the `updatePrice(PriceUpdate priceUpdate)` method. Again, in the demo we won't be doing anything with the incoming price. We are only going to log it and send an `IncomingPriceUpdateEvent` to all `Observers` of this `WindTurbine` instance. Make sure to turn this into a synchronized method to prevent concurrency issues.
+A Price is updated by a MatcherEndpoint calling the `handlePriceUpdate(PriceUpdate priceUpdate)` method. Again, in the demo we won't be doing anything with the incoming Price. The `BaseAgentEndpoint` makes sure that an `IncomingPriceUpdateEvent` is sent to all `Observers` of this `WindTurbine` instance. 
+
+The only action we will undertake is to check whether the bidNumber received in `PriceUpdate` is consistent with the bidNumber of our latest BidUpdate:
 
 ```
-@Override
-public synchronized void updatePrice(PriceUpdate priceUpdate) {
-    LOGGER.debug("Received price update [{}], current bidNr = {}", priceUpdate, getCurrentBidNr());
-    publishEvent(new IncomingPriceUpdateEvent(getClusterId(), getAgentId(), 
-        getSession().getSessionId(), now(), priceUpdate, Qualifier.AGENT));
+    @Override
+    public void handlePriceUpdate(PriceUpdate priceUpdate) {
+        LOGGER.debug("Received price update [{}], current bidNr = {}",
+                     priceUpdate, getLastBidUpdate().getBidNumber());
     }
 ```
+
 # OSGI
 
 Last up are the OSGI configuration, annotations and methods.
@@ -139,8 +141,8 @@ public static interface Config {
 Now the class itself can be annotated and `Config` can be configured to be the `Service Factory object`
 
 ```
-@Component(designateFactory = WindTurbine.Config.class, immediate = true, provide = { Observable.class, AgentRole.class })
-public class WindTurbine extends BaseObservable implements AgentRole {
+@Component(designateFactory = WindTurbine.Config.class, immediate = true, provide = { ObservableAgent.class, AgentEndpoint.class })
+public class WindTurbine extends BaseAgentEndpoint implements AgentEndpoint {
 ```
 
 ## Lifecycle management
