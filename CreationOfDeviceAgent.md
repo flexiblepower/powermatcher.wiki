@@ -151,192 +151,58 @@ To create managed instances, OSGi needs 2 things: an `activate` method and a `de
 
 ### Activate
 
-We will start by creating an configurable instance of our `Config` interface to be able to access the configuration parameters. We set the property values and then `scheduledFuture` will create a thread that will call `doBidUpdate()` at a set interval, defined by the `bidUpdateRate`. As always, this action will be logged.
+We will start by creating an configurable instance of our `Config` interface to be able to access the configuration parameters.
 
 Finally, this method has to be annotated with `@Activate` 
 
 ```
-@Activate
-public void activate(Map<String, Object> properties) {
-    Config config = Configurable.createConfigurable(Config.class, properties);
-    this.setAgentId(config.agentId());
-    this.setDesiredParentId(config.desiredParentId());
-    this.setServicePid((String) properties.get("service.pid"));
-    this.minimumDemand = config.minimumDemand();
-    this.maximumDemand = config.maximumDemand();
-    scheduledFuture = scheduler.scheduleAtFixedRate(new Runnable() {
-        @Override
-        public void run() {
-            doBidUpdate();
-        }
-    }, 0, config.bidUpdateRate(), TimeUnit.SECONDS);
-    LOGGER.info("Agent [{}], activated", config.agentId());
-}
-```
-
-### Deactivate
-
-This method disconnects the session and cancels the scheduledFuture that is running the thread doing all the bid updates. Add some logging and you're done.
-Similar to the `activate` method, this method will be annotated with `@Deactivate`.
-```
-@Deactivate
-public void deactivate() {
-    Session session = getSession();
-    if (session != null) {
-        session.disconnect();
-    }
-    scheduledFuture.cancel(false);
-    LOGGER.info("Agent [{}], deactivated", this.getAgentId());
-}
-```
-### Annotation
-
-The only thing left to to now, is add the `@Reference` annotation to `setTimeService` and `setScheduler`. This will allow OSGi to inject an instance of these interfaces into your class.
- 
-```
-@Reference
-public void setScheduler(ScheduledExecutorService scheduler) {
-    this.scheduler = scheduler;
-}
-
-@Reference
-public void setTimeService(TimeService timeService) {
-    this.timeService = timeService;
-}
-```
-
-That's it! You just created a Basic device agent. You can now fire up OSGI like we did in the [SimplePMCluster](Simple PM cluster) section and add a `WindTurbine` to the mix. 
-
-If the `WindTurbine `does not show up in your config adming, you will probably have to rebuild the project with the bundle file of the net.powermatcher.examples project.
-
-#Final class
-
-```
-package net.powermatcher.examples;
-
-import java.util.Date;
-import java.util.Map;
-import java.util.Random;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-import net.powermatcher.api.AgentEndpoint;
-import net.powermatcher.api.Session;
-import net.powermatcher.api.TimeService;
-import net.powermatcher.api.data.Bid;
-import net.powermatcher.api.data.Price;
-import net.powermatcher.api.data.PricePoint;
-import net.powermatcher.api.data.PriceUpdate;
-import net.powermatcher.api.monitoring.ObservableAgent;
-import net.powermatcher.api.monitoring.Qualifier;
-import net.powermatcher.api.monitoring.events.IncomingPriceUpdateEvent;
-import net.powermatcher.core.BaseDeviceAgent;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import aQute.bnd.annotation.component.Activate;
-import aQute.bnd.annotation.component.Component;
-import aQute.bnd.annotation.component.Deactivate;
-import aQute.bnd.annotation.component.Reference;
-import aQute.bnd.annotation.metatype.Configurable;
-import aQute.bnd.annotation.metatype.Meta;
-
-@Component(designateFactory = WindTurbine.Config.class, immediate = true, provide = { ObservableAgent.class,
-        AgentEndpoint.class })
-public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
-    private static final Logger LOGGER = LoggerFactory.getLogger(WindTurbine.class);
-
-    private static Random generator = new Random();
-
-    public static interface Config {
-        @Meta.AD(deflt = "concentrator")
-        String desiredParentId();
-
-        @Meta.AD(deflt = "windturbine")
-        String agentId();
-
-        @Meta.AD(deflt = "30", description = "Number of seconds between bid updates")
-        long bidUpdateRate();
-
-        @Meta.AD(deflt = "100", description = "The mimimum value of the random demand.")
-        double minimumDemand();
-
-        @Meta.AD(deflt = "121", description = "The maximum value the random demand.")
-        double maximumDemand();
-    }
-
-    private ScheduledFuture<?> scheduledFuture;
-    private ScheduledExecutorService scheduler;
-    private TimeService timeService;
-    private double minimumDemand;
-    private double maximumDemand;
-
     @Activate
     public void activate(Map<String, Object> properties) {
-        Config config = Configurable.createConfigurable(Config.class, properties);
-        this.setAgentId(config.agentId());
-        this.setDesiredParentId(config.desiredParentId());
-        this.setServicePid((String) properties.get("service.pid"));
+        config = Configurable.createConfigurable(Config.class, properties);
+        activate(config.agentId(), config.desiredParentId());
 
-        this.minimumDemand = config.minimumDemand();
-        this.maximumDemand = config.maximumDemand();
-        scheduledFuture = scheduler.scheduleAtFixedRate(new Runnable() {
+        minimumDemand = config.minimumDemand();
+        maximumDemand = config.maximumDemand();
+
+        LOGGER.info("Agent [{}], activated", config.agentId());
+    }
+```
+
+And the PowerMatcher Runtime has to be able to set the `Context`:
+
+```
+    @Override
+    public void setContext(FlexiblePowerContext context) {
+        super.setContext(context);
+        scheduledFuture = context.scheduleAtFixedRate(new Runnable() {
             @Override
             public void run() {
                 doBidUpdate();
             }
-        }, 0, config.bidUpdateRate(), TimeUnit.SECONDS);
-        LOGGER.info("Agent [{}], activated", config.agentId());
+        }, Measure.valueOf(0, SI.SECOND), Measure.valueOf(config.bidUpdateRate(), SI.SECOND));
     }
+```
 
+### Deactivate
+
+This method disconnects the Session and cancels the scheduledFuture that is running the thread doing all the bid updates. Add some logging and you're done.
+Similar to the `activate` method, this method will be annotated with `@Deactivate`.
+
+```
+    @Override
     @Deactivate
     public void deactivate() {
-        Session session = getSession();
-        if (session != null) {
-            session.disconnect();
-        }
+        super.deactivate();
         scheduledFuture.cancel(false);
-        LOGGER.info("Agent [{}], deactivated", this.getAgentId());
+        LOGGER.info("Agent [{}], deactivated", getAgentId());
     }
+```
+That's it! You just created a simple Device Agent. You can now fire up OSGI like we did in the [SimplePMCluster](Simple PM cluster) section and add a `WindTurbine` to the mix. 
 
-    @Override
-    protected void doBidUpdate() {
-        if (getMarketBasis() != null) {
-            double demand = minimumDemand + (maximumDemand - minimumDemand) * generator.nextDouble();
+If the `WindTurbine `does not show up in your config admin, you will probably have to rebuild the project with the bundle file of the net.powermatcher.examples project.
 
-            PricePoint pricePoint1 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMinimumPrice()),
-                    demand);
-            PricePoint pricePoint2 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMaximumPrice()),
-                    minimumDemand);
+#Final class
 
-            Bid newBid = createBid(pricePoint1, pricePoint2);
-            LOGGER.debug("updateBid({})", newBid);
-            publishBid(newBid);
-        }
-    }
-
-    @Override
-    public synchronized void updatePrice(PriceUpdate priceUpdate) {
-        LOGGER.debug("Received price update [{}], current bidNr = {}", priceUpdate, getCurrentBidNr());
-        publishEvent(new IncomingPriceUpdateEvent(getClusterId(), getAgentId(), getSession().getSessionId(), now(),
-                priceUpdate, Qualifier.AGENT));
-    }
-
-    @Reference
-    public void setScheduler(ScheduledExecutorService scheduler) {
-        this.scheduler = scheduler;
-    }
-
-    @Reference
-    public void setTimeService(TimeService timeService) {
-        this.timeService = timeService;
-    }
-
-    @Override
-    protected Date now() {
-        return timeService.currentDate();
-    }
-}
+```
+todo
 ```
