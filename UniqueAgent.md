@@ -18,7 +18,7 @@ When activating the agent in the configuration admin of Felix, it is not possibl
 
 In the [[Session Manager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionManager.java]]...
 
-When a MatcherEndPoint is added, it checks of it already exists:
+When a MatcherEndPoint is added, it checks if it already exists:
 
 ```
     public void addMatcherEndpoint(MatcherEndpoint matcherEndpoint) {
