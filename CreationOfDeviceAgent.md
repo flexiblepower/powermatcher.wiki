@@ -10,90 +10,79 @@ In eclipse, right click on the `net.powermatcher.examples` package in the `net.p
 
 ## Inheritance
 
-Powermatcher has a `BaseDeviceAgent` that acts as the base class for all device agents, so we'll extend from it. A device agent also has to implement the `AgentRole` interface. Next, hover your mouse over WindTurbine and select `Add unimplemented methods`. Eclipse will provide all the methods that need to be implemented.
+Powermatcher has a `BaseAgentEndpoint` that does generic handling of sending BidUpdates and receiving PriceUpdates, so we'll extend from it. A device agent also has to implement the `AgentEndpoint` interface. Next, hover your mouse over WindTurbine and select `Add unimplemented methods`. Eclipse will provide all the methods that need to be implemented.
 
 ```
-package net.powermatcher.examples;
-
-import java.util.Date;
-
-import net.powermatcher.api.AgentEndpoint;
-import net.powermatcher.api.data.PriceUpdate;
-import net.powermatcher.core.BaseDeviceAgent;
-
-public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
+public class WindmillAgent extends BaseAgentEndpoint implements AgentEndpoint {
 
     @Override
-    protected Date now() {
+    public String getAgentId() {
         // TODO Auto-generated method stub
         return null;
     }
 
     @Override
-    protected void doBidUpdate() {
+    public String getClusterId() {
         // TODO Auto-generated method stub
+        return null;
     }
 
     @Override
-    public void updatePrice(PriceUpdate priceUpdate) {
+    public void setContext(FlexiblePowerContext context) {
         // TODO Auto-generated method stub
+        
     }
+
+    @Override
+    public boolean isConnected() {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
+    @Override
+    public String getDesiredParentId() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public void connectToMatcher(Session session) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void matcherEndpointDisconnected(Session session) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void handlePriceUpdate(PriceUpdate priceUpdate) {
+        // TODO Auto-generated method stub
+        
+    }
+    
+
 }
+
+
 ```
 ## Adding fields
 
-The BaseDeviceAgent provides a lot of fields we need, but we have to add the following ourselves:
+The BaseAgentEndpoint provides a lot of fields, but we have to add the following ourselves:
 
-*  `Logger LOGGER` to log events. In our example, it will simply log to console. Powermatcher uses slf4j.
-* `ScheduledFuture<?> scheduledFuture` and `ScheduledExecutorService scheduler` to be able to function in the multithreaded powermatcher environment.
-* `TimeService timeService` to provide the `LOGGER` and Observable events with the current time.
-*  `Random generator` will be used to generate a random demand between the `minimumDemand` and the  `maximumDemand`
-* `minimumDemand` and `maximumDemand`, the minimum and maximum value of the demand.
+*
+*
+
     
 Now that we have these fields, let's create some setters methods:
 
-* Create setters for `timeService` and `scheduler`. Setters are needed because you can add your own implementation of these interfaces. For example: a `TimeService` that runs faster for simulation purposes.
-* Implement `now` to return the current date from the `timeService`.
+*
+*
 
 ```
-package net.powermatcher.examples;
-
-import java.util.Date;
-import java.util.Random;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-
-import net.powermatcher.api.AgentEndpoint;
-import net.powermatcher.api.TimeService;
-import net.powermatcher.api.data.PriceUpdate;
-import net.powermatcher.core.BaseDeviceAgent;
-
-public class WindTurbine extends BaseDeviceAgent implements AgentEndpoint {
-
-    private static Random generator = new Random();
-    private static final Logger LOGGER = LoggerFactory.getLogger(WindTurbine.class);    
-
-    private ScheduledFuture<?> scheduledFuture;
-    private ScheduledExecutorService scheduler;
-    private TimeService timeService;
-    private double minimumDemand;
-    private double maximumDemand;
-    
-    //left out some code
-
-    public void setScheduler(ScheduledExecutorService scheduler) {
-        this.scheduler = scheduler;
-    }
-
-    public void setTimeService(TimeService timeService) {
-        this.timeService = timeService;
-    }
-    
-    @Override
-    protected Date now() {
-        return timeService.currentDate();
-    }
-}
+todo
 ```
 
 ## The actual business logic
@@ -120,11 +109,7 @@ protected void doBidUpdate() {
         PricePoint pricePoint2 = new PricePoint(new Price(getMarketBasis(), getMarketBasis().getMaximumPrice()),
                     minimumDemand);
 
-        Bid newBid = createBid(pricePoint1, pricePoint2);
-        LOGGER.debug("updateBid({})", newBid);
-        publishBid(newBid);
-    }
-}
+
 ```
 
 ### Receiving prices
