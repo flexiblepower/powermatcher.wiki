@@ -15,36 +15,13 @@ Powermatcher has a `BaseAgentEndpoint` that does generic handling of sending Bid
 ```
 public class WindTurbineAgent extends BaseAgentEndpoint implements AgentEndpoint {
 
-    @Override
-    public String getAgentId() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public String getClusterId() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
+ 
     @Override
     public void setContext(FlexiblePowerContext context) {
         // TODO Auto-generated method stub
         
     }
-
-    @Override
-    public boolean isConnected() {
-        // TODO Auto-generated method stub
-        return false;
-    }
-
-    @Override
-    public String getDesiredParentId() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
+   
     @Override
     public void connectToMatcher(Session session) {
         // TODO Auto-generated method stub
