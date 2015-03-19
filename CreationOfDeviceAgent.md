@@ -105,7 +105,7 @@ The only action we will undertake is to check whether the bidNumber received in 
 
 Last up are the OSGI configuration, annotations and methods.
 
-## The `Config` interface
+## The Config interface
 
 We will start by creating an inner interface called Config. (It doesn't have to be called Config, but Powermatcher uses that name.) This class will be the `Service Factory object` and OSGi will use it to create new instances with the given Parameters.
 
