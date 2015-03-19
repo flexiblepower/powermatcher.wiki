@@ -14,15 +14,91 @@ This is just one example for using the Objective Agent.
 
 The PowerMatcher core contains a special agent called the ObjectiveAgent. In addition the PowerMatcher core contains a class [[ObjectiveAuctioneer|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.core/src/net/powermatcher/core/auctioneer/ObjectiveAuctioneer.java]]. The ObjectiveAgent is used in combination with the ObjectiveAuctioneer.
 
-The ObjectiveAuctioneer has the same purpose as the normal Auctioneer: to receive and aggregate Bids and determine the equilibrium prices. Additionaly the ObjectiveAuctioneer receives a Bid from the ObjectiveAgent, but before the ObjectiveAgent can determine its Bid it needs to receive the aggregatedBid from the ObjectiveAuctioneer unaffected. The special ObjectiveAuctioneer aggregates the Device Agent Bids with the ObjectiveAgent Bid after the ObjectiveAgent was able to determine what the objective Bid should be. After aggregation the price will be send to the Device Agents and the ObjectiveAgent.
+The ObjectiveAuctioneer does not have the same purpose as the normal Auctioneer: it will only determine the equilibrium price. It will leave Aggregation to the ObjectiveAgent. The ObjectiveAuctioneer will send the unaffected AggregatedBid to to ObjectiveAgent where it will be manipulated. The affected AggregatedBid will be returned to the ObjectiveAuctioneer where it will determine the new equilibrium price. This will be sent to the Device Agents and the ObjectiveAgent.
 
 # Technical Implementation
 
-* The ObjectiveAgent has an interface ObjectiveEndpoint which will add two methods notifyPriceUpdate(Price) and handleAggregatedBid(Bid). 
-* In [[handleAggregatedBid(Bid)|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.examples/src/net/powermatcher/examples/ObjectiveAgent.java#L57]] the ObjectiveAgent receives the aggregated Bid from the Device Agents from the ObjectiveAuctioneer. 
-* After receiving the aggregated Bid from the Device Agents, the ObjectiveAgent will determine his Bid objective Bid and sends it back to the ObjectiveAuctioneer.
-* The ObjectiveAuctioneer will aggregate the ObjectiveBid with the other Bids.
-* After aggregation of the Bid from the ObjectiveAgent and the Device Agents, the ObjectiveAuctioneer will again determine the equilibrium price and send a price update to the Device Agents (updatePrice(Price)) and will send a price update to the ObjectiveAgent (notifyPrice(Price)).
+The ObjectiveAgent has an interface ObjectiveEndpoint which will add two methods notifyPriceUpdate(Price) and handleAggregatedBid(Bid). 
+
+```
+public interface ObjectiveEndpoint {
+
+    /**
+     * This method is called by the Auctioneer when it will send the price
+     *
+     * @param price
+     *            the {@link Price} sent by the Auctioneer.
+     */
+    void notifyPrice(Price price);
+
+    /**
+     * This method will calculate a new Aggregated {@link Bid} to manipulate the cluster.
+     *
+     * @param aggregatedBid
+     *            the Auctioneer's aggregated {@link Bid} that will be used to calculate the new {@link Bid}.
+     * @return the updated {@link Bid}
+     */
+    Bid handleAggregateBid(Bid aggregatedBid);
+}
+```
+
+When `ObjectiveAuctioneer's` method `performUpdate()` is called it will first send the `AggregatedBid` to the `ObjectiveAgent`: `ep.handleAggregatedBid()`:
+
+```
+    @Override
+    protected void performUpdate(AggregatedBid aggregatedBid) {
+        ObjectiveEndpoint ep = objectiveEndpoint;
+        if (ep != null) {
+            Bid bid = ep.handleAggregateBid(aggregatedBid);
+            Price price = bid.calculateIntersection(0);
+            ep.notifyPrice(price);
+            publishPrice(price, aggregatedBid);
+        } else {
+            super.performUpdate(aggregatedBid);
+        }
+    }
+```
+ 
+The ObjectiveAgent will determines his objective Bid, manipulates the AggregatedBid and returns it to the ObjectiveAuctioneer. (See Example [[ObjectiveAgent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.examples/src/net/powermatcher/examples/ObjectiveAgent.java]]_
+
+```
+    @Override
+    public Bid handleAggregateBid(Bid aggregatedBid) {
+
+        // Option to do something with aggregatedBid to determine the objectiveBid  
+        MarketBasis marketBasis = new MarketBasis(COMMODITY_ELECTRICITY,
+                                                  CURRENCY_EUR, 5, -1.0d, 7.0d);
+        double[] demand = new double[] { 100.0d, 50.0d, 50.0d, 0.0d, 0.0d };
+
+        ArrayBid objectiveBid = new ArrayBid(marketBasis, demand);
+
+        // Manipulate the aggregatedBid
+        ArrayBid aggregatedObjectiveBid = objectiveBid.aggregate(aggregatedBid);
+
+        LOGGER.info("ObjectiveAgent: new aggregated bid: [{}] ",
+                    aggregatedObjectiveBid.getDemand());
+        return aggregatedObjectiveBid;
+    }
+```
+
+The ObjectiveAuctioneer will determine the equilibrium price and send a priceUpdate to the Device Agents using `publishPrice()`, in addition it will notify the ObjectiveAgent of the new Price `notifyPrice()`. 
+
+```
+    @Override
+    protected void performUpdate(AggregatedBid aggregatedBid) {
+        ObjectiveEndpoint ep = objectiveEndpoint;
+        if (ep != null) {
+            Bid bid = ep.handleAggregateBid(aggregatedBid);
+            Price price = bid.calculateIntersection(0);
+            ep.notifyPrice(price);
+            publishPrice(price, aggregatedBid);
+        } else {
+            super.performUpdate(aggregatedBid);
+        }
+    }
+```
+
+Figure 2 gives a clear overview in a sequence diagram.
 
 ![](seq_diagram_objective_agent.png)
 
