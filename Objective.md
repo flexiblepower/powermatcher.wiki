@@ -59,7 +59,7 @@ When `ObjectiveAuctioneer's` method `performUpdate()` is called it will first se
     }
 ```
  
-The ObjectiveAgent will determines his objective Bid, manipulates the AggregatedBid and returns it to the ObjectiveAuctioneer. (See Example [[ObjectiveAgent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.examples/src/net/powermatcher/examples/ObjectiveAgent.java]]_
+The ObjectiveAgent will determines his objective Bid, manipulates the AggregatedBid and returns it to the ObjectiveAuctioneer. (See Example [[ObjectiveAgent|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.examples/src/net/powermatcher/examples/ObjectiveAgent.java]])
 
 ```
     @Override
