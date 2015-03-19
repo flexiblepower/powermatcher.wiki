@@ -97,9 +97,3 @@ The ObjectiveAuctioneer will determine the equilibrium price and send a priceUpd
         }
     }
 ```
-
-Figure 2 gives a clear overview in a sequence diagram.
-
-![](seq_diagram_objective_agent.png)
-
-**Figure 2 - Sequence diagram for the Objective agent**
