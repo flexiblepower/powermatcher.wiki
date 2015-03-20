@@ -1,4 +1,4 @@
-The PowerMatcher is a smart grid coordination mechanism. It balances distributed energy resources (DER) and flexible loads. It can also be herded among Demand Response systems, but with a radical new vision. A vision that we call Smart Transactive Energy.
+The PowerMatcher is a smart grid coordination mechanism. It balances distributed energy resources (DER) and (flexible) loads. It can also be herded among Demand Response systems, but with a radical new vision. A vision that we call Smart Transactive Energy.
 
 #The PowerMatcher concept
 
