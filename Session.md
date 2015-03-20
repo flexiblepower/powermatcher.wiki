@@ -13,6 +13,52 @@ The SessionManager has two important functions that can be called from the OSGI 
 
 ```
     @Reference(dynamic = true, multiple = true, optional = true)
+    public void addMatcherEndpoint(MatcherEndpoint matcherEndpoint) {
+        String agentId = matcherEndpoint.getAgentId();
+
+        synchronized (this) {
+            // Check for duplicate
+            if (matcherEndpoints.containsKey(agentId)) {
+                LOGGER.warn("MatcherEndpoint added with agentId " + agentId
+                            + ", but it already exists. Ignoring the new one...");
+                return;
+            }
+
+            if (!potentialSessions.containsKey(agentId)) {
+                potentialSessions.put(agentId, new ArrayList<PotentialSession>());
+            }
+            matcherEndpoints.put(agentId, matcherEndpoint);
+
+            for (PotentialSession ps : potentialSessions.get(agentId)) {
+                ps.setMatcherEndpoint(matcherEndpoint);
+            }
+        }
+
+        tryConnect();
+    }
+```
+
+There is one slight problem with how the PowerMatcher was designed: MatcherEndpoints and AgentEndpoints can be called into life in no particular order. However the PowerMatcher has to be built from the top->down. The reason for this is that the Auctioneer (top of the tree) defines the MarketBasis (see [[Data Objects|DataObjects]]), and for an Agent to become active it needs the MarketBasis. 
+
+To solve this problem the `PotentialSession` was created. The PotentialSession allows for coupling Matcher- and Agent Endpoints without activating them. So when an AgentEndpoint is created it will create a PotentialSession and see if the MatcherEndpoint is already online and bring them together in a PotentialSession...
+
+```
+            if (!potentialSessions.containsKey(agentId)) {
+                potentialSessions.put(agentId, new ArrayList<PotentialSession>());
+            }
+            matcherEndpoints.put(agentId, matcherEndpoint);
+ 
+            //check if AgentEndpoint was created before the MatcherEndpoint, if so add yourself to the                   PotentialSession. 
+            //otherwise it will fail    
+            for (PotentialSession ps : potentialSessions.get(agentId)) {
+                ps.setMatcherEndpoint(matcherEndpoint);
+            }
+```
+
+And vice versa, a MatcherEndpoint might have been created before the AgentEndpoint...it will look through PotentialSessions to see if any AgentEndpoint wants to connect with him.
+
+```
+    @Reference(dynamic = true, multiple = true, optional = true)
     public void addAgentEndpoint(AgentEndpoint agentEndpoint) {
         String agentId = agentEndpoint.getAgentId();
         String matcherId = agentEndpoint.getDesiredParentId();
@@ -30,14 +76,21 @@ The SessionManager has two important functions that can be called from the OSGI 
             }
 
             PotentialSession ps = new PotentialSession(agentEndpoint);
+
+            //check if MatcherEndpoint was created before the AgentEndpoint, if so add it to the PotentialSession. 
+            /otherwise it will fail     
             ps.setMatcherEndpoint(matcherEndpoints.get(matcherId));
+
+            //add new PotentialSession to lookup list
             potentialSessions.get(matcherId).add(ps);
         }
         tryConnect();
     }
-
 ```
-When something has changed it will run through all its known Potential Sessions to see if any match up.  If so `PotentialSession.tryConnect()` will check if Potential Session is valid and convert is to an actual Session; a `SessionImpl`:
+
+If both are online they will come together in a PotentialSession. `tryConnect()` in the `SessionManager` will run over all PotentialSessions trying to turn PotentialSession into actual Session wherever possible. A PotentialSession will only be turned into an actual session: `SessionImpl` when the rest of cluster tree that leads to that Session has already become active.
+
+`PotentialSession.tryConnect()` will check if PotentialSession can be turned into an actual Session, a `SessionImpl`:
 
 ```    
 public boolean tryConnect() {
