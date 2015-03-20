@@ -97,3 +97,7 @@ The ObjectiveAuctioneer will determine the equilibrium price and send a priceUpd
         }
     }
 ```
+
+-----------------
+
+Got [[Overview Core Components|CoreComponents]] to get an overview of all classes in the Core.
