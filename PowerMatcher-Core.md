@@ -23,11 +23,11 @@ The Inheritence and foundation of all Agents is depicted in Figure 1:
 
 The section [[Device Agent Bids|Bids]] explains the basic functionality of a Device Agent.
 
-The section [[Aggregation|Aggregation]] explains about Bid Aggregation!!
+The section [[Aggregation|Aggregation]] explains about Bid Aggregation.
 
-The section [[Peak Shaving|PeakShaving]] explains how the PowerMatcher can tackle grid congestion!
+The section [[Peak Shaving|PeakShaving]] explains how the PowerMatcher can tackle grid congestion.
 
-The section [[Equilibrium Price|Equilibrium]] explains how the Auctioneer balances the market! 
+The section [[Equilibrium Price|Equilibrium]] explains how the Auctioneer balances the market. 
 
-The section [[Cluster Objectives|Objective]] explains how the PowerMatcher can receive Objectives!
+The section [[Cluster Objectives|Objective]] explains how the PowerMatcher can receive Objectives.
 
