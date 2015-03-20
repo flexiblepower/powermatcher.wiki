@@ -32,7 +32,7 @@ The SessionManager has two important functions that can be called from the OSGI 
             PotentialSession ps = new PotentialSession(agentEndpoint);
 
             //check if MatcherEndpoint was created before the AgentEndpoint, if so add it to the PotentialSession. 
-            /otherwise it will fail     
+            //otherwise it will fail     
             ps.setMatcherEndpoint(matcherEndpoints.get(matcherId));
 
             //add new PotentialSession to lookup list
@@ -48,7 +48,7 @@ To solve this problem the `PotentialSession` was created. The PotentialSession a
 
 ```
             //check if MatcherEndpoint was created before the AgentEndpoint, if so add it to the PotentialSession. 
-            /otherwise it will fail     
+            //otherwise it will fail     
             ps.setMatcherEndpoint(matcherEndpoints.get(matcherId));
 
             //add new PotentialSession to lookup list
