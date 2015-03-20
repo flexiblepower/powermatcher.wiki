@@ -9,6 +9,31 @@ Agents don't connect directly, **they connect through** [["Sessions"|https://git
 
 The [[Session Manager|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionManager.java]] receives the necessary information from OSGI; it will create a new [[Session Object|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/SessionImpl.java]] where it connects two Agents by calling `connectToAgent()` and `connectToMatcher()` and it tells both Agents to communicate over that Session. But for it can reach the definitive state first a [[Potential Session|https://github.com/flexiblepower/powermatcher/blob/master/net.powermatcher.runtime/src/net/powermatcher/runtime/sessions/PotentialSession.java]] is called into life.
 
+However, it should also be possible for an Agent to iniate a connection by itself. For instance a Device Agent wants to connect to a particular Concentrator. This is explained in the following section....
+
+## Self-establishing connection
+---------------------------------
+![](sessionmanagerConnections.png)
+
+**Figure 2 - Automatic connection in sessionManager**
+
+Instead of manually wiring each of the Agents it is desirable that an Agent can connect to the PowerMatcher cluster if it knows where to connect. The Agent informs the SessionManager (this could be from a remote location) that he wants to connect to a specific agent; how to do this? Well..
+
+* An agent has two important ID’s: The **agentId** and the **desiredParentId**. 
+* The agentId is his own ID.
+* The desiredParentId is the ID the Agent wants to connect with.
+
+In Figure 2 you can see the ID’s of the agents.
+
+* DeviceAgent: 	agentId = DeviceAgent, desiredParentId = Concentrator.
+* Concentrator:	agentId = Concentrator, desiredParentId = Auctioneer.
+* Auctioneer:	agentId = Auctioneer, desiredParentId = NULL.
+
+Resulting Sessions: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
+
+## Technical Implemenation
+---------------------------------
+
 The SessionManager has two important functions that can be called from the OSGI config admin or from a remote Agent: `addAgentEndpoint()` and `addMatcherEndpoint()`. One of the functions is described below:
 
 ```
@@ -144,33 +169,9 @@ But it will also call the functions `connectToMatcher()` and `connectToAgent()` 
 
 ```
 
-However, it should also be possible for an Agent to iniate a connection by itself. For instance a Device Agent wants to connect to a particular Concentrator. This is explained in the following section....
-
-## Self-establishing connection
----------------------------------
-![](sessionmanagerConnections.png)
-
-**Figure 2 - Automatic connection in sessionManager**
-
-Instead of manually wiring each of the Agents it is desirable that an Agent can connect to the PowerMatcher cluster if it knows where to connect. The Agent informs the sessionManager (this could be from a remote location) that he wants to connect to a specific agent; how to do this? Well..
-
-* An agent has two important ID’s: The **agentId** and the **desiredParentId**. 
-* The agentId is his own ID.
-* The desiredParentId is the ID the Agent wants to connect with.
-
-In Figure 2 you can see the ID’s of the agents.
-
-* DeviceAgent: 	agentId = DeviceAgent, desiredParentId = Concentrator.
-* Concentrator:	agentId = Concentrator, desiredParentId = Auctioneer.
-* Auctioneer:	agentId = Auctioneer, desiredParentId = NULL.
-
-Resulting Sessions: "DeviceAgent:Concentrator"  or "Concentrator:Auctioneer"
-
-The sessionManager holds a list with desiredConnections. When an agent connects to the cluster, the sessionManager validates if the desiredConnection exists **AND** if the agentId is **unique**. If there is a desiredConnection  for that agentId and desiredParentId and the agentId is unique, the connection will be established. 
-
 ---------------------------------
 Agent Uniqueness feature checks that there are no name collisions in the cluster; this could otherwise lead to strange behaviour of a single agent connecting to multiple parents. For more information please read the [[Agent Uniquness| https://github.com/flexiblepower/powermatcher/wiki/UniqueAgent]] section.
 
 ------------------------------
 
-Learn how events are generated and bring the PowerMatcher market to life in [[Events|Events]]
+Learn how events are generated and bring the PowerMatcher market to life in [[Events & Scheduling|Events & Scheduling]]
