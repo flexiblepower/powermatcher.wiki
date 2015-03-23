@@ -48,6 +48,15 @@ cd powermatcher
 git checkout development
 ```
 
+In the PowerMatcher project we use [git submodules](http://git-scm.com/docs/git-submodule) to share some files with several repositories. In order to be able to use these files you have to execute two commands for initializing the submodule from within the repository directory:
+
+```
+git submodule init
+git submodule update
+```
+
+It might take some time to download these additional files. When these task are done you should also have a not-empty `gradle` directory in the `cnf` directory in your repository.
+
 ## Starting Eclipse
 Now it is time to start Eclipes. The first thing Eclipse asks is the location of your workspace. For Powermatcher, each repository is also a workspace. So select the directory you just checked out (`C:\Code\powermatcher`).
 
