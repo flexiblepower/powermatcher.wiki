@@ -28,14 +28,13 @@ Well, simply put, you can start by determining the **marginal cost** of the devi
 
 In order to produce a certain amount of electricity (Watt) it needs a certain amount of m3 gas. You know the price and energy content of gas. At a certain power level it is running at an efficiency that might also degrade over time. So you get something like this:
 
-`Marginal Cost[Euro/kWh] = gas.price[euro/m3] * 3.6[MJ/kWh]`
-                           `/ (gas.e[MJ/m3] * efficiency(Watt, Age))`
+`Marginal Cost[Euro/kWh] = (gas.price[euro/m3] * 3.6[MJ/kWh]) / (gas.e[MJ/m3] * efficiency(Watt, Age))`
 
 () = function off
 
 [] = units
 
-Bids that represent generation of energy, produce ‘negative power’ and are therefore negative. Consumption Bids are represented by positive Bids. 
+Bids that represent generation of energy, demand ‘negative power’ and are therefore negative. Consumption Bids are represented by positive Bids. 
 
 ![Consumption and Production Bids!](BaseBid.png)
 
