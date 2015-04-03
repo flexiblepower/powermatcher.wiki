@@ -2,7 +2,7 @@ In [[Device Agent Bids|Bids]] we have explained how an Agent represents a smart 
 
 ![](DeviceAgentControl1.png)
 
-But as you can see there needs to be a bi-directional connection between the Device Agent and the smart device for this to work. Over bi-directional communication 'flexibility information' and 'flexibility control signals' are exchanged.
+But as you can see there needs to be a bi-directional connection between the Device Agent and the smart device for this to work. Over bi-directional communication `flexibility information` and `flexibility control signals` are exchanged.
 
 The FPAI solution lays a cut in this bi-directional communication and implements the "Energy Flexibility Interface", "EFI"in short, which is positioned in between the smart device and the agent.
 
@@ -21,8 +21,6 @@ The EFI defines four abstract type of devices in a holistic energy system. These
 3. [[Timeshifter|http://fpai-ci.sensorlab.tno.nl/builds/fpai-documentation/v14.10/html/TimeshiftableEFI.html]], e.g. a washing maschine, industrial heater
 4. [[Buffer|http://fpai-ci.sensorlab.tno.nl/builds/fpai-documentation/v14.10/html/BufferStorageEFI.html]], e.g. a battery, a freezer
 
-What this means that the PowerMatcher can get away with 4 simple agents that map to each of these abstractions. For isntance in the case of the Timeshifter; the PowerMatcher doesn't care whether it is an industrial heater or washing maschine. To the PowerMatcher the device is a "timeshifter" and accordingly has some business logic to develop a Bid that represents the timeshifter. 
+What this means is that the PowerMatcher can get away with 4 simple agents that map to each of these abstractions. For instance in the case of the Timeshifter; the PowerMatcher doesn't care whether it is an industrial heater or washing maschine. To the PowerMatcher the device is a "timeshifter" and accordingly has some business logic to develop a Bid that represents the Timeshifter. 
 
-The device agents that specifically map to the FPAI abstractions can be found in the following repo:
-
-[[Repo|https://github.com/flexiblepower/fpai-apps/tree/development/net.powermatcher.fpai.controller/src/net/powermatcher/fpai/agents]]
+The device agents that specifically map to the FPAI abstractions can be found in this[[Repo|https://github.com/flexiblepower/fpai-apps/tree/development/net.powermatcher.fpai.controller/src/net/powermatcher/fpai/agents]]
