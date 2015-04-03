@@ -2,7 +2,7 @@ In [[Device Agent Bids|Bids]] we have explained how an Agent represents a smart 
 
 ![](DeviceAgentControl1.png)
 
-But as you can see there needs to be a bi-directional connection between the Device Agent and the smart device for this to work. In this bi-directional communication 'flexibility information' and 'commands' are exchanged.
+But as you can see there needs to be a bi-directional connection between the Device Agent and the smart device for this to work. In this bi-directional communication 'flexibility information' and 'flexibility control signals' are exchanged.
 
 The FPAI solution lays a cut in this bi-directional communication and implements the "Energy Flexibility Interface", "EFI"in short, which is positioned between the smart device and the agent.
 
