@@ -1,4 +1,4 @@
-A Device Agent can be hard-coupled to a smart device. Another technology has beed developed that turn hard-coupled into flexible coupled. A middleware platform that can run in somebody's home on a little piece of hardware and talks to all your devices; similar to a router that now talks to your computers. This platform is called the Flexible Power Application Infrastructure.
+A Device Agent can be hard-coupled to a smart device. Another technology has been developed that turns `hard-coupled` into `flexible-coupled`. A middleware platform that can run in somebody's home on a little piece of hardware and talks to all your devices; similar to a router that now talks to your computers. This platform is called the Flexible Power Application Infrastructure.
 
 # PowerMatcher Device Agents & The FPAI "Energy Flexibility Interface"
 
