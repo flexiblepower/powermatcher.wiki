@@ -6,7 +6,7 @@ But as you can see there needs to be a bi-directional connection between the Dev
 
 The FPAI solution lays a cut in this bi-directional communication and implements the "Energy Flexibility Interface", "EFI"in short, which is positioned in between the smart device and the agent.
 
-![](Picture.png)
+![](DeviceAgentEFI.png)
 
 Why?
 
