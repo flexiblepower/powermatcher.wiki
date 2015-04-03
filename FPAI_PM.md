@@ -16,10 +16,10 @@ Please read the [FPAI documentation](http://fpai-ci.sensorlab.tno.nl/builds/fpai
 
 The EFI defines four abstract type of devices in a holistic energy system. These devices can consume and/or produce and could be flexible in some way. The four abstraction types are:
 
-1) [[Uncontrollable|http://fpai-ci.sensorlab.tno.nl/builds/fpai-documentation/v14.10/html/UncontrolledEFI.html]], e.g. PV panel, Windturbine  
-2) [[Unconstrained|http://fpai-ci.sensorlab.tno.nl/builds/fpai-documentation/v14.10/html/UnconstrainedEFI.html]], e.g. a generator
-3) [[Timeshifter|http://fpai-ci.sensorlab.tno.nl/builds/fpai-documentation/v14.10/html/TimeshiftableEFI.html]], e.g. a washing maschine, industrial heater
-4) [[Buffer|http://fpai-ci.sensorlab.tno.nl/builds/fpai-documentation/v14.10/html/BufferStorageEFI.html]], e.g. a battery, a freezer
+1. [[Uncontrollable|http://fpai-ci.sensorlab.tno.nl/builds/fpai-documentation/v14.10/html/UncontrolledEFI.html]], e.g. PV panel, Windturbine  
+2. [[Unconstrained|http://fpai-ci.sensorlab.tno.nl/builds/fpai-documentation/v14.10/html/UnconstrainedEFI.html]], e.g. a generator
+3. [[Timeshifter|http://fpai-ci.sensorlab.tno.nl/builds/fpai-documentation/v14.10/html/TimeshiftableEFI.html]], e.g. a washing maschine, industrial heater
+4. [[Buffer|http://fpai-ci.sensorlab.tno.nl/builds/fpai-documentation/v14.10/html/BufferStorageEFI.html]], e.g. a battery, a freezer
 
 What this means that the PowerMatcher can get away with 4 simple agents that map to each of these abstractions. For isntance in the case of the Timeshifter; the PowerMatcher doesn't care whether it is an industrial heater or washing maschine. To the PowerMatcher the device is a "timeshifter" and accordingly has some business logic to develop a Bid that represents the timeshifter. 
 
