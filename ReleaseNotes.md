@@ -13,4 +13,4 @@ Version 2.0 contains the following features:
 * AgentId Uniqueness check
 * PowerMatcher Visualization
 * Configuration interface
-* CSVlogger for KLE (Kibana, Logstash and Elastic Search) integration
+* CSVlogger (monitoring with KLE (Kibana, Logstash and Elastic Search) integration is explained in the monitoring section)
