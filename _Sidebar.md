@@ -31,6 +31,7 @@
 - [[Remote Communication|RemoteCommunication]]
     - [[Websockets|Websockets]]
 - [[Visualisation|ClusterVisualizer]]
+   - [[Visualizer]]
 - [[Tests PowerMatcher|Tests]]
 - [[FPAI & PM integration|FPAI_PM]]
 - [[Working with OSGI|OSGi]]
