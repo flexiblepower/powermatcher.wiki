@@ -9,7 +9,7 @@ Version 2.0 contains the following features:
 * PowerMatcher Runtime
 * Peak Shaving
 * Remote Communication
-* Anti Oscillation behaviour feature
+* Introduced BidNumbers  
 * AgentId Uniqueness check
 * PowerMatcher Visualization
 * Configuration interface
